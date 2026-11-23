@@ -812,14 +812,14 @@ class Charter extends UIState {
 					if (event.name == "Camera Movement" && Options.charterShowCameraHighlights) {
 						cameraMovementChanges.push({
 							strumLineID: event.params[0],
-							step: e.step
+							step: e.step,
+							endStep: __endStep
 						});
 					} else if (event.name == "Character Change") {
 						characterChanges[event.params[0]].push({
 							index: event.params[1],
 							character: event.params[2],
-							step: e.step,
-							endStep: __endStep
+							step: e.step
 						});
 					}
 				}
