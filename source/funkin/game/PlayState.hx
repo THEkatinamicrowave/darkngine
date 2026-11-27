@@ -1898,7 +1898,7 @@ class PlayState extends MusicBeatState
 					newChar.scripts.event("onCharacterChange", scriptEvent);
 
 					//refresh icons
-					switch(event.params[0]){
+					switch(event.params[0]) {
 						case 0:
 							iconP2.setIcon(dad.getIcon());
 						case 1:

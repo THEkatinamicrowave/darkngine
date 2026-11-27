@@ -256,5 +256,4 @@
 		<str id="imguiMultiViewport-name">ImGui Multi Viewport</str>
 		<str id="imguiMultiViewport-desc">If checked, ImGui windows can be dragged out of the main viewport, disabled by default on Linux due to common bugs and issues.</str>
 	</group>
-
 </language>
