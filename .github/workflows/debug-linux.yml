@@ -41,20 +41,16 @@ jobs:
       - name: Installing/Updating libraries
         run: |
           haxelib --global update haxelib
-          haxe -cp commandline -D analyzer-optimize --run Main setup -si
+          haxe -cp commandline -D analyzer-optimize --run Main setup -si --no-gitcheck
       - name: Building the game
         run: |
-          haxelib run lime setup -alias -y -nocffi
-          haxelib run lime rebuild hxcpp
-          haxelib run lime rebuild tools
-          haxelib run lime rebuild linux -nocolor
           haxelib run lime build linux -debug -DCOMPILE_EXPERIMENTAL
       # - name: Tar files
-      #   run: tar -zcvf CodenameEngine.tar.gz -C export/debug/linux/bin .
+      #   run: tar -zcvf DarkNgine.tar.gz -C export/debug/linux/bin .
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:
-          name: Codename Engine Debug
+          name: DarkNgine Debug
           path: export/debug/linux/bin/
       # - name: Clearing already existing cache
       #   uses: actions/github-script@v9
