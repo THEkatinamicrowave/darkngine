@@ -6,7 +6,7 @@ class CharacterDragModeWindow extends UISliceSprite {
 		return TU.translate("characterEditor.dragMode." + id, args);
 
 	inline function getDragTranslate(drag:CharacterDragMode) {
-		return switch(drag) {
+		return switch (drag) {
 			case NONE:
 				translate('none');
 			case OFFSET:

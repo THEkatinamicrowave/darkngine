@@ -10,15 +10,15 @@ class UIBackdrop extends UISprite {
 		x -= camera.scroll.x * scrollFactor.x;
 		y -= camera.scroll.y * scrollFactor.y;
 
-		while(x > -width)
+		while (x > -width)
 			x -= width;
-		while(y > -height)
+		while (y > -height)
 			y -= height;
 
 		var defX = x;
 
-		while(y < FlxG.height) {
-			while(x < FlxG.width) {
+		while (y < FlxG.height) {
+			while (x < FlxG.width) {
 				super.drawSuper();
 				x += width;
 			}

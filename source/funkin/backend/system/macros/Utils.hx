@@ -21,7 +21,7 @@ class Utils {
 
 		var expr = {
 			pos: Context.currentPos(),
-			expr: ESwitch(
+			expr: Eswitch (
 				macro ($i{argsName}.length),
 				[
 					for (i in 0...totalArguments) {

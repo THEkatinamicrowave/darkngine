@@ -243,7 +243,7 @@ class TitleState extends MusicBeatState
 					if (parentFolder != "" && !parentFolder.endsWith("/")) parentFolder += "/";
 					for (sprNode in node.elements) {
 						var spr = XMLUtil.createSpriteFromXML(sprNode, parentFolder);
-						switch(sprNode.name) {
+						switch (sprNode.name) {
 							case "press-enter":
 								titleText = spr;
 							default:
@@ -256,7 +256,7 @@ class TitleState extends MusicBeatState
 					var beat:Int = text.has.beat ? Std.parseInt(text.att.beat).getDefault(0) : 0;
 					var texts:Array<OneOfTwo<String, TitleStateImage>> = [];
 					for (node in text.elements) {
-						switch(node.name) {
+						switch (node.name) {
 							case "line":
 								if (!node.has.text) continue;
 								texts.push(node.att.text);

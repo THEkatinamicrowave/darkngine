@@ -15,7 +15,7 @@ class UndoList<T> {
 	public inline function addToUndo(c:T) {
 		redoList = [];
 		undoList.insert(0, c);
-		while(undoList.length > Options.maxUndos)
+		while (undoList.length > Options.maxUndos)
 			undoList.pop();
 	}
 

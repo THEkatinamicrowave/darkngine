@@ -448,7 +448,7 @@ class StoryWeeklist {
 	public static function get(useTxt:Bool = true, loadCharactersData:Bool = true) {
 		var weekList = new StoryWeeklist();
 
-		switch(Flags.WEEKS_LIST_MOD_MODE) {
+		switch (Flags.WEEKS_LIST_MOD_MODE) {
 			case 'prepend':
 				weekList.getWeeksFromSource(MODS, useTxt, loadCharactersData);
 				weekList.getWeeksFromSource(SOURCE, useTxt, loadCharactersData);

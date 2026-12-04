@@ -172,7 +172,7 @@ class ModSwitchMenu extends MusicBeatSubstate {
 				obj.y - 50
 			);
 
-			if (check.animation.curAnim.finished) switch(check.animation.curAnim.name) {
+			if (check.animation.curAnim.finished) switch (check.animation.curAnim.name) {
 				case "unchecking": check.animation.play("unchecked", true);
 				case "checking": check.animation.play("checked", true);
 			}

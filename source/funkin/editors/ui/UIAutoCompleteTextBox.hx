@@ -26,7 +26,7 @@ class UIAutoCompleteTextBox extends UITextBox {
 
 	public override function onKeyDown(e:KeyCode, modifier:KeyModifier) {
 		super.onKeyDown(e, modifier);
-		switch(e) {
+		switch (e) {
 			//case RETURN:
 			//	focused = false;
 			case TAB:

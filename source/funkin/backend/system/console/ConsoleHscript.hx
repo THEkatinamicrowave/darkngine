@@ -102,7 +102,7 @@ class ConsoleHscript {
 					var hscript:HScript = cast script;
 					if (hscript.interp == null) continue;
 					var name = "_"+Path.withoutExtension(script.fileName);
-					while(interp.varExists(name)) name += "0"; //hopefully prevent duplicates
+					while (interp.varExists(name)) name += "0"; //hopefully prevent duplicates
 					name = name.replace(" ", "_");
 					name = name.replace(".", "_");
 					set(name, hscript.interp.variables);
@@ -153,7 +153,7 @@ class ConsoleHscript {
 	}
 
 	public function getFieldTypeName(obj:Dynamic) {
-		switch(Type.typeof(obj)) {
+		switch (Type.typeof(obj)) {
 			case TBool:
 				return "Bool";
 			case TInt:
@@ -175,7 +175,7 @@ class ConsoleHscript {
 	}
 
 	public function getFieldTypeValue(obj:Dynamic) {
-		switch(Type.typeof(obj)) {
+		switch (Type.typeof(obj)) {
 			case TBool:
 				return Std.string(obj);
 			case TInt:

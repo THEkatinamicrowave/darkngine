@@ -63,7 +63,7 @@ class InspectorGizmo3D {
 
 	function figureOutScene(objectData:InspectorObject, object:FoxObject) {
 		var parent = objectData.groupParent;
-		while(parent != null) {
+		while (parent != null) {
 			if (parent.obj is FoxScene) {
 				return parent.obj;
 			} else if (parent.obj is FoxBasic) {

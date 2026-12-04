@@ -79,7 +79,7 @@ class UpdateScreen extends MusicBeatState {
 
 		var prog = updater.progress;
 		lerpSpeed = lerp(lerpSpeed, prog.downloadSpeed, 0.0625);
-		switch(prog.step) {
+		switch (prog.step) {
 			case PREPARING:
 				progressBar.value = 0;
 				generalProgress.text = TU.translate("updateScreen.general-1") + " (1/4)";

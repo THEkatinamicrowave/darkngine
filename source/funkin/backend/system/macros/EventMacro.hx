@@ -35,7 +35,7 @@ class EventMacro {
 						hidden = true;
 			if (!field.access.contains(APublic)) hidden = true;
 
-			switch(field.kind) {
+			switch (field.kind) {
 				case FVar(type, expr):
 					(hidden ? hiddenValues : values).push({
 						name: field.name,
@@ -70,7 +70,7 @@ class EventMacro {
 
 		fields.push(funcField);
 
-		switch(func.expr.expr) {
+		switch (func.expr.expr) {
 			case EBlock(exprs):
 				// add a "set this" expr for each variable
 				for (v in values) {

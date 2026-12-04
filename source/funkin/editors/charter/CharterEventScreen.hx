@@ -140,7 +140,7 @@ class CharterEventScreen extends UISubstateWindow {
 				};
 
 				var value:Dynamic = CoolUtil.getDefault(curEvent.params[k], param.defValue);
-				var lastAdded = switch(param.type) {
+				var lastAdded = switch (param.type) {
 					case TString:
 						addLabel();
 						var textBox:UITextBox = new UITextBox(eventName.x, y, cast value);
@@ -241,7 +241,7 @@ class CharterEventScreen extends UISubstateWindow {
 			}
 		];
 
-		while(dataParams.length > 0 && {
+		while (dataParams.length > 0 && {
 			var index = params.length - 1;
 			var dataParam = dataParams[index];
 			dataParam.saveIfDefault == false && params[index] == dataParam.defValue;

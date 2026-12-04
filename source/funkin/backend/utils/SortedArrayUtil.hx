@@ -23,7 +23,7 @@ final class SortedArrayUtil {
 
 		var i:Int = 0;
 		var mid:Float;
-		while(iMin <= iMax) {
+		while (iMin <= iMax) {
 			i = Math.floor(iMin + (iMax - iMin) / 2);
 			mid = getVal(array[i]);
 			if (mid < val)

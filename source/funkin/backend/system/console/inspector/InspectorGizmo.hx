@@ -60,7 +60,7 @@ class InspectorGizmo {
 		var oldDefaultCamerasList:Array<Array<FlxCamera>> = [];
 
 		var parent = objectData.groupParent;
-		while(parent != null) {
+		while (parent != null) {
 			parentsList.insert(0, parent.obj);
 			parent = parent.groupParent;
 		}

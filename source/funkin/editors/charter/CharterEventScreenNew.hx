@@ -135,7 +135,7 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 				};
 
 				var value:Dynamic = CoolUtil.getDefault(curEvent.params[k], param.defValue);
-				var lastAdded = switch(param.type) {
+				var lastAdded = switch (param.type) {
 					case TString:
 						addLabel();
 						var textBox:UITextBox = new UITextBox(eventName.x+6, winHeight, cast value);

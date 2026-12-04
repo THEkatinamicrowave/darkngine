@@ -501,7 +501,7 @@ class CameraHighlight extends FlxSprite {
 		}
 
 		//update index if gone backwards
-		while(_currentCameraMovementIndex > 0) {
+		while (_currentCameraMovementIndex > 0) {
 			if (Charter.instance.cameraMovementChanges[_currentCameraMovementIndex] == null || Charter.instance.cameraMovementChanges[_currentCameraMovementIndex].endStep >= minStep) {
 				_currentCameraMovementIndex--;
 			} else {

@@ -152,7 +152,7 @@ class OptionsMenu extends TreeMenu {
 		var options:Array<FlxSprite> = [];
 
 		for (node in xml.elements) {
-			switch(node.name) {
+			switch (node.name) {
 				case "separator":
 					options.push(new Separator(node.has.height ? Std.parseFloat(node.att.height) : 67));
 			}
@@ -168,7 +168,7 @@ class OptionsMenu extends TreeMenu {
 				if (node.has.desc) desc = screen.prefix + desc;
 			}
 
-			switch(node.name) {
+			switch (node.name) {
 				case "checkbox":
 					if (!node.has.id) {
 						Logs.warn("A checkbox option requires an \"id\" for option saving.");

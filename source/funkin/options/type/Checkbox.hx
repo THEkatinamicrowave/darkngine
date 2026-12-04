@@ -54,7 +54,7 @@ class Checkbox extends TextOption {
 		if (checkbox.animation.curAnim == null) checkbox.animation.play(checked ? "checked" : "unchecked", true);
 		super.update(elapsed);
 
-		if (checkbox.animation.curAnim.finished) switch(checkbox.animation.curAnim.name) {
+		if (checkbox.animation.curAnim.finished) switch (checkbox.animation.curAnim.name) {
 			case "unchecking": checkbox.animation.play("unchecked", true);
 			case "checking": checkbox.animation.play("checked", true);
 		}

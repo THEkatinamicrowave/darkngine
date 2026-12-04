@@ -76,7 +76,7 @@ final class MarkdownUtil {
 
 	public static function parseEmote(text:String, emote:String, beginning:String, end:String, emoteEnd:String = "\n") {
 		var index:Int;
-		while((index = text.indexOf(emote)) >= 0) {
+		while ((index = text.indexOf(emote)) >= 0) {
 			var nextIndex = text.indexOf(emoteEnd, index + emote.length);
 			if (nextIndex < 0)
 				nextIndex = text.length;

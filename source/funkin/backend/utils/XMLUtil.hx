@@ -78,13 +78,13 @@ final class XMLUtil {
 		var keys = property.att.name.split(".");
 		var o = object;
 		var isPath = false;
-		while(keys.length > 1) {
+		while (keys.length > 1) {
 			isPath = true;
 			o = Reflect.getProperty(o, keys.shift());
 			// TODO: support arrays
 		}
 
-		var value:Dynamic = switch(property.att.type.toLowerCase()) {
+		var value:Dynamic = switch (property.att.type.toLowerCase()) {
 			case "f" | "float" | "number":			Std.parseFloat(property.att.value);
 			case "i" | "int" | "integer":			Std.parseInt(property.att.value);
 			case "c" | "color":						FlxColor.fromString(property.att.value);
@@ -414,7 +414,7 @@ final class XMLUtil {
 			if (sprite is FunkinSprite) {
 				var xmlSpr:FunkinSprite = cast sprite;
 				var name = animData.name;
-				switch(animData.animType) {
+				switch (animData.animType) {
 					case BEAT:
 						xmlSpr.beatAnims.push({
 							name: name,

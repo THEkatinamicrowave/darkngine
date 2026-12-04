@@ -14,7 +14,7 @@ class OptionsMacro {
 		var fields = Context.getBuildFields();
 
 		for (f in fields) {
-			switch(f.kind) {
+			switch (f.kind) {
 				case FProp(get, set, t, e):
 					if (f.name.startsWith('SOLO_') && get == "get" && set == "null") {
 						// Auto-create getters for solo (P1/P2) keybinds

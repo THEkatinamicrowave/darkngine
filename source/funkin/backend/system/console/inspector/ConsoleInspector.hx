@@ -64,7 +64,7 @@ class ConsoleInspector {
 	function updateObjects() {
 		var states:Array<FlxState> = [FlxG.state];
 		var stateToCheck:FlxState = FlxG.state;
-		while(stateToCheck.subState != null) {
+		while (stateToCheck.subState != null) {
 			states.push(stateToCheck.subState);
 			stateToCheck = stateToCheck.subState;
 		}

@@ -33,7 +33,7 @@ class BPMChangeEvent
 final class Conductor
 {
 	public static function getBeats(?every:BeatType, interval:Float, offset:Float = 0):Float {
-		final beat = switch(every) {
+		final beat = switch (every) {
 			case MEASURE: curMeasureFloat;
 			case STEP: curStepFloat;
 			default: curBeatFloat;
@@ -363,7 +363,7 @@ final class Conductor
 		}
 	}
 
-	private static function onStateSwitch(newState:FlxState) {
+	private static function onStateswitch (newState:FlxState) {
 		if (FlxG.sound.music == null)
 			reset();
 	}

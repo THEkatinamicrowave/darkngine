@@ -99,13 +99,13 @@ class GlobalScript {
 					MusicBeatState.ALLOW_DEV_RELOAD = false;
 
 					// Would be better to just re-initalize GlobalScript so there aren't any lose ends.
-					onModSwitch(#if MOD_SUPPORT ModsFolder.currentModFolder #else null #end);
+					onModswitch (#if MOD_SUPPORT ModsFolder.currentModFolder #else null #end);
 				}
 			}
 		});
 	}
 
-	public static function onModSwitch(newMod:String) {
+	public static function onModswitch (newMod:String) {
 		destroy();
 		scripts = new ScriptPack("GlobalScript");
 

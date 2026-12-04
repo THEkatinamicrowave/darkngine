@@ -19,7 +19,7 @@ enum abstract ChartFormat(Int) {
 	var PSYCH_NEW = 3;
 
 	@:to public function toString():String {
-		return switch(cast (this, ChartFormat)) {
+		return switch (cast (this, ChartFormat)) {
 			case CODENAME: "CODENAME";
 			case LEGACY: "LEGACY";
 			case VSLICE: "VSLICE";
@@ -36,7 +36,7 @@ enum abstract ChartFormat(Int) {
 		if (StringTools.startsWith(str, "psychv1") || StringTools.startsWith(str, "psych1"))
 			return PSYCH_NEW;
 
-		return switch(str) {
+		return switch (str) {
 			case "codename" | "codenameengine": CODENAME;
 			case "newpsych" | "psychnew": PSYCH_NEW;
 			default: def;
@@ -145,7 +145,7 @@ class Chart {
 			data.difficulties = [for (f in Paths.getFolderContent(path, false, fromMods ? MODS : SOURCE)) if (Path.extension(f.toUpperCase()) == "JSON") Path.withoutExtension(f)];
 			if (data.difficulties.length == 3) {
 				var tempDiffs = [];
-				for (d in data.difficulties) switch(d.toLowerCase()) {
+				for (d in data.difficulties) switch (d.toLowerCase()) {
 					case "easy":   tempDiffs.insert(0, d);
 					case "normal": tempDiffs.insert(1, d);
 					case "hard":   tempDiffs.insert(2, d);
@@ -252,7 +252,7 @@ class Chart {
 	}
 
 	public static function addNoteType(chart:ChartData, noteTypeName:String):Int {
-		switch(noteTypeName.trim()) {
+		switch (noteTypeName.trim()) {
 			case "Default Note" | null | "":
 				return 0;
 			default:

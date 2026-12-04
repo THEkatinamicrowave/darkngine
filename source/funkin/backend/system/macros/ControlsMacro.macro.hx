@@ -91,7 +91,7 @@ class ControlsMacro
 			kind: FFun({
 				ret: macro : Void,
 				params: [],
-				expr: macro switch(keyScheme) {
+				expr: macro switch (keyScheme) {
 					case Solo:
 						$a{_allControls.map(buildBindControl.bind(_, "SOLO_"))};
 					case Duo(true):
@@ -168,7 +168,7 @@ class ControlsMacro
 	static function generateSwitchCase(expr:Expr, cases:Array<Case>, defaultCase:Expr): Expr
 	{
 		return {
-			expr: ESwitch(expr, cases, defaultCase),
+			expr: Eswitch (expr, cases, defaultCase),
 			pos: Context.currentPos()
 		}
 	}

@@ -11,7 +11,7 @@ final class Linux {
 			return -1;
 
 		char line[256];
-		while(fgets(line, sizeof(line), meminfo))
+		while (fgets(line, sizeof(line), meminfo))
 		{
 			int ram;
 			if (sscanf(line, "MemTotal: %d kB", &ram) == 1)

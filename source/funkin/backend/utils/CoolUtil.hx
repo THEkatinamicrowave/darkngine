@@ -310,7 +310,7 @@ final class CoolUtil
 	 * @param num The length required
 	 */
 	public static inline function addZeros(str:String, num:Int) {
-		while(str.length < num) str = '0${str}';
+		while (str.length < num) str = '0${str}';
 		return str;
 	}
 
@@ -320,7 +320,7 @@ final class CoolUtil
 	 * @param num The length required
 	 */
 	public static inline function addEndZeros(str:String, num:Int) {
-		while(str.length < num) str = '${str}0';
+		while (str.length < num) str = '${str}0';
 		return str;
 	}
 
@@ -335,7 +335,7 @@ final class CoolUtil
 		var rSize:Float = size;
 		var label:Int = 0;
 		var len = sizeLabels.length;
-		while(rSize >= 1024 && label < len-1) {
+		while (rSize >= 1024 && label < len-1) {
 			label++;
 			rSize /= 1024;
 		}
@@ -351,7 +351,7 @@ final class CoolUtil
 		var rSize: #if cpp Float64 #else Float #end = size;
 		var label:Int = 0;
 		var len = sizeLabels.length;
-		while(rSize >= 1024 && label < len-1) {
+		while (rSize >= 1024 && label < len-1) {
 			label++;
 			rSize /= 1024;
 		}
@@ -424,7 +424,7 @@ final class CoolUtil
 			var array:Array<Dynamic> = cast c;
 			for (k=>e in array) {
 				if (e is Int || e is Float) {
-					switch(k) {
+					switch (k) {
 						case 0:	r = Std.int(e);
 						case 1:	g = Std.int(e);
 						case 2:	b = Std.int(e);
@@ -508,7 +508,7 @@ final class CoolUtil
 	 * @param volume At which volume it should play
 	 */
 	@:noUsing public static inline function playMenuSFX(menuSFX:CoolSfx = SCROLL, volume:Float = 1):FlxSound {
-		return FlxG.sound.play(Paths.sound(switch(menuSFX) {
+		return FlxG.sound.play(Paths.sound(switch (menuSFX) {
 			case CONFIRM:	Flags.DEFAULT_MENU_CONFIRM_SOUND;
 			case CANCEL:	Flags.DEFAULT_MENU_CANCEL_SOUND;
 			case SCROLL:	Flags.DEFAULT_MENU_SCROLL_SOUND;
@@ -635,7 +635,7 @@ final class CoolUtil
 	 * @return Simple representation
 	 */
 	public static inline function keyToString(key:Null<FlxKey>):String {
-		return switch(key) {
+		return switch (key) {
 			case null | 0 | NONE:	"---";
 			case LEFT: 				"←";
 			case DOWN: 				"↓";
@@ -680,7 +680,7 @@ final class CoolUtil
 	 * @param axes Axes (XY)
 	 */
 	public static inline function cameraCenter(obj:FlxObject, cam:FlxCamera, axes:FlxAxes = XY) {
-		switch(axes) {
+		switch (axes) {
 			case XY:
 				obj.setPosition((cam.width - obj.width) / 2, (cam.height - obj.height) / 2);
 			case X:
@@ -828,7 +828,7 @@ final class CoolUtil
 	 */
 	public static inline function indexOfFromLast<T>(array:Array<T>, element:T):Int {
 		/*var i = array.length - 1;
-		while(i >= 0) {
+		while (i >= 0) {
 			if (array[i] == element)
 				break;
 			i--;
@@ -843,7 +843,7 @@ final class CoolUtil
 	 * Clears the content of an array
 	 */
 	public static inline function clear<T>(array:Array<T>):Array<T> {
-		// while(array.length > 0)
+		// while (array.length > 0)
 		// 	array.shift();
 		array.resize(0);
 		return array;

@@ -113,9 +113,9 @@ class GitCommitMacro {
 			var proc = new Process('git', ['log', '-1', '--pretty=%B'], false);
 			proc.exitCode(true);
 			var all = proc.stdout.readAll().toString();
-			while(StringTools.endsWith(all, "\r\n")) all = all.substr(0, all.length - 2);
-			while(StringTools.endsWith(all, "\n")) all = all.substr(0, all.length - 1);
-			while(StringTools.endsWith(all, "\r")) all = all.substr(0, all.length - 1);
+			while (StringTools.endsWith(all, "\r\n")) all = all.substr(0, all.length - 2);
+			while (StringTools.endsWith(all, "\n")) all = all.substr(0, all.length - 1);
+			while (StringTools.endsWith(all, "\r")) all = all.substr(0, all.length - 1);
 
 			return macro $v{all};
 		} catch(e) {}

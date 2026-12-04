@@ -772,7 +772,7 @@ class FreeplaySonglist {
 	public static function get(useTxt:Bool = true, ?startDir:String = 'songs/', ?flatten:Bool = true) {
 		var songList = new FreeplaySonglist();
 
-		switch(Flags.SONGS_LIST_MOD_MODE) {
+		switch (Flags.SONGS_LIST_MOD_MODE) {
 			case 'prepend':
 				songList.getSongsFromSource(MODS, useTxt, false, startDir, flatten);
 				songList.getSongsFromSource(SOURCE, useTxt, false, startDir, flatten);

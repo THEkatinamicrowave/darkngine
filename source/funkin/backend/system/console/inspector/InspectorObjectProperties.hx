@@ -211,7 +211,7 @@ class InspectorObjectProperties {
 
 					var index = intPool.get();
 					var list = ["NONE", "SHADOW", "SHADOW_XY", "OUTLINE", "OUTLINE_FAST", "OUTLINE_CARDINAL"];
-					switch(text.borderStyle) { //not that easy to automate due to args on SHADOW_XY
+					switch (text.borderStyle) { //not that easy to automate due to args on SHADOW_XY
 						case NONE:
 							index.value = 0;
 						case SHADOW:
@@ -226,7 +226,7 @@ class InspectorObjectProperties {
 							index.value = 5;
 					}			
 					if (ImGui.combo("##Border StyleborderStyle", index, list)) {
-						switch(index.value) {
+						switch (index.value) {
 							case 0:
 								text.borderStyle = NONE;
 							case 1:
@@ -242,7 +242,7 @@ class InspectorObjectProperties {
 						}
 					}
 
-					switch(text.borderStyle) {
+					switch (text.borderStyle) {
 						case SHADOW_XY(offsetX, offsetY):
 							//todo
 						default:

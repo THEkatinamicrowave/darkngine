@@ -947,7 +947,7 @@ class Charter extends UIState {
 		if (!gridBackdropDummy.hoveredByChild && !FlxG.mouse.pressed)
 			gridActionType = NONE;
 		selectionBox.visible = false;
-		switch(gridActionType) {
+		switch (gridActionType) {
 			case BOX_SELECTION:
 				if (gridBackdropDummy.hoveredByChild) {
 					selectionBox.visible = true;
@@ -1305,7 +1305,7 @@ class Charter extends UIState {
 		for (group in [notesGroup, leftEventsGroup, rightEventsGroup]) {
 			var group:FlxTypedGroup<Dynamic> = cast group;
 			var member:Int = 0;
-			while(member < group.members.length) {
+			while (member < group.members.length) {
 				var s = group.members[member];
 				if (selection.contains(s))
 					deleteSingleSelection(s, false);
@@ -1438,7 +1438,7 @@ class Charter extends UIState {
 
 	public inline function removeStrumlineFromSelection(strumLineID:Int) {
 		var i = 0;
-		while(i < selection.length) {
+		while (i < selection.length) {
 			if (selection[i] is CharterNote) {
 				var note:CharterNote = cast selection[i];
 				if (note.strumLineID == strumLineID)
@@ -1732,7 +1732,7 @@ class Charter extends UIState {
 
 	public static function saveAs(data:Dynamic, ?replacer:(key:Dynamic, value:Dynamic) -> Dynamic, ?space:String, ?options:SaveSubstate.SaveSubstateData, ?saveOptions:Map<String, Bool>, shouldBuild:Bool = true) {		if (shouldBuild && instance != null) instance.buildChart();
 		var cur = FlxG.state;
-		while(true) {
+		while (true) {
 			if (instance != null || cur.subState == null) return cur.openSubState(new SaveSubstate(Json.stringify(data, replacer, space), options, saveOptions));
 			else cur = cur.subState;
 		}
@@ -1791,7 +1791,7 @@ class Charter extends UIState {
 		var minStep = curStep;
 		var sObjects:Array<ICharterSelectable> = [];
 		for (c in clipboard) {
-			switch(c) {
+			switch (c) {
 				case CNote(step, id, strumLineID, susLength, type):
 					var note = new CharterNote();
 					CharterNote.callScriptOnNote('onCharterNoteCreation', note);
@@ -1851,7 +1851,7 @@ class Charter extends UIState {
 
 	function _undo(undo:CharterChange) {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_UNDO_SOUND);
-		switch(undo) {
+		switch (undo) {
 			case null: // do nothing
 			case CDeleteStrumLine(strumLineID, strumLine):
 				createStrumline(strumLineID, strumLine, false);
@@ -1916,7 +1916,7 @@ class Charter extends UIState {
 
 	function _redo(redo:CharterChange) {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_REDO_SOUND);
-		switch(redo) {
+		switch (redo) {
 			case null: // do nothing
 			case CDeleteStrumLine(strumLineID, strumLine):
 				deleteStrumline(strumLineID, false);

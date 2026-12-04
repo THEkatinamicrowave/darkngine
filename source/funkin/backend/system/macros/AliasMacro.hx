@@ -40,7 +40,7 @@ class AliasMacro {
 			for (meta in field.meta) {
 				if (meta.name == ":alias" && meta.params != null) {
 					for (p in meta.params) {
-						switch(p.expr) {
+						switch (p.expr) {
 							case EConst(CString(s, kind)):
 								previousAliases.push({
 									name: s,
@@ -67,7 +67,7 @@ class AliasMacro {
 					meta: aliasMetadata
 				};
 
-				switch(field.kind) {
+				switch (field.kind) {
 					case FFun(f):
 						var args:Array<Expr> = [for (a in f.args) {
 							expr: EConst(CIdent(a.name)),
@@ -83,7 +83,7 @@ class AliasMacro {
 
 					default:
 						var type = null;
-						switch(field.kind) {
+						switch (field.kind) {
 							case FVar(t, e):
 								type = t;
 							case FProp(get, set, t, e):

@@ -772,7 +772,7 @@ class PlayState extends MusicBeatState
 		add(stage = new Stage(SONG.stage));
 
 		if (!chartingMode || Options.charterEnablePlaytestScripts) {
-			switch(SONG.meta.name) {
+			switch (SONG.meta.name) {
 				// case "":
 					// ADD YOUR HARDCODED SCRIPTS HERE!
 				default:
@@ -836,7 +836,7 @@ class PlayState extends MusicBeatState
 			if (strumLine == null) continue;
 
 			var chars = [];
-			var charPosName:String = strumLine.position == null ? (switch(strumLine.type) {
+			var charPosName:String = strumLine.position == null ? (switch (strumLine.type) {
 				case 0: "dad";
 				case 1: "boyfriend";
 				case 2: "girlfriend";
@@ -1106,41 +1106,16 @@ class PlayState extends MusicBeatState
 			introSprites[swagCounter],
 			0.6, true, null, null, null));
 
-		var sprite:FlxSprite = null;
-		var sound:FlxSound = null;
-		var tween:FlxTween = null;
-
-		if (!event.cancelled) {
-			if (event.spritePath != null) {
-				var spr = event.spritePath;
-				if (!Assets.exists(spr)) spr = Paths.image(spr);
-
-				sprite = new FunkinSprite().loadAnimatedGraphic(spr);
-				sprite.scrollFactor.set();
-				sprite.scale.set(event.scale, event.scale);
-				sprite.updateHitbox();
-				sprite.screenCenter();
-				sprite.antialiasing = event.antialiasing;
-				add(sprite);
-				tween = FlxTween.tween(sprite, {y: sprite.y + 100, alpha: 0}, Conductor.crochet / 1000, {
-					ease: FlxEase.cubeInOut,
-					onComplete: function(twn:FlxTween)
-					{
-						sprite.destroy();
-						remove(sprite, true);
-					}
-				});
-			}
-			if (event.soundPath != null) {
-				var sfx = event.soundPath;
-				if (!Assets.exists(sfx)) sfx = Paths.sound(sfx);
-				sound = FlxG.sound.play(sfx, event.volume);
-			}
-		}
-		event.sprite = sprite;
-		event.sound = sound;
-		event.spriteTween = tween;
-		event.cancelled = false;
+		var countdown:Countdown = new Countdown({
+			event: event,
+			enabled: true,
+			playSound: true,
+			animationPreset: DEFAULT,
+			duration: (Conductor.crochet / 1000),
+			speed: 1.0
+		});
+		countdown.scrollFactor.set();
+		add(countdown);
 
 		gameAndCharsEvent("onPostCountdown", event);
 	}
@@ -1563,7 +1538,7 @@ class PlayState extends MusicBeatState
 			checkDesyncVocals();
 		}
 
-		while(events.length > 0 && events.last().time <= Conductor.songPosition)
+		while (events.length > 0 && events.last().time <= Conductor.songPosition)
 			executeEvent(events.pop());
 
 		if (controls.PAUSE && startedCountdown && canPause)
@@ -1659,28 +1634,29 @@ class PlayState extends MusicBeatState
 	 * Returns the camera position of the specified strumline.
 	 * @param strumLine The strumline to get the camera position of.
 	 * @param pos The position to put the camera position in. If `null`, a new FlxPoint will be created.
-	 * @param ignoreInvisible Whenever invisible characters should be ignored.
-	 * @param ignoreInactive Whether inactive characters should be ignored.
+	 * @param skipInvisible Whenever invisible characters should be ignored.
+	 * @param skipInactive Whether inactive characters should be ignored.
 	 * @param out If provided, fills and returns this instance instead of allocating a new one. The caller keeps ownership of `pos` (don't put it back to the pool).
 	**/
-	public inline function getStrumlineCamPos(strumLine:Int, ?pos:FlxPoint = null, ?ignoreInvisible:Bool = true, ?ignoreInactive:Bool = true, ?out:CamPosData = null):CamPosData {
-		return getCharactersCamPos(strumLines.members[strumLine].characters, pos, ignoreInvisible, ignoreInactive, out);
+	public inline function getStrumlineCamPos(strumLine:Int, ?pos:FlxPoint = null, ?skipInvisible:Bool = true, ?skipInactive:Bool = true, ?out:CamPosData = null):CamPosData {
+		return getCharactersCamPos(strumLines.members[strumLine].characters, pos, skipInvisible, skipInactive, out);
 	}
 
 	/**
 	 * Returns the camera position of the specified characters.
 	 * @param chars The characters to get the camera position of.
 	 * @param pos The position to put the camera position in. If `null`, a new FlxPoint will be created.
-	 * @param ignoreInvisible Whenever invisible characters should be ignored.
-	 * @param ignoreInactive Whether inactive characters should be ignored.
+	 * @param skipInvisible Whenever invisible characters should be ignored.
+	 * @param skipInactive Whether inactive characters should be ignored.
 	 * @param out If provided, fills and returns this instance instead of allocating a new one. The caller keeps ownership of `pos` (don't put it back to the pool).
 	**/
-	public dynamic function getCharactersCamPos(chars:Array<Character>, ?pos:FlxPoint = null, ?ignoreInvisible:Bool = true, ?ignoreInactive:Bool = true, ?out:CamPosData = null):CamPosData {
+	public dynamic function getCharactersCamPos(chars:Array<Character>, ?pos:FlxPoint = null, ?skipInvisible:Bool = true, ?skipInactive:Bool = true, ?out:CamPosData = null):CamPosData {
 		if (pos == null) pos = FlxPoint.get();
 		var amount:Int = 0;
 		final cpos = FlxPoint.get();
 		for (c in chars) {
-			if (c == null || (ignoreInvisible && (c.alpha <= 0 || !c.visible || !c.exists)) || (ignoreInactive && !c.active)) continue;
+			if (c == null || (!skipInvisible && (c.alpha <= 0 || !c.visible || !c.exists)) || (!skipInactive && !c.active)) continue;
+
 			c.__getCameraPositionInto(cpos);
 			pos.x += cpos.x;
 			pos.y += cpos.y;
@@ -1711,7 +1687,7 @@ class PlayState extends MusicBeatState
 		if (e.cancelled) return;
 		var event = e.event;
 
-		switch(event.name) {
+		switch (event.name) {
 			case "HScript Call":
 				var scriptPacks:Array<ScriptPack> = [scripts, stateScripts];
 				for (strLine in strumLines.members) for (char in strLine.characters) scriptPacks.push(char.scripts);
@@ -1858,7 +1834,7 @@ class PlayState extends MusicBeatState
 						if (stagePos != null) stagePos.revertCharacter(__chosenChar);
 					}
 					if (stagePos != null) stagePos.prepareCharacter(newChar, event.params[1]);
-					if(event.params[6]) newChar.shader = oldChar.shader;
+					if (event.params[6]) newChar.shader = oldChar.shader;
 
 					if (Flags.CHARACTER_CHANGE_FULL_CACHE) {
 						newChar.isPlayer = oldChar.isPlayer;
@@ -1895,7 +1871,7 @@ class PlayState extends MusicBeatState
 					newChar.scripts.event("onCharacterChange", scriptEvent);
 
 					//refresh icons
-					switch(event.params[0]) {
+					switch (event.params[0]) {
 						case 0:
 							iconP2.setIcon(dad.getIcon());
 						case 1:

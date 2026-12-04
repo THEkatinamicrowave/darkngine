@@ -10,7 +10,7 @@ import lime.tools.imgui.ImGuiTypes;
 class ImGuiUtil {
 	#if IMGUI_ENABLED
 	public static function toImGuiKey(key:FlxKey) {
-		switch(key) {
+		switch (key) {
 			case FlxKey.ANY: return ImGuiKey.None;
 			case FlxKey.NONE: return ImGuiKey.None;
 			case FlxKey.A: return ImGuiKey.A;

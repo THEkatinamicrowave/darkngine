@@ -51,7 +51,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 		if (input == null) return null;
 		if (input.indexOf("${") == -1) return input;
 		var text = "";
-		while(input.length > 0) {
+		while (input.length > 0) {
 			var idx = input.indexOf("${");
 			if (idx == -1) {
 				text += input;
@@ -141,7 +141,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 			for (el in elements) {
 				var type = el.name;
 
-				switch(type) {
+				switch (type) {
 					case "section":
 						if (execAtt(el, "if", true) != true)
 							continue;
@@ -162,7 +162,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 				var x:Float = execAtt(el, "x", 0);
 				var y:Float = execAtt(el, "y", 0);
 
-				var sprite:FlxSprite = switch(type) {
+				var sprite:FlxSprite = switch (type) {
 					case "image":
 						var spr = XMLUtil.createSpriteFromXML(el, "", LOOP);
 						spr.x = x;
@@ -259,7 +259,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 						var texture = "editors/ui/inputbox";
 						var code = "";
 						for (node in getArr(el.elements)) {
-							switch(node.name) {
+							switch (node.name) {
 								case "camSpacing": buttonlist.cameraSpacing = execAtt(node, "value", 0);
 								case "texture": texture = execString(node.getAtt("path")).getDefault(texture);
 								case "code": code = node.innerData;

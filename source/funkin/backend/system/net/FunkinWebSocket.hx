@@ -115,7 +115,7 @@ class FunkinWebSocket implements IFlxDestroyable {
 	private function _onMessage(message:MessageType):Void {
 		var data:OneOfThree<String, Bytes, FunkinPacket> = "";
 
-		switch(message) {
+		switch (message) {
 			case StrMessage(content):
 				data = content;
 				metrics.updateBytesReceived(Bytes.ofString(content).length);

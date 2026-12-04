@@ -116,7 +116,7 @@ final class Logs {
 
 	public static function __showInConsole(text:Array<LogText>) {
 		#if (sys && !mobile)
-		while(__showing) {
+		while (__showing) {
 			Sys.sleep(0.05);
 		}
 		__showing = true;
@@ -128,7 +128,7 @@ final class Logs {
 		Sys.println("\r");
 		__showing = false;
 		#elseif mobile
-		while(__showing) {
+		while (__showing) {
 			Sys.sleep(0.05);
 		}
 		__showing = true;

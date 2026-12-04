@@ -20,7 +20,7 @@ class UIUtil {
 	}
 
 	@:noUsing public static function fixKey(key:FlxKey):FlxKey {
-		return switch(key) {
+		return switch (key) {
 			#if mac
 			case CONTROL: WINDOWS; // Remap control to the meta key
 			#end
@@ -90,7 +90,7 @@ class UIUtil {
 	}
 
 	public static function toUIString(key:FlxKey):String {
-		return switch(key) {
+		return switch (key) {
 			case CONTROL: 		#if mac "Cmd" #else "Ctrl" #end; // ⌘
 			case ALT:			#if mac "Option" #else "Alt" #end;
 			case HOME:			"Home";

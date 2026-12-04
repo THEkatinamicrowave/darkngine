@@ -50,7 +50,7 @@ class UIBaseNotification extends UISliceSprite {
 
 		var margin = 20;
 
-		switch(corner) {
+		switch (corner) {
 			case TOP_LEFT:
 				x = margin;
 				y = margin;
@@ -68,7 +68,7 @@ class UIBaseNotification extends UISliceSprite {
 		defaultX = x;
 		defaultY = y;
 
-		switch(corner) {
+		switch (corner) {
 			case TOP_LEFT | BOTTOM_LEFT:
 				x -= bWidth - margin - 20;
 			case TOP_RIGHT | BOTTOM_RIGHT:

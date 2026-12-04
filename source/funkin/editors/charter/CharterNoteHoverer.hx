@@ -21,7 +21,7 @@ class CharterNoteHoverer extends CharterNote {
 					step = CoolUtil.bound(FlxG.keys.pressed.SHIFT ? ((__mousePos.y-20) / 40) : Charter.instance.quantStep(__mousePos.y/40), 0, Charter.instance.__endStep-1);
 					id = Math.floor(__mousePos.x / 40); y = step * 40; x = id * 40; visible = true; sustainSpr.visible = typeVisible = false;
 					if (!noDefaultAnims)
-						angle = switch(animation.curAnim.curFrame = ((id - Charter.instance.strumLines.getStrumlineFromID(id).startingID) % 4)) {
+						angle = switch (animation.curAnim.curFrame = ((id - Charter.instance.strumLines.getStrumlineFromID(id).startingID) % 4)) {
 							case 0: -90;
 							case 1: 180;
 							case 2: 0;
@@ -80,7 +80,7 @@ class CharterNoteHoverer extends CharterNote {
 							color = draggingNote.color;
 							if (!draggingNote.noDefaultAnims) {
 								frame = __lastFrame;
-								angle = switch(animation.curAnim.curFrame = (draggingNote.id % 4)) {
+								angle = switch (animation.curAnim.curFrame = (draggingNote.id % 4)) {
 									case 0: -90;
 									case 1: 180;
 									case 2: 0;

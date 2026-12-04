@@ -177,7 +177,7 @@ class HScript extends Script {
 			fileName = remappedNames.get(fileName);
 		var fn = '$fileName:${error.line}: ';
 		var err = error.toString();
-		while(err.startsWith(oldfn) || err.startsWith(fn)) {
+		while (err.startsWith(oldfn) || err.startsWith(fn)) {
 			if (err.startsWith(oldfn)) err = err.substr(oldfn.length);
 			if (err.startsWith(fn)) err = err.substr(fn.length);
 		}
@@ -195,7 +195,7 @@ class HScript extends Script {
 			fileName = remappedNames.get(fileName);
 		var fn = '$fileName:${error.line}: ';
 		var err = error.toString();
-		while(err.startsWith(oldfn) || err.startsWith(fn)) {
+		while (err.startsWith(oldfn) || err.startsWith(fn)) {
 			if (err.startsWith(oldfn)) err = err.substr(oldfn.length);
 			if (err.startsWith(fn)) err = err.substr(fn.length);
 		}

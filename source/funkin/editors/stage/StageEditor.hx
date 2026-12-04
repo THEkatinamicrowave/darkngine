@@ -714,7 +714,7 @@ class StageEditor extends UIState {
 	function _edit_undo(_) {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_UNDO_SOUND);
 		var undo = undos.undo();
-		switch(undo) {
+		switch (undo) {
 			case null:
 				// do nothing
 			case CEditInfo(oldInfo, newInfo):
@@ -740,7 +740,7 @@ class StageEditor extends UIState {
 	function _edit_redo(_) {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_REDO_SOUND);
 		var redo = undos.redo();
-		switch(redo) {
+		switch (redo) {
 			case null:
 				// do nothing
 			case CEditInfo(oldInfo, newInfo):
@@ -1075,7 +1075,7 @@ class StageEditor extends UIState {
 
 			for (i=>edge in edges) {
 				if (checkDot(buttonBoxes[i])) {
-					mouseMode = switch(edge) {
+					mouseMode = switch (edge) {
 						case TOP_LEFT: SCALE_TOP_LEFT;
 						case TOP_MIDDLE: SCALE_TOP;
 						case TOP_RIGHT: SCALE_TOP_RIGHT;
@@ -1111,7 +1111,7 @@ class StageEditor extends UIState {
 			if (checkDot(buttonBoxes[i])) {
 				// TODO: make it show both sided arrows when resizing, unless its at minimum size then show only one
 				// TODO: make this rotate with the sprite
-				currentCursor = switch(edge) {
+				currentCursor = switch (edge) {
 					// RESIZE_NESW; //RESIZE_NS; //RESIZE_NWSE; //RESIZE_WE;
 					case TOP_LEFT: RESIZE_TL;
 					case TOP_MIDDLE: RESIZE_T;
@@ -1266,7 +1266,7 @@ enum abstract StageEditorMouseMode(Int) from Int to Int {
 	var ROTATE;
 
 	public function toString():String {
-		return switch(cast this) {
+		return switch (cast this) {
 			case NONE: "NONE";
 			case SCALE_LEFT: "SCALE_LEFT";
 			case SCALE_BOTTOM: "SCALE_BOTTOM";
@@ -1304,7 +1304,7 @@ enum abstract StageEditorEdge(Int) {
 	var ROTATE_CORNER;
 
 	public function toString():String {
-		return switch(cast this) {
+		return switch (cast this) {
 			case NONE: "NONE";
 			case TOP_LEFT: "TOP_LEFT";
 			case TOP_MIDDLE: "TOP_MIDDLE";
@@ -1322,7 +1322,7 @@ enum abstract StageEditorEdge(Int) {
 	}
 
 	public function toInt():Int {
-		return switch(cast this) {
+		return switch (cast this) {
 			case NONE: -1;
 			case TOP_LEFT: 0;
 			case TOP_MIDDLE: 1;

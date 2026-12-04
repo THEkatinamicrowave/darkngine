@@ -50,7 +50,7 @@ class SplashHandler extends FlxTypedGroup<Splash> {
 			add(event.splash);
 
 		// max 8 rendered splashes
-		while(members.length > Flags.MAX_SPLASHES)
+		while (members.length > Flags.MAX_SPLASHES)
 			remove(members[0], true);
 	}
 }

@@ -121,7 +121,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 			// destroy already existing to prevent memory leak!!!
 			/*var asset = cache[asset];
 			if (asset != null) {
-				switch(Type.getClass(asset)) {
+				switch (Type.getClass(asset)) {
 					case lime.graphics.Image:
 						trace("getting rid of image cause replaced");
 						cast(asset, lime.graphics.Image);

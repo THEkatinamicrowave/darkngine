@@ -200,7 +200,7 @@ class NativeAPI {
 	}
 
 	public static function consoleColorToANSI(color:ConsoleColor) {
-		return switch(color) {
+		return switch (color) {
 			case BLACK:			30;
 			case DARKBLUE:		34;
 			case DARKGREEN:		32;
@@ -221,7 +221,7 @@ class NativeAPI {
 	}
 
 	public static function consoleColorToOpenFL(color:ConsoleColor) {
-		return switch(color) {
+		return switch (color) {
 			case BLACK:			0xFF000000;
 			case DARKBLUE:		0xFF000088;
 			case DARKGREEN:		0xFF008800;
@@ -320,7 +320,7 @@ enum abstract CodeCursor(String) {
 	var DRAG_OPEN;// = "dragopen";
 
 	@:to public function toOpenFL():MouseCursor {
-		return @:privateAccess switch(cast this) {
+		return @:privateAccess switch (cast this) {
 			case ARROW: MouseCursor.ARROW;
 			case CROSSHAIR: MouseCursor.__CROSSHAIR;
 			case CLICK: MouseCursor.BUTTON;
@@ -354,7 +354,7 @@ enum abstract CodeCursor(String) {
 	}
 
 	@:to public function toInt():Int {
-		return switch(cast this) {
+		return switch (cast this) {
 			case ARROW: 0;
 			case CROSSHAIR: 1;
 			case CLICK: 2;

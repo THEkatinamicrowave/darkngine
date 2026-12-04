@@ -373,7 +373,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 
 	public function buildCharacter(xml:Access) {
 		for (node in xml.elements)
-			switch(node.name) {
+			switch (node.name) {
 				case "use-extension" | "extension" | "ext":
 					if (!XMLImportedScriptInfo.shouldLoadBefore(node)) continue;
 					prepareInfos(node);
@@ -431,7 +431,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 		else centeredCamera = !isAnimate;
 		
 		for (node in xml.elements) {
-			switch(node.name) {
+			switch (node.name) {
 				case "anim":	
 					if (defaultAimFPS != 24) {
 						if (!node.x.exists("fps")) {

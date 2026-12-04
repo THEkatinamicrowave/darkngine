@@ -299,7 +299,7 @@ class UIContextMenuOptionSpr extends UISliceSprite {
 
 	//Called after all options are created and the context menu width/height is final
 	public function postCreate() {
-		switch(optionType) {
+		switch (optionType) {
 			case SLIDER:
 
 				var sliderWidth = bWidth-50;
@@ -358,7 +358,7 @@ class UIContextMenuOptionSpr extends UISliceSprite {
 
 		parent.lastHoveredOptionIndex = parent.contextMenuOptions.indexOf(this);
 
-		switch(optionType) {
+		switch (optionType) {
 			case SUBMENU:
 				parent.openChildContextMenu(this);
 			case SLIDER:

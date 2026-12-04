@@ -122,7 +122,7 @@ class CharterNote extends UISprite implements ICharterSelectable {
 			return callScriptOnNote('onCharterNoteUpdatePos', this);
 		}
 
-		var destAngle:Float = switch(animation.curAnim.curFrame = (id % 4)) {
+		var destAngle:Float = switch (animation.curAnim.curFrame = (id % 4)) {
 			case 0: 270;
 			case 1: 180;
 			case 2: 0;
@@ -156,7 +156,7 @@ class CharterNote extends UISprite implements ICharterSelectable {
 			if (angleTween != null) {
 				angleTween.cancel();
 				angleTween = null;
-				angle = switch(animation.curAnim.curFrame = (id % 4)) {
+				angle = switch (animation.curAnim.curFrame = (id % 4)) {
 					case 0: 270;
 					case 1: 180;
 					case 2: 0;

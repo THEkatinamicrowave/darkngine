@@ -54,7 +54,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: DarkNgine (Executable Only)
-          path: export/release/linux/bin/DarkNgine
+          path: |
+            export/release/linux/bin/DarkNgine
+            export/release/linux/bin/lime.ndll
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:

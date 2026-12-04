@@ -65,7 +65,7 @@ class Cutscene extends MusicBeatSubstate {
 	public function onResumeCutscene(event:NameEvent) event.name = "Resume";
 
 	public function selectPauseOption(event:NameEvent) {
-		switch(event.name) {
+		switch (event.name) {
 			case 'Skip Cutscene': onSkipCutscene(event);
 			case 'Restart Cutscene': onRestartCutscene(event);
 			case 'Resume Cutscene': onResumeCutscene(event);

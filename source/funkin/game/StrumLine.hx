@@ -156,7 +156,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 
 			if (note.sLen > Conductor.stepCrochet * 0.75) {
 				var len:Float = note.sLen;
-				while(len > 10) {
+				while (len > 10) {
 					total++;
 					len -= Math.min(len, Conductor.stepCrochet);
 				}
@@ -178,7 +178,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 			if (note.sLen > Conductor.stepCrochet * 0.75) {
 				var len:Float = note.sLen;
 				var curLen:Float = 0;
-				while(len > 10) {
+				while (len > 10) {
 					curLen = Math.min(len, Conductor.stepCrochet);
 					notes.members[total-(il++)-1] = prev = new Note(this, note, true, curLen, note.sLen - len, prev);
 					len -= curLen;

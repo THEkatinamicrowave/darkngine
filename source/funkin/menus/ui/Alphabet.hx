@@ -59,7 +59,7 @@ enum abstract AlphabetAlignment(ByteUInt) from ByteUInt to ByteUInt {
 	var RIGHT;
 
 	public function getMultiplier():Float {
-		return switch(this) {
+		return switch (this) {
 			case CENTER: 0.5;
 			case RIGHT: 1.0;
 			default: 0.0;
@@ -68,7 +68,7 @@ enum abstract AlphabetAlignment(ByteUInt) from ByteUInt to ByteUInt {
 
 	@:from
 	public static function fromString(value:String):AlphabetAlignment
-		return switch(value) {
+		return switch (value) {
 			case "left": LEFT;
 			case "center": CENTER;
 			case "right": RIGHT;
@@ -83,7 +83,7 @@ enum abstract CaseMode(ByteUInt) from ByteUInt to ByteUInt {
 
 	@:from
 	public static function fromString(value:String):CaseMode
-		return switch(value) {
+		return switch (value) {
 			case "none": NONE;
 			case "upper": UPPER;
 			case "lower": LOWER;
@@ -503,7 +503,7 @@ class Alphabet extends FlxSprite {
 	}
 
 	final function defaultsIndexOf(data:AlphabetLetterData):Int {
-		//while(i < defaults.length) {
+		//while (i < defaults.length) {
 		for (i in 0...3) {
 			if (defaults[i] == data)
 				return i;

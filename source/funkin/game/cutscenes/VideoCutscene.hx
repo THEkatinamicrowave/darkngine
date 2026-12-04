@@ -121,7 +121,7 @@ class VideoCutscene extends Cutscene {
 
 		if (Assets.exists(subtitlesPath)) {
 			var text = Assets.getText('$subtitlesPath').split("\n");
-			while(text.length > 0) {
+			while (text.length > 0) {
 				var head = text.shift();
 				if (head == null || head.trim() == "")
 					continue; // no head (EOF or empty line), skipping
@@ -139,7 +139,7 @@ class VideoCutscene extends Cutscene {
 
 				var subtitleText:Array<String> = [];
 				var t:String = text.shift();
-				while(t != null && t.trim() != "") {
+				while (t != null && t.trim() != "") {
 					subtitleText.push(t);
 					t = text.shift();
 				}

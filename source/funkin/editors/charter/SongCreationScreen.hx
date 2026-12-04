@@ -372,7 +372,7 @@ class SongCreationScreen extends UISubstateWindow {
 	function saveSongInfo() {
 		if (isImporting)
 		{
-			try switch(engineDropdown.index)
+			try switch (engineDropdown.index)
 			{
 				case 2 /*"V-Slice Project (.fnfc)"*/:
 					var files:Map<String, Any> = [];

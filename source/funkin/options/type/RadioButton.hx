@@ -52,7 +52,7 @@ class RadioButton extends TextOption {
 		if (radio.animation.curAnim == null) radio.animation.play(checked ? "checked" : "unchecked", true);
 		super.update(elapsed);
 
-		if (radio.animation.curAnim.finished) switch(radio.animation.curAnim.name) {
+		if (radio.animation.curAnim.finished) switch (radio.animation.curAnim.name) {
 			case "unchecking": radio.animation.play("unchecked", true);
 			case "checking": radio.animation.play("checked", true);
 		}

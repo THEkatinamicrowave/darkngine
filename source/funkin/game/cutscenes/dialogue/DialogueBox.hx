@@ -72,7 +72,7 @@ class DialogueBox extends FunkinSprite {
 			text.font = Paths.font(textNode.getAtt("font").getDefault("vcr.ttf"));
 			text.antialiasing = textNode.getAtt("antialiasing").getDefault("false") == "true";
 			if (textNode.has.borderStyle) {
-				text.borderStyle = switch(textNode.att.borderStyle.trim().toLowerCase()) {
+				text.borderStyle = switch (textNode.att.borderStyle.trim().toLowerCase()) {
 					case "none": NONE;
 					case "shadow": SHADOW;
 					case "outline_fast": OUTLINE_FAST;

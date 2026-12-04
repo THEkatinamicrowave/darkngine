@@ -27,7 +27,7 @@ class BaseCommand {
 		var i:Int = 0;
 		var curStr = "";
 		var parseState = 0;
-		while(true) {
+		while (true) {
 			var char = raw.charAt(i);
 			if (parseState == 0 && char == " ") {
 				if (curStr != "") args.push(curStr);

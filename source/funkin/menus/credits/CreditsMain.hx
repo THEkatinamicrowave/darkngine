@@ -83,7 +83,7 @@ class CreditsMain extends TreeMenu {
 				}
 				var name = node.getAtt("name");
 
-				switch(node.name) {
+				switch (node.name) {
 					case "credit":
 						var opt:PortraitOption = new PortraitOption(name, desc, function() if (node.has.url) CoolUtil.openURL(node.att.url),
 							node.has.icon && Paths.assetsTree.existsSpecific(Paths.image('credits/${node.att.icon}'), "IMAGE", source) ?

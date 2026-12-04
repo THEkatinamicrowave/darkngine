@@ -220,7 +220,7 @@ class CharterEvent extends UISliceSprite implements ICharterSelectable {
 			}
 		}
 
-		switch(event.name) {
+		switch (event.name) {
 			case "Time Signature Change":
 				if (event.params != null && (event.params[0] >= 0 || event.params[1] >= 0)) {
 					var group = new EventIconGroup();
@@ -396,7 +396,7 @@ class CharterEvent extends UISliceSprite implements ICharterSelectable {
 	}
 
 	public function refreshEventIcons() {
-		while(icons.length > 0) {
+		while (icons.length > 0) {
 			var i = icons.shift();
 			members.remove(i);
 			i.destroy();
@@ -496,7 +496,7 @@ class EventNumber extends FlxSprite {
 		else {
 			var decimals:Float = FlxMath.roundDecimal(Math.abs(number % 1), precision);
 			if (decimals > 0) this.digits.insert(0, FRAME_POINT);
-			while(decimals > 0) {
+			while (decimals > 0) {
 				this.digits.push(Math.floor(decimals * 10));
 				decimals = FlxMath.roundDecimal((decimals * 10) % 1, precision);
 			}

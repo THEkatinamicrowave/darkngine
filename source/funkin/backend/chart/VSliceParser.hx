@@ -108,7 +108,7 @@ class VSliceParser {
 			{
 				case "FocusCamera":
 					var isPosOnly = false;
-					var arr:Array<Dynamic> = [switch(values is Int ? values : values.char) {
+					var arr:Array<Dynamic> = [switch (values is Int ? values : values.char) {
 						// more cases here in the future if they add em? (i hope not)  - Nex
 						case 0: 1;
 						case 1: 0;
@@ -141,7 +141,7 @@ class VSliceParser {
 					result.events.push({
 						time: event.t,
 						name: "Play Animation",
-						params: [switch(values.target) {
+						params: [switch (values.target) {
 							case 'boyfriend' | 'bf' | 'player': 1;
 							case 'dad' | 'opponent': 0;
 							default /*case 'girlfriend' | 'gf'*/: 2;  // usually the default should be the stage prop but we dont have that sooo  - Nex

@@ -159,7 +159,7 @@ class UIState extends MusicBeatState {
 	public function openContextMenu(options:Array<UIContextMenuOption>, ?callback:UIContextMenuCallback, ?x:Float, ?y:Float, ?w:Int) {
 		playEditorSound(Flags.DEFAULT_EDITOR_WINDOWAPPEAR_SOUND);
 		var state = FlxG.state;
-		while(state.subState != null && !(state._requestSubStateReset && state._requestedSubState == null))
+		while (state.subState != null && !(state._requestSubStateReset && state._requestedSubState == null))
 			state = state.subState;
 
 		state.persistentDraw = true;

@@ -39,7 +39,7 @@ class FlagMacro {
 			switch (field.kind) {
 				case FVar(type, expr):
 					var isNullable = false;
-					switch(type) {
+					switch (type) {
 						case TPath({name: "Null", pack: [], params: [TPType(p)]}):
 							type = p;
 							isNullable = true;
@@ -50,7 +50,7 @@ class FlagMacro {
 					for (meta in field.meta) {
 						if (meta.name == ":also") {
 							for (param in meta.params) {
-								switch(param.expr) {
+								switch (param.expr) {
 									case EField(_, _):
 										alsos.push(param);
 									default:
@@ -62,7 +62,7 @@ class FlagMacro {
 
 					if (expr == null) Context.error('Flag ' + field.name + ' must have a default value', field.pos);
 					if (type == null) {
-						switch(expr.expr) {
+						switch (expr.expr) {
 							case EConst(CIdent("true")) | EConst(CIdent("false")):
 								type = macro: Bool;
 							case EConst(CInt(_)):
@@ -79,7 +79,7 @@ class FlagMacro {
 					var parser:Expr = null;
 					var customCheck:Expr = null;
 
-					switch(type) {
+					switch (type) {
 						case macro: Array<TrimmedString>:
 							field.kind = FVar(macro: Array<String>, expr);
 							parser = macro value.split(",").map((e) -> e == 'NULL' ? null : e.trim());
@@ -111,9 +111,9 @@ class FlagMacro {
 							var values:Array<String> = [];
 
 							for (param in params) {
-								switch(param) {
+								switch (param) {
 									case TPExpr(e):
-										switch(e.expr) {
+										switch (e.expr) {
 											case EConst(CString(s, kind)):
 												if (chosenType != NONE && chosenType != STRING)
 													Context.error("Flag " + field.name + " Allow<> can only have one type", field.pos);
@@ -136,7 +136,7 @@ class FlagMacro {
 
 							var didFind = false;
 							for (v in values) {
-								switch(expr.expr) {
+								switch (expr.expr) {
 									case EConst(CString(s, kind)):
 										if (v == s)
 											didFind = true;
@@ -194,7 +194,7 @@ class FlagMacro {
 					}
 
 					if (isNullable) {
-						switch(field.kind) {
+						switch (field.kind) {
 							case FVar(t, e):
 								field.kind = FVar(TPath({name: "Null", pack: [], params: [TPType(t)]}), e);
 							default:
@@ -235,7 +235,7 @@ class FlagMacro {
 			}
 
 			if (hasLazy) {
-				switch(field.kind) {
+				switch (field.kind) {
 					case FVar(t, expr):
 						field.kind = FVar(t, null);
 					default:

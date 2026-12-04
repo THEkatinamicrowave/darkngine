@@ -22,7 +22,7 @@ class FunkinSaveMacro {
 		for (field in fields) {
 			if (!field.access.contains(AStatic)) continue;
 
-			switch(field.kind) {
+			switch (field.kind) {
 				case FVar(type, expr):
 					if (field.name == saveFieldName) continue;
 					var valid:Bool = true;

@@ -234,7 +234,7 @@ class Main extends Sprite
 		_tickFocused = FlxG.game.ticks;
 	}
 
-	private static function onStateSwitch() {
+	private static function onStateswitch () {
 		scaleMode.resetSize();
 	}
 

@@ -83,7 +83,7 @@ class PlaytestingWarningSubstate extends MusicBeatSubstate
 
 		for (i => option in options) {
 			option.x = FlxG.width * ((1+i)/4) - (option.fieldWidth/2);
-			switch(i) {
+			switch (i) {
 				case 1: option.x -= 20;
 			}
 			if (i == curSelected) indicator.x = option.x + (option.fieldWidth/2) - (indicator.fieldWidth/2);
