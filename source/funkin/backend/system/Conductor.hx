@@ -363,7 +363,7 @@ final class Conductor
 		}
 	}
 
-	private static function onStateswitch (newState:FlxState) {
+	private static function onStateSwitch(newState:FlxState) {
 		if (FlxG.sound.music == null)
 			reset();
 	}

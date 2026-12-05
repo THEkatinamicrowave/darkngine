@@ -44,6 +44,6 @@ final class EventManager {
 		FlxG.signals.preStateCreate.add(onStateSwitch);
 	}
 
-	private static inline function onStateswitch (newState:FlxState)
+	private static inline function onStateSwitch(newState:FlxState)
 		reset();
 }
