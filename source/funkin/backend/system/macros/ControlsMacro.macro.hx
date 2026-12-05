@@ -168,7 +168,7 @@ class ControlsMacro
 	static function generateSwitchCase(expr:Expr, cases:Array<Case>, defaultCase:Expr): Expr
 	{
 		return {
-			expr: Eswitch(expr, cases, defaultCase),
+			expr: ESwitch(expr, cases, defaultCase),
 			pos: Context.currentPos()
 		}
 	}
