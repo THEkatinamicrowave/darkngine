@@ -21,6 +21,7 @@ import funkin.backend.scripting.DummyScript;
 import funkin.backend.scripting.Script;
 import funkin.backend.scripting.ScriptPack;
 import funkin.backend.scripting.events.*;
+import hscript.utils.UnsafeReflect;
 import funkin.backend.scripting.events.gameplay.*;
 import funkin.backend.scripting.events.note.*;
 import funkin.backend.scripting.events.character.CharacterChangeEvent;
@@ -808,8 +809,8 @@ class PlayState extends MusicBeatState
 		for (content in Paths.getFolderContent('images/game/score/', true, BOTH))
 			graphicCache.cache(Paths.getPath(content));
 
-		for (i in 1...4) {
-			FlxSoundData.fromAssetKey(Paths.sound('missnote' + Std.string(i)), false);
+		for (i in Flags.DEFAULT_MISS_SOUNDS) {
+			FlxSoundData.fromAssetKey(Paths.sound(i), false);
 		}
 		#end
 
@@ -1700,7 +1701,7 @@ class PlayState extends MusicBeatState
 					if (pack.publicVariables.exists(event.params[0])) {
 						var func = pack.publicVariables.get(event.params[0]);
 						if (func != null && Reflect.isFunction(func))
-							Reflect.callMethod(null, func, args);
+							UnsafeReflect.callMethodSafe(null, func, args);
 					}
 				}
 
@@ -1708,7 +1709,7 @@ class PlayState extends MusicBeatState
 				if (Script.staticVariables.exists(event.params[0])) {
 					var func = Script.staticVariables.get(event.params[0]);
 					if (func != null && Reflect.isFunction(func))
-						Reflect.callMethod(null, func, args);
+						UnsafeReflect.callMethodSafe(null, func, args);
 				}
 			case "Camera Movement":
 				var tween = eventsTween.get("cameraMovement");
@@ -1831,7 +1832,9 @@ class PlayState extends MusicBeatState
 					var stagePos = stage.getCharPos(newChar, !event.params[7] ? strumLines.members[event.params[0]].data.position : null, !event.params[7]);
 					if (__chosenChar != null) {
 						__chosenChar.revive();
-						if (stagePos != null) stagePos.revertCharacter(__chosenChar);
+						if (stagePos != null) {
+							stagePos.resetCharacter(__chosenChar);
+						}
 					}
 					if (stagePos != null) stagePos.prepareCharacter(newChar, event.params[1]);
 					if (event.params[6]) newChar.shader = oldChar.shader;
