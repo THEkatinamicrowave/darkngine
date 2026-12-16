@@ -1206,11 +1206,13 @@ class PlayState extends MusicBeatState
 		curSongID = curSong.replace(" ", "-");
 
 		FlxG.sound.setMusic(inst = FlxG.sound.load(Paths.inst(SONG.meta.name, difficulty, SONG.meta.instSuffix)));
+		if (inst.data != null) inst.data.volume = SONG.meta.volume;
 
 		var vocalsPath = Paths.voices(SONG.meta.name, difficulty, SONG.meta.vocalsSuffix);
-		if (SONG.meta.needsVoices && Assets.exists(vocalsPath))
+		if (SONG.meta.needsVoices && Assets.exists(vocalsPath)) {
 			vocals = FlxG.sound.load(Options.streamedVocals ? vocalsPath : FlxSoundData.fromAssetKey(vocalsPath, false));
-		else
+			if (vocals.data != null) vocals.data.volume = SONG.meta.volume;
+		} else
 			vocals = new FlxSound();
 
 		FlxG.sound.defaultMusicGroup.add(vocals);
@@ -2428,8 +2430,11 @@ class PlayState extends MusicBeatState
 
 	public function addScript(file:String) {
 		var ext = Path.extension(file).toLowerCase();
-		if (Script.scriptExtensions.contains(ext))
-			scripts.add(Script.create(file));
+		if (Script.scriptExtensions.contains(ext)) {
+			var script = Script.create(file);
+			if (!Flags.DISPATCH_DUMMY_SCRIPT && script is DummyScript) return;
+			scripts.add(script);
+		}
 	}
 
 	// GETTERS & SETTERS

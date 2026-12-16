@@ -161,6 +161,7 @@ class CharterStrumline extends UISprite {
 
 		if (vocals == null) vocals.alive = (vocals = FlxG.sound.list.recycle(FlxSound)).exists = true;
 		if (asset != null) {
+			asset.volume = PlayState.SONG.meta.volume;
 			vocals.reset();
 			vocals.loadEmbedded(asset);
 			hasVocals = true;
