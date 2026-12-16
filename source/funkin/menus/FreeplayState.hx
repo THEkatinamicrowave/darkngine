@@ -431,8 +431,13 @@ class FreeplayState extends MusicBeatState
 		}
 		#end
 
-		var text = validDifficulties ? curDifficulties[curDifficulty].toUpperCase() + (curSong != songs[curSelected] ? ' (${curSong.variant.toUpperCase()})' : '') : '-';
-		diffText.text = curDifficulties.length > 1 ? '< $text >' : text;
+		var text = '-';
+		if (validDifficulties) {
+			text = curDifficulties[curDifficulty];
+			if(TU.exists('diff.$text')) text = TU.translate('diff.$text');
+			if (curSong != songs[curSelected]) text += ' (${curSong.variant})';
+		}
+		diffText.text = (curDifficulties.length > 1 ? '< $text >' : text).toUpperCase();
 	}
 
 	function updateScore() {
