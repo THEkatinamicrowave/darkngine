@@ -192,7 +192,7 @@ class CharterBackdrop extends FlxTypedGroup<FlxBasic> {
 		cameraHighlight = new CameraHighlight(this);
 		cameraHighlight.makeSolid(1, 1, 0xFFFFFFFF);
 		add(cameraHighlight);
-		
+
 		waveformSprite = new FlxSprite().makeSolid(1, 1, 0xFF000000);
 		waveformSprite.scale.set(160, 1);
 		waveformSprite.updateHitbox();

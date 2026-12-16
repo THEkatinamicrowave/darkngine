@@ -43,7 +43,7 @@ function onStartCountdown()
 function spawnTankmen() {
 	var time = Conductor.songPosition;
 	//trace(spawnTimes);
-	while(spawnTimes.length > 0 && spawnTimes[spawnTimes.length-1][0] - 1500 < time) {
+	while (spawnTimes.length > 0 && spawnTimes[spawnTimes.length-1][0] - 1500 < time) {
 		var tankmen = getTankman(spawnTimes.pop());
 
 		//trace("Spawning Tankman", tankmen.sprite.offset, tankmen.goingRight);

@@ -44,7 +44,7 @@ class ModsFolder {
 	 * Whenever its the first time mods has been reloaded.
 	 */
 	private static var __firstTime:Bool = true;
-	
+
 	@:dox(hide) public static var modsListSortCache:StringMap<Array<String>> = new StringMap();
 
 	/**
@@ -126,7 +126,7 @@ class ModsFolder {
 		#if MOD_SUPPORT
 		// Mods directory does not exist yet, create it
 		if (!FileSystem.exists(modsPath)) FileSystem.createDirectory(modsPath);
-		
+
 		final modsList:Array<String> = FileSystem.readDirectory(modsPath);
 
 		if (modsList == null || modsList.length <= 0) return mods;
@@ -135,7 +135,7 @@ class ModsFolder {
 			if (FileSystem.isDirectory(modsPath + modFolder)) mods.push(modFolder);
 			else if (Flags.ALLOWED_ZIP_EXTENSIONS.contains(Path.extension(modFolder))) mods.push(Path.withoutExtension(modFolder));
 		}
-		
+
 		if (sortingOptions != null) {
 			var sortForge:StringBuf = new StringBuf();
 			for (i in mods) {
@@ -146,7 +146,7 @@ class ModsFolder {
 			sortForge.add(Std.string(sortingOptions.descending ? 1 : 0));
 
 			sortForge.add(sortingOptions.mode);
-			
+
 			final sortForgePure:String = sortForge.toString();
 
 			if (modsListSortCache.exists(sortForgePure))

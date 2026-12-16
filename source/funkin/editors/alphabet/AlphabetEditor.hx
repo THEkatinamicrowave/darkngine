@@ -158,12 +158,12 @@ class AlphabetEditor extends UIState {
 
 		topMenuSpr = new UITopMenu(topMenu);
 		topMenuSpr.cameras = uiGroup.cameras = [uiCamera];
-		
+
 		tape = new Alphabet(0, 70, "", __typeface);
 		tape.alignment = CENTER;
 		tape.renderMode = MONOSPACE;
 		add(tape);
-		
+
 		bigLetter = new Alphabet(0, 0, "", "<SKIP>");
 		bigLetter.copyData(tape);
 		bigLetter.alignment = CENTER;
@@ -325,7 +325,7 @@ class AlphabetEditor extends UIState {
 					case LOWER: glyphChar.label.text.charAt(glyphChar.label.text.length - 1).toLowerCase();
 					case NONE: glyphChar.label.text.charAt(glyphChar.label.text.length - 1);
 				};
-				
+
 				confirmGlyph.selectable = true;
 				deleteGlyph.selectable = tape.manualLetters.contains(lastChar);
 				confirmGlyph.field.text = translate(deleteGlyph.selectable ? "glyph.editGlyph" : "glyph.newGlyph");
@@ -359,7 +359,7 @@ class AlphabetEditor extends UIState {
 		if (currentFocus == null) {
 			if (FlxG.keys.justPressed.ANY)
 				UIUtil.processShortcuts(topMenu);
-			
+
 			if (curSelectedComponent != null) {
 				if (FlxG.keys.pressed.K) {
 					curSelectedComponent.y -= 100 * elapsed;
@@ -432,7 +432,7 @@ class AlphabetEditor extends UIState {
 		bigLetter.screenCenter();
 
 		checkForFailed();
-		
+
 		while (componentList.buttons.members.length > 0)
 			componentList.remove(componentList.buttons.members[0]);
 		for (i in curSelectedData.startIndex...curSelectedData.components.length) {

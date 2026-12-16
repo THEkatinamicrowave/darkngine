@@ -308,7 +308,7 @@ class MusicBeatState extends FlxState implements IBeatCancellableReceiver
 		if (!e.cancelled)
 			super.openSubState(e.substate is FlxSubState ? cast e.substate : subState);
 	}
-	
+
 	public override function closeSubState() {
 		var e = event("onCloseSubState", EventManager.get(StateEvent).recycle(subState));
 		if (!e.cancelled)

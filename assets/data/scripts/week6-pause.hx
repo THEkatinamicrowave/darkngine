@@ -101,7 +101,7 @@ function enterOption() if (canDoShit) {
 	var option = menuItems[curSelected];
 	enterSFX.play();
 
-	switch(option) {
+	switch (option) {
 		case "Resume", "Exit to menu":
 			canDoShit = false;
 			for (t in texts) t.visible = false;

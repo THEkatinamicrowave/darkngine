@@ -57,7 +57,7 @@ class Utils {
 		while (stack.length > 0) {
 			final op = stack.shift();
 			final next = stack.shift();
-			switch(op) {
+			switch (op) {
 				case '&':
 					result = result && next;
 				case '|':

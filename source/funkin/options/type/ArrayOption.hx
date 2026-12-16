@@ -37,7 +37,7 @@ class ArrayOption extends TextOption {
 
 		var fieldValue = Reflect.field(parent, optionName);
 		if (fieldValue != null) currentSelection = CoolUtil.maxInt(0, options.indexOf(fieldValue));
-	
+
 		__selectionText = new Alphabet(0, 20, formatTextOption(), 'bold');
 		super(text, desc);
 		add(__selectionText);

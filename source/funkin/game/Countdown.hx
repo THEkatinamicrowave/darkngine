@@ -131,7 +131,7 @@ class Countdown extends FlxTypedSpriteGroup<FlxSprite> {
 			this.event.cancelled = false;
 		}
 	}
-	
+
 	public function makeTween(sprite:FlxSprite, values:Dynamic, easing:EaseFunction):VarTween {
 		return FlxTween.tween(sprite, values, (this.duration / this.speed), {
 			ease: easing,

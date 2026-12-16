@@ -68,7 +68,7 @@ class Flags {
 	public static var REPO_NAME:String = "darkngine";
 	public static var REPO_OWNER:String = "THEkatinamicrowave";
 	public static var REPO_URL:String = 'https://github.com/$REPO_OWNER/$REPO_NAME';
-	
+
 	public static var CNE_NAME:String = "CodenameEngine";
 	public static var CNE_OWNER:String = "CodenameCrew";
 	public static var CNE_URL:String = 'https://github.com/$CNE_OWNER/$CNE_NAME';
@@ -204,11 +204,11 @@ class Flags {
 	public static var DEFAULT_HUD_ZOOM_MULT:Float = 0.03;
 	public static var DEFAULT_CAM_ZOOM_LERP:Float = 0.05;
 	public static var DEFAULT_HUD_ZOOM_LERP:Float = 0.05;
-	
+
 	// Font configuration
 	public static var DEFAULT_FONT:String = "vcr.ttf";
 	public static var DEFAULT_FONT_SIZE:Int = 16;
-	
+
 	public static var DEFAULT_ALT_ANIM_SUFFIX:String = "-alt";
 
 	// to translate these you need to convert them into ids

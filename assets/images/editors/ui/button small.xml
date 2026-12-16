@@ -10,7 +10,7 @@
 	<SubTexture name="normal-bottomleft" x="0" y="9.5" width="2" height="2"/>
 	<SubTexture name="normal-bottom" x="2" y="9.5" width="6" height="2"/>
 	<SubTexture name="normal-bottomright" x="8" y="9.5" width="2" height="2"/>
-	
+
 	<SubTexture name="hover-topleft" x="10" y="0" width="2" height="2"/>
 	<SubTexture name="hover-top" x="12" y="0" width="6" height="2"/>
 	<SubTexture name="hover-topright" x="18" y="0" width="2" height="2"/>
@@ -20,7 +20,7 @@
 	<SubTexture name="hover-bottomleft" x="10" y="9.5" width="2" height="2"/>
 	<SubTexture name="hover-bottom" x="12" y="9.5" width="6" height="2"/>
 	<SubTexture name="hover-bottomright" x="18" y="9.5" width="2" height="2"/>
-	
+
 	<SubTexture name="pressed-topleft" x="20" y="0" width="2" height="2"/>
 	<SubTexture name="pressed-top" x="22" y="0" width="6" height="2"/>
 	<SubTexture name="pressed-topright" x="28" y="0" width="2" height="2"/>

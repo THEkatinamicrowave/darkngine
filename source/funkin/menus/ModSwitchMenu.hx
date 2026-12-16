@@ -260,7 +260,7 @@ class ModSwitchMenu extends MusicBeatSubstate {
 
 		if (inAddons) {
 			title.alignment = desc.alignment = RIGHT;
-			
+
 			title.text = TU.translate("mods.addonsTitle");
 			desc.text = addonsChanged() ? TU.translate("mods.addonsChanged") : "";
 		} else {

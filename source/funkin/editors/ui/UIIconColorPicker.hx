@@ -13,7 +13,7 @@ class UIIconColorPicker extends UISliceSprite {
 
 	public var pickerButton:UIButton;
 	public var pickerIcon:FlxSprite;
-	
+
 	public function new(x:Float, y:Float, icon:String, antialaising:Bool, colorWheel:UIColorwheel) {
 		super(x, y, 12+125+12, 4+125+4+32+12, 'editors/ui/inputbox');
 
@@ -51,7 +51,7 @@ class UIIconColorPicker extends UISliceSprite {
 		} else {
 			iconSprite.loadGraphic(__path = path, true, 150, 150);
 		}
-		
+
 
 		iconSprite.scale.set(125/150, 125/150);
 		iconSprite.updateHitbox();

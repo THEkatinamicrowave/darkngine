@@ -331,7 +331,7 @@ class KeybindsOptions extends MusicBeatSubstate {
 		var filePaths:Array<String> = [];
 		for (modName in ModsFolder.getLoadedMods()) {
 			var folder = Paths.xml('config/controls/LIB_$modName');
-			
+
 			if (Assets.exists(folder)) filePaths.push(folder);
 		}
 

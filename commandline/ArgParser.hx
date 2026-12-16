@@ -19,7 +19,7 @@ class ArgParser {
 		this.options = new Map();
 		final copy = args.copy();
 		var i = 0;
-		while(copy.length > 0) {
+		while (copy.length > 0) {
 			var arg = copy.shift();
 			// this parses the -NAME=VALUE
 			if (arg.startsWith("-")) {
@@ -33,7 +33,7 @@ class ArgParser {
 				if (!isLongKey) {
 					// Allow -ABC to be parsed as -A -B -C
 					// Values will only work for the last one
-					while(longName.length > 1) {
+					while (longName.length > 1) {
 						var name = rename(longName.charAt(0));
 						options.set(name, null);
 						longName = longName.substr(1);

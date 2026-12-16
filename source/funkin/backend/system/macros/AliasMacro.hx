@@ -28,7 +28,7 @@ class AliasMacro {
 		#if display
 		return Context.getBuildFields();
 		#end
-		
+
 		var fields = Context.getBuildFields();
 		var ogFieldCount = fields.length;
 

@@ -1,5 +1,5 @@
 function beatHit(curBeat) {
-	switch(curBeat) {
+	switch (curBeat) {
 		case 16:
 			gfSpeed = 2;
 		case 48:

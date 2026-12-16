@@ -280,7 +280,7 @@ class FunkinSprite extends FlxAnimate implements IBeatReceiver implements IOffse
 
 	public inline function hasAnim(AnimName:String):Bool
 		return animation.exists(AnimName);
-	
+
 	public inline function getAnimName()
 		return animation.name;
 

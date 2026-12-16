@@ -69,7 +69,7 @@ class FramerateCounter extends Sprite {
 
 		var lowest = history[0];
 		for (f in history) if (f < lowest || f == 0) lowest = f;
-		
+
 		var changed = false;
 		final lowFPSText = "/1%: " + Math.round(lowest);
 		if (lowFPS.text != lowFPSText) {

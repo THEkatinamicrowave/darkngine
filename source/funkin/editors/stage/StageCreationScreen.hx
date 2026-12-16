@@ -61,5 +61,4 @@ class StageCreationScreen extends UISubstateWindow {
 			path: stagePathTextBox.label.text
 		});
 	}
-
 }

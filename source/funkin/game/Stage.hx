@@ -363,7 +363,7 @@ class Stage extends FlxBasic implements IBeatReceiver {
 			state.add(char);
 		}
 	}
-	
+
 	/**
 	 * Reverts the changes done by the stage position
 	 * @param char The character

@@ -149,7 +149,7 @@
 
 	<section if="previewSprite != null">
 		<title name="previewTitle" x="20" y="self.winHeight - 150" text="${translate('transformPreview')}" size="15" />
-    </section>
+	</section>
 
 	<exec>
 		var prevText = spriteTextBox.label.text;
@@ -166,7 +166,7 @@
 				if (animated) previewSprite.frames = Paths.getFrames(newSprite, previewSprite.animateSettings);
 				else previewSprite.loadGraphic(Paths.image(newSprite));
 				previewSprite.updateHitbox();
-				
+
 				ratio = previewSprite.width / previewSprite.height;
 				previewSprite.colorTransform.__identity();
 			} else if (!spriteExists) {
@@ -174,7 +174,7 @@
 			}
 			prevText = text; 
 		}
-		
+
 		function onUpdate() {
 			if (nameTextBox.label.text != prevID)
 				self.winTitle = self.titleSpr.text = translate('win-sprite-title', [nameTextBox.label.text]);

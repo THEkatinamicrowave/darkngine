@@ -16,7 +16,7 @@ class AssetsLibraryList extends AssetLibrary {
 	}
 
 	public var rootDirectory:String = "./assets";
-	
+
 	// is true if any library in `libraries` contains some kind of compressed library. 
 	public var hasCompressedLibrary(get, never):Bool;
 	function get_hasCompressedLibrary():Bool {

@@ -6,7 +6,7 @@ var trail:FlxTrail;
 
 function postCreate() {
 	if (PlayState.instance == null) disableScript();
-	
+
 	trail = new FlxTrail(self, null, 4, 0.4, 0.3, 0.069);
 }
 

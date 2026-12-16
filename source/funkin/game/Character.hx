@@ -157,7 +157,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 			tryDance();
 
 		__lockAnimThisFrame = false;
-		
+
 		scripts.callOne("postUpdate", elapsed);
 	}
 
@@ -351,7 +351,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 			scale.x *= -1;
 			__reverseTrailProcedure = true;
 		}
-	
+
 	public dynamic function afterTrailCache()
 		if (__reverseTrailProcedure) {
 			flipX = !flipX;
@@ -429,14 +429,14 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 
 		if (cachedFrames.exists(curCharacter)) this.frames = cachedFrames.get(curCharacter);
 		else XMLUtil.appendSpriteSheetsFromXML(this, xml, 'characters/');
-		
+
 		if (xml.x.exists("centercam")) centeredCamera = (xml.x.get("centercam") == "true");
 		else if (Flags.USE_LEGACY_CENTER_CAM) centeredCamera = true;
 		else centeredCamera = !isAnimate;
-		
+
 		for (node in xml.elements) {
 			switch (node.name) {
-				case "anim":	
+				case "anim":
 					if (defaultAnimFPS != 24) {
 						if (!node.x.exists("fps")) {
 							node.x.set('fps', Std.string(defaultAnimFPS));
@@ -586,11 +586,11 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 
 		var lastIndex = scripts.scripts.indexOf(this.script);
 		if (lastIndex >= 0) {
-			if(script == null || (!Flags.DISPATCH_DUMMY_SCRIPT && script is DummyScript)) // last != null && new is unusable
+			if (script == null || (!Flags.DISPATCH_DUMMY_SCRIPT && script is DummyScript)) // last != null && new is unusable
 				scripts.scripts.splice(lastIndex, 1);
 			else // last != null && new != null
 				scripts.scripts[lastIndex] = script;
-		} else if(script != null && (Flags.DISPATCH_DUMMY_SCRIPT || !(script is DummyScript))) // last == null, DummyScripts are only dispatched if Flags.DISPATCH_DUMMY_SCRIPT is on
+		} else if (script != null && (Flags.DISPATCH_DUMMY_SCRIPT || !(script is DummyScript))) // last == null, DummyScripts are only dispatched if Flags.DISPATCH_DUMMY_SCRIPT is on
 			scripts.insert(0, script);
 
 		return this.script = script;
@@ -623,7 +623,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 			} catch (e) {
 				Logs.trace('Error while loading character ${character}: ${e}', ERROR);
 
-				if(character == FALLBACK_CHARACTER){
+				if (character == FALLBACK_CHARACTER) {
 					xml = new Access(Xml.parse('<character/>').firstElement());
 					break;
 				}

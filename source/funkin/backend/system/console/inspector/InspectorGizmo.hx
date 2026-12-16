@@ -115,7 +115,7 @@ class InspectorGizmo {
 			var minY = Lib.application.window.y + FlxG.scaleMode.offset.y;
 			var maxX = Lib.application.window.x + FlxG.scaleMode.offset.x + FlxG.scaleMode.gameSize.x;
 			var maxY = Lib.application.window.y + FlxG.scaleMode.offset.y + FlxG.scaleMode.gameSize.y;
-			
+
 			if (x < minX) x = minX;
 			if (y < minY) y = minY;
 			if (right > maxX) right = maxX;
@@ -180,9 +180,8 @@ class InspectorGizmo {
 				showScaleGizmo(sprite, position);
 			}
 
-			ImGui.end();	
+			ImGui.end();
 		}
-
 	}
 
 	function showPositionGizmo(object:FlxObject, position:FlxPoint) {

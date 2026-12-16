@@ -16,7 +16,7 @@ class CharterPreviewStrumLine extends FlxTypedGroup<FlxSprite>
 			member.destroy();
 		}
 		clear();
-			
+
 		var strumAnimPrefix = ["left", "down", "up", "right"];
 		for (i in 0...keyCount) {
 			var strum = new FlxSprite();

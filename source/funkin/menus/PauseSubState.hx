@@ -188,7 +188,6 @@ class PauseSubState extends MusicBeatSubstate
 					CoolUtil.playMenuSong();
 					FlxG.switchState(PlayState.isStoryMode ? new StoryMenuState() : new FreeplayState());
 				}
-
 		}
 	}
 	override function destroy()

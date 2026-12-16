@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <language>
 	<group name="General Editor Translations" prefix="editor.">
 		<str id="autosavingIn">Salvataggio automatico in {0} secondi{1}</str>
@@ -229,11 +229,11 @@
 					<str id="showBeatsSeparator">Mostra Separatore delle Battute</str>
 					<str id="showCameraHighlights">Mostra Punti Salienti della Telecamera</str><!--Si potrebbe tradurre come evidenziazione, ma suona brutto - Nile-->
 					<str id="rainbowWaveforms">Waveform Arcobaleno</str>
-                    <str id="lowDetailWaveforms">Waveform a Dettagli Ridotti</str> <!--Letteralmente sarebbe "Forme d'onda", ma ha più senso tenere "Waveforms" - Nile-->
+					<str id="lowDetailWaveforms">Waveform a Dettagli Ridotti</str> <!--Letteralmente sarebbe "Forme d'onda", ma ha più senso tenere "Waveforms" - Nile-->
 					<str id="scrollLeft">Scorri a sinistra</str>
 					<str id="scrollRight">Scorri a destra</str>
 					<str id="scrollReset">Resetta Scorrimento</str>
-                </group>
+				</group>
 
 				<str id="topBar.song">Canzone</str>
 				<group name="SongMenu" prefix="song.">
@@ -246,7 +246,7 @@
 					<str id="hitsounds">Battiti</str>
 				</group>
 
-                <group name="BookmarkMenu" prefix="bookmarks.">
+				<group name="BookmarkMenu" prefix="bookmarks.">
 					<str id="addBookmarkHere">Aggiungi Segnalibro Qui</str>
 					<str id="editBookmarkList">Modifica Lista Segnalibri</str>
 					<str id="goTo">Vai a "{0}"</str>
@@ -293,7 +293,7 @@
 					<str id="forwardStep">Vai avanti di un movimento</str>
 					<str id="metronome">Metronomo</str>
 					<str id="visualMetronome">Metronomo Visivo</str>
-                </group>
+				</group>
 			</group>
 
 			<group name="NoteTypes" prefix="noteTypes.">
@@ -344,8 +344,8 @@
 			<group name="Notifications" prefix="popup.">
 				<str id="savedChartAt">Salvato il chart in {0}!</str>
 			</group>
-        </group>
-    </group>
+		</group>
+	</group>
 
 	<group name="CharacterEditor">
 		<group name="CharacterSelection" prefix="characterSelection.">
@@ -353,9 +353,9 @@
 			<str id="acceptCharacter">Premi CONFERMA per modificare questo Personaggio.</str>
 			<str id="newCharacter">Nuovo Personaggio</str>
 			<str id="newCharacterDesc">Premi CONFERMA per creare un nuovo personaggio.</str>
-            <str id="desc">Seleziona un Personaggio da modificare.</str>
+			<str id="desc">Seleziona un Personaggio da modificare.</str>
 			<str id="desc-folder">Seleziona un Personaggio da modificare in {0}</str>
-        </group>
+		</group>
 
 		<group name="CharacterInfoScreen" prefix="characterInfoScreen.">
 			<str id="win-title">Modificando Personaggio</str>
@@ -368,7 +368,7 @@
 			<str id="customValues">Valori personalizzati (Avanzato)</str>
 		</group>
 
-        <group name="CharacterEditor" prefix="characterEditor.">
+		<group name="CharacterEditor" prefix="characterEditor.">
 			<group name="TopBar">
 				<str id="topBar.file">File</str>
 				<group name="FileMenu" prefix="file.">
@@ -408,7 +408,7 @@
 					<str id="useNone">Usa Nessun Palcoscenico</str>
 				</group>
 
-                <str id="topBar.view">Vista</str>
+				<str id="topBar.view">Vista</str>
 				<group name="ViewMenu" prefix="view.">
 					<str id="zoomIn">Zoom avanti</str>
 					<str id="zoomOut">Zoom indietro</str>
@@ -428,7 +428,7 @@
 					<str id="playAnimOnOffset">Prova Animazione sugli Scostamenti?</str>
 				</group>
 
-                <group name="CharacterPropertiesWindow" prefix="characterProperties.">
+				<group name="CharacterPropertiesWindow" prefix="characterProperties.">
 					<str id="position">Posizioni (X, Y)</str>
 					<str id="scale">Scala</str>
 					<str id="editInfo">Modifica Informazioni</str>
@@ -477,7 +477,7 @@
 		</group>
 	</group>
 
-    <group name="AlphabetEditor" prefix="editor.alphabet.">
+	<group name="AlphabetEditor" prefix="editor.alphabet.">
 		<group name="AlphabetSelection" prefix="selection.">
 			<str id="acceptTypeface">Premi CONFERMA per modificare questa tipologia di caratteri.</str>
 			<str id="newTypeface">Nuova tipologia di caratteri.</str>
@@ -492,7 +492,7 @@
 			</group>
 		</group>
 
-        <group name="AlphabetEditor">
+		<group name="AlphabetEditor">
 			<group name="TopBar">
 				<str id="topBar.file">File</str>
 				<group name="FileMenu" prefix="file.">

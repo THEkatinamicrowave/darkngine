@@ -25,7 +25,7 @@ class FunkinPacket implements haxe.Constraints.IMap<String, Dynamic> {
 			try {
 				parsedJson = haxe.Json.parse(json);
 				if (parsedJson == null) return this;
-				
+
 			} catch(e) {
 				this.set("message", json);
 				return this;

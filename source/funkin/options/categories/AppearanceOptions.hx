@@ -46,7 +46,7 @@ class AppearanceOptions extends TreeMenuScreen {
 	private function __changeFPSCounter() {
 		if (Framerate.debugMode != 0 && !Options.fpsCounter) lastFPSDebugMode = Framerate.debugMode;
 		Framerate.debugMode = Options.fpsCounter ? (lastFPSDebugMode ?? 1) : 0;
-		
+
 		if (Options.fpsCounter) {
 			if (fpsAdvancedOption == null) {
 				insert(3, fpsAdvancedOption = new TextOption(getNameID('fpsAdvanced'), getDescID('fpsAdvanced'), ' >', () -> parent.addMenu(new FramerateAppearanceOptions())));

@@ -221,14 +221,14 @@ class HealthIcon extends FunkinSprite
 						}
 
 						var animName = 'from-${node.get("from")}-to-${node.get("to")}';
-						
+
 						var offsetX:Float = 0;
 						var offsetY:Float = 0;
 						if (node.exists("offsetX"))
 							offsetX = Std.parseFloat(node.get("offsetX")).getDefault(0);
 						else if (node.exists("offsetx"))
 							offsetX = Std.parseFloat(node.get("offsetx")).getDefault(0);
-						
+
 						if (node.exists("offsetY"))
 							offsetY = Std.parseFloat(node.get("offsetY")).getDefault(0);
 						else if (node.exists("offsety"))

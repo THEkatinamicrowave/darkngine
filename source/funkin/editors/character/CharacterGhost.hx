@@ -57,7 +57,7 @@ class CharacterGhost extends Character {
 			if (animation.curAnim != null)
 				animation.curAnim._frameTimer = animFrameTimer;
 		}
-		
+
 		super.draw();
 	}
 
@@ -75,7 +75,7 @@ class CharacterGhost extends Character {
 		if (!isAnimate) return null;
 		var wasInvalidFrame:Bool = !colorTransform.__isDefault(false);
 		colorTransform.__identity();
-		
+
 		var animName = animation.curAnim?.name ?? null;
 		var animFrame = animation.curAnim?.curFrame ?? 0;
 		var animFrameTimer = animation.curAnim?._frameTimer ?? 0;

@@ -62,7 +62,7 @@ class MainState extends FlxState {
 		// handing if the loading mod (before it's properly loaded) is a compressed mod
 		// we just need to use `Paths.assetsTree.hasCompressedLibrary` to complete valid checks for actual loaded compressed mods
 		var isZipMod = false;
-		
+
 		// If we know it's a compressed mod, then we can check if it's using the `cnemod` folder path.
 		// All it is really is a folder with the mod's name, then a compressed file called "cnemod.[zip|7z|rar|etc]"
 		var isCneMod = false;
@@ -75,7 +75,7 @@ class MainState extends FlxState {
 			if (FileSystem.exists(quick_modsPath+"/cnemod."+ext)) isCneMod = true;
 			if (isZipMod && isCneMod) break;
 		}
-		
+
 		// We get the addons folder from relative space (`./`) and then our mod's addons.
 		var addonPaths = [
 			ModsFolder.addonsPath,
@@ -116,7 +116,7 @@ class MainState extends FlxState {
 		#if MOD_SUPPORT
 		for (addon in _lowPriorityAddons)
 			loadLib(addon.path, ltrim(addon.name, "[LOW]"));
-		
+
 		if (ModsFolder.currentModFolder != null) {
 			// isCneMod is a guarentee to be a zip mod because we just checked for it, so this will always load as a CompressedLibrary
 			if (isCneMod)

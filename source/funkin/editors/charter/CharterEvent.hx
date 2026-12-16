@@ -281,9 +281,9 @@ class CharterEvent extends UISliceSprite implements ICharterSelectable {
 					shouldDoArrow = event.params[1] && event.params[3] != "CLASSIC"; // is Tweened and isnt Lerped
 					icon = getIconFromStrumline(event.params[0], Conductor.getTimeInSteps(event.time)); // camera movement, use health icon
 				}
-				
+
 				if (icon == null) icon = generateDefaultIcon(event.name);
-				
+
 				if (event.params != null && shouldDoArrow && !inMenu) {
 					var group = new EventIconGroup();
 					group.add(icon);

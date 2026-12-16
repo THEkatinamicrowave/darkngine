@@ -165,9 +165,8 @@ class InspectorGizmo3D {
 				//showScaleGizmo(sprite, position);
 			}
 
-			ImGui.end();	
+			ImGui.end();
 		}
-
 	}
 
 	#end

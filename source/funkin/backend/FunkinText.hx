@@ -129,7 +129,7 @@ class FunkinText extends FlxText
 			_matrix.rotate(-camera.angle * FlxAngle.TO_RAD * (1.0 - angleFactor));
 			_matrix.translate(ox, oy);
 		}
-		
+
 		if (layer != null)
 			layer.drawPixels(this, camera, _frame, framePixels, _matrix, colorTransform, blend, antialiasing, shaderEnabled ? shader : null);
 		else

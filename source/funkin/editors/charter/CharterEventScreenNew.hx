@@ -274,7 +274,7 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 			}
 		}
 		super.update(elapsed);
-		
+
 		if (FlxG.mouse.justReleased) __clickedWhileHovering = false;
 
 		sinner += elapsed;

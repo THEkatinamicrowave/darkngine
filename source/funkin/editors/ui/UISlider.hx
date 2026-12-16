@@ -115,7 +115,7 @@ class UISlider extends UISprite {
 			mousePos.put();
 			if (FlxG.mouse.justReleased) {
 				isSliding = false;
-				
+
 				if (onFinishChange != null) onFinishChange(@:bypassAccessor value = __calcValue(__barProgress));
 				valueStepper.value = value;
 			}

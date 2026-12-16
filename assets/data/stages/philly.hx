@@ -20,7 +20,7 @@ var startedMoving:Bool = false;
 
 function postCreate() {
 	trainEnabled = true;
-    trainSound = FlxG.sound.load(Paths.sound('train_passes'));
+	trainSound = FlxG.sound.load(Paths.sound('train_passes'));
 
 	lightShader = FunkinShader.fromFile(Paths.fragShader('phillyBuildings'));
 	lightShader.alphaShit = 1.0;
@@ -29,34 +29,34 @@ function postCreate() {
 
 function postUpdate(elapsed:Float) {
 	var shaderInput:Float = (Conductor.crochet / 1000) * elapsed * 1.5;
-    lightShader.alphaShit = lightShader.alphaShit + shaderInput;
+	lightShader.alphaShit = lightShader.alphaShit + shaderInput;
 
-    if (trainEnabled && trainMoving) {
-      	trainFrameTiming += elapsed;
+	if (trainEnabled && trainMoving) {
+	  	trainFrameTiming += elapsed;
 
-      	if (trainFrameTiming >= (1 / 24)) {
+	  	if (trainFrameTiming >= (1 / 24)) {
 			updateTrainPos();
 			trainFrameTiming = 0;
-      	}
-    }
+	  	}
+	}
 }
 
 function beatHit(beat:Int) {
-    if (trainEnabled) {
+	if (trainEnabled) {
 		if (!trainMoving) trainCooldown += 1;
 
 		if (beat % 8 == 4 && FlxG.random.bool(30) && !trainMoving && trainCooldown > 8) {
 			trainCooldown = FlxG.random.int(-4, 0);
 			trainStart();
 		}
-    }
+	}
 
-    if (beat % 4 == 0) {
-      	lightShader.alphaShit = 0;
+	if (beat % 4 == 0) {
+	  	lightShader.alphaShit = 0;
 
 		curLight = FlxG.random.int(0, lightColors.length - 1);
 		lights.color = lightColors[curLight];
-    }
+	}
 }
 
 function trainStart() {
@@ -65,10 +65,10 @@ function trainStart() {
 }
 
 function updateTrainPos() {
-    if (trainSound.time >= 4700) {
+	if (trainSound.time >= 4700) {
 		startedMoving = true;
 		gf.playAnim('hairBlow');
-    }
+	}
 
 	if (startedMoving) {
 		train.x -= 400;

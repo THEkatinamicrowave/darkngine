@@ -133,7 +133,7 @@ final class XMLUtil {
 	 */
 	public static function getSpriteSheetsFromXML(node:Access, ?defaultSprite:String, ?parentFolder:String = '', ?animateSettings:FlxAnimateSettings):FlxFramesCollection {
 		var seenSheets:Array<String> = [];
-		
+
 		if (defaultSprite != null || node.x.exists("sprite")) {
 			var defaultPath = '$parentFolder${node.getAtt("sprite").getDefault(defaultSprite)}';
 			if (!node.hasNode.spritesheet && !node.hasNode.sheet)
@@ -141,7 +141,7 @@ final class XMLUtil {
 
 			seenSheets.push(defaultPath);
 		}
-		
+
 		for (n in node.elements) {
 			if (n.name != 'spritesheet' && n.name != 'sheet') continue;
 			var path = n.x.get('path') ?? n.x.firstChild()?.nodeValue?.trim();
@@ -161,7 +161,7 @@ final class XMLUtil {
 		}
 		return Paths.getMultiFrames(seenSheets, false, false, null, false, null, animateSettings);
 	}
-	
+
 	/**
 	 * Sets the properties of a sprite based on a XML node.
 	 * @param spr The sprite
@@ -185,7 +185,7 @@ final class XMLUtil {
 
 		if (node.has.applyStageMatrix) spr.applyStageMatrix = node.att.applyStageMatrix == "true";
 		if (node.has.useRenderTexture) spr.useRenderTexture = node.att.useRenderTexture == "true";
-		
+
 		if (node.has.x) {
 			var x:Null<Float> = Std.parseFloat(node.att.x);
 			if (x.isNotNull()) spr.x = x;
@@ -397,7 +397,7 @@ final class XMLUtil {
 						checkForSparrow = true;
 				}
 			} 
-			
+
 			if (checkForSparrow) {
 				if (animData.indices != null && animData.indices.length > 0) {
 					if (animData.anim == null)

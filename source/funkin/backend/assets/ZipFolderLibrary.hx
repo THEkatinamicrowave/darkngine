@@ -31,7 +31,7 @@ class ZipFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		this.libName = libName;
 
 		this.basePath = basePath;
-		
+
 		this.modName = (modName == null) ? libName : modName;
 
 		zip = SysZip.openFromFile(basePath);
@@ -46,7 +46,7 @@ class ZipFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		super();
 
 		isCompressed = true;
-		
+
 		// don't override default value of true if the file exists.
 		// by default `PRELOAD_VIDEOS` is true so you will never need to add this file, but in the case of it being false this is a backup method.
 		PRELOAD_VIDEOS = (!PRELOAD_VIDEOS) ? exists("assets/data/PRECACHE_VIDEOS", "TEXT") : PRELOAD_VIDEOS;
@@ -56,7 +56,7 @@ class ZipFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 
 	public function precacheVideos() {
 		_videoExtensions = Flags.VIDEO_EXTS;
-		
+
 		videoCacheRemap = [];
 		for (entry in zip.entries) {
 			var name = entry.fileName.toLowerCase();

@@ -1147,7 +1147,7 @@ class PlayState extends MusicBeatState
 			stage.destroySilently();
 			remove(stage, true);
 		}
-		
+
 		cameraFocusOffset.put();
 
 		Character.clearCache();
@@ -1518,7 +1518,7 @@ class PlayState extends MusicBeatState
 			var beat = Conductor.getBeats(camZoomingEvery, camZoomingInterval, camZoomingOffset);
 			if (camZoomingLastBeat != beat) {
 				camZoomingLastBeat = beat;
-				
+
 				doBopZoom();
 			}
 		}
@@ -1915,7 +1915,7 @@ class PlayState extends MusicBeatState
 						if (char != null && char.hasAnim(event.params[1])) char.playAnim(event.params[1], event.params[2], event.params[3] == "NONE" ? null : event.params[3]);
 			case "Unknown": // nothing
 		}
-		
+
 		gameAndCharsEvent("onPostEvent", e);
 	}
 
@@ -2199,7 +2199,7 @@ class PlayState extends MusicBeatState
 		gameAndCharsEvent("onNoteHit", event);
 
 		note.noSustainClip = !event.clipSustain;
-		
+
 		if (!event.cancelled) {
 			if (!note.isSustainNote) {
 				if (event.countScore) songScore += event.score;
@@ -2216,7 +2216,7 @@ class PlayState extends MusicBeatState
 
 				if (event.charsComboAnim && event.player && combo > 0) {
 					var comboAnim:String = 'combo$combo';
-					
+
 					for (sl in strumLines.members) for (c in sl.characters) {
 						if (c.hasAnim(comboAnim)) c.playAnim(comboAnim, true);
 					}
@@ -2359,7 +2359,7 @@ class PlayState extends MusicBeatState
 				if (event.cancelled || !event.displayNumbers) { // TODO: Find a better way for this?
 					event.numberSprite.kill();
 					continue;
-				}				
+				}
 
 				var hasEvent:Bool = evt != null;
 

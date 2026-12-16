@@ -26,7 +26,7 @@ class Compiler {
 	}
 
 	public static function getBuildTarget() {
-		return switch(Sys.systemName()) {
+		return switch (Sys.systemName()) {
 			case "Windows": "windows";
 			case "Mac": "macos";
 			case "Linux": "linux";

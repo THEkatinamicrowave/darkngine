@@ -17,7 +17,7 @@ final class DrawUtil {
 
 		square.scale.set(scale, scale);
 		square.updateHitbox();
-		
+
 		square.x -= square.width / 2;
 		square.y -= square.height / 2;
 		square.draw();
@@ -30,7 +30,7 @@ final class DrawUtil {
 
 		dot.scale.set(scale, scale);
 		dot.updateHitbox();
-		
+
 		dot.x -= dot.width / 2;
 		dot.y -= dot.height / 2;
 		dot.draw();

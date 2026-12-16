@@ -65,7 +65,7 @@ function onCountdown(event) {
 	if (event.soundPath != null) event.soundPath = 'pixel/' + event.soundPath;
 	event.antialiasing = false;
 	event.scale = daPixelZoom;
-	event.spritePath = switch(event.swagCounter) {
+	event.spritePath = switch (event.swagCounter) {
 		case 0: null;
 		case 1: 'stages/school/ui/ready';
 		case 2: 'stages/school/ui/set';

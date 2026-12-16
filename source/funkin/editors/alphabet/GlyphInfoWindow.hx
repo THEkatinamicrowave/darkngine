@@ -142,7 +142,7 @@ class GlyphInfoWindow extends UIWindow {
 
 			if (val) {
 				compon.outIndex = AlphabetEditor.instance.outlineIdx;
-				
+
 				var newOutline:AlphabetComponent = {
 					refIndex: data.components.indexOf(compon) - data.startIndex,
 					anim: outlineBox.label.text,
@@ -252,7 +252,7 @@ class GlyphInfoWindow extends UIWindow {
 
 		for (i in 0...outlineItems.length)
 			outlineItems[i].alpha = outlinePercent * FlxMath.lerp(outlineAlphaMults[i], 1, outlinePercent * outlinePercent) * alpha;
-		
+
 		var yIdxOff = 0;
 		for (i in 0...members.length) {
 			if (members[i] is FlxObject)

@@ -399,7 +399,7 @@ class StageEditor extends UIState {
 
 		remove(charPos, true);
 		charPos.destroy();
-		
+
 		return char;
 	}
 
@@ -901,7 +901,7 @@ class StageEditor extends UIState {
 		for (corner in transformedCorners) {
 			corner.x -= sprite.cameras[0].viewX;
 			corner.y -= sprite.cameras[0].viewY;
-	
+
 			corner.x *= sprite.cameras[0].zoom;
 			corner.y *= sprite.cameras[0].zoom;
 		}
@@ -1100,7 +1100,7 @@ class StageEditor extends UIState {
 					storedScale.copyFrom(sprite.scale);
 					storedAngle = sprite.angle;
 				}
-				
+
 				if (mouseMode == MOVE_CENTER) {
 					trace(mouseMode);
 					storedPos.set(sprite.x, sprite.y);
@@ -1140,7 +1140,7 @@ class StageEditor extends UIState {
 		mouseMode = (FlxG.mouse.justReleased) ? NONE : mouseMode;
 		if (prevMode != mouseMode)
 			call("mouseModeChanged", [sprite]);
-		
+
 		if (prevMode == NONE && mouseMode == NONE) return;
 
 		if (prevMode != NONE && mouseMode == NONE) {
@@ -1199,7 +1199,7 @@ class StageEditor extends UIState {
 		inc = dy * ((mousePoint.x - point1.x) / dx);
 		topRegion += inc;
 		bottomRegion += inc;
-			
+
 		return (mousePoint.x >= leftRegion && mousePoint.x <= rightRegion)
 			&& (mousePoint.y >= topRegion && mousePoint.y <= bottomRegion);
 	}

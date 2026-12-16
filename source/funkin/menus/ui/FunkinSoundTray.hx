@@ -57,7 +57,7 @@ class FunkinSoundTray extends FlxSoundTray
 			bar.scaleX = targetScale;
 			bar.scaleY = targetScale;
 			bar.smoothing = true;
-			
+
 			addChild(bar);
 			_bars.push(bar);
 		}
@@ -68,7 +68,7 @@ class FunkinSoundTray extends FlxSoundTray
 		FlxSoundTray.volumeUpChangeSFX = Paths.sound('soundtray/increase');
 		FlxSoundTray.volumeDownChangeSFX = Paths.sound('soundtray/decrease');
 		FlxSoundTray.volumeMaxChangeSFX = Paths.sound('soundtray/max');
-		
+
 		soundtrayScript.call("postCreate");
 	}
 
@@ -177,7 +177,7 @@ class FunkinSoundTray extends FlxSoundTray
 
 		visible = active = true;
 		updateBars();
-		
+
 		soundtrayScript.call("onPostShowTray");
 	}
 

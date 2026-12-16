@@ -30,7 +30,7 @@ function onMenuLoaded(name:String) {
 }
 
 function onEditorTreeLoaded(name:String) {
-	DiscordUtil.changePresenceSince(TranslationUtil.translate('rpc.' + switch(name) {
+	DiscordUtil.changePresenceSince(TranslationUtil.translate('rpc.' + switch (name) {
 		case "Character Editor": 'choosingCharacter';
 		case "Chart Editor": 'choosingChart';
 		case "Stage Editor": 'choosingStage';
@@ -38,7 +38,7 @@ function onEditorTreeLoaded(name:String) {
 }
 
 function onEditorLoaded(name:String, editingThing:String) {
-	DiscordUtil.changePresenceSince(TranslationUtil.translate('rpc.' + switch(name) {
+	DiscordUtil.changePresenceSince(TranslationUtil.translate('rpc.' + switch (name) {
 		case "Character Editor": 'editingCharacter';
 		case "Chart Editor": 'editingChart';
 		case "Stage Editor": 'editingStage';

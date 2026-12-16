@@ -248,7 +248,7 @@ class CharacterPropertiesWindow extends UISliceSprite {
 	public function changeFlipX(newFlipX:Bool, addToUndo:Bool = true) @:privateAccess {
 		character.flipX = character.isPlayer ? !newFlipX : newFlipX;
 		character.__baseFlipped = character.flipX;
-		
+
 		CharacterEditor.instance.playAnimation(character.getAnimName());
 
 		flipXCheckbox.checked = newFlipX;
@@ -291,7 +291,7 @@ class CharacterPropertiesWindow extends UISliceSprite {
 		editCharacterButton.follow(this, ((16+104-32+26)+104-32+26)+90-32+26, 36-20);
 		editSpriteButton.follow(this, ((16+104-32+26)+104-32+26)+90-32+26, (36-20)+24+6);
 		flipXCheckbox.follow(this, (16+104-32+26)+104-32+26+22, 36+32+14);
-	
+
 		cameraXStepper.follow(this, 16, 36+32+32+4);
 		cameraYStepper.follow(this, (16)+104-32+26, 36+32+32+4);
 		cameraXYComma.follow(this, 16 + 104-32+0, (36+32+32+4)+9);

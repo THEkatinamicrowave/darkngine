@@ -25,7 +25,7 @@ import flixel.util.FlxColor;
 class CharacterEditor extends UIState {
 	static var __character:String;
 	public var character:CharacterGhost;
-	
+
 	public var charShader:FunkinShader;
 	public var dad:Character;
 	public var gf:Character;
@@ -41,7 +41,7 @@ class CharacterEditor extends UIState {
 	@:noCompletion private var stageIndex:Int = 3;
 
 	public var topMenuSpr:UITopMenu;
-	
+
 	public var axisGizmo:AxisGizmo;
 	public var characterGizmo:CharacterGizmos;
 	public var uiGroup:FlxTypedGroup<FlxSprite> = new FlxTypedGroup<FlxSprite>();
@@ -516,7 +516,7 @@ class CharacterEditor extends UIState {
 	function buildCharacter():String {
 		if (character.extra.exists(StageEditor.exID("bounds")))
 			character.extra.remove(StageEditor.exID("bounds"));
-		
+
 		var charXML:Xml = character.buildXML([
 			for (button in characterAnimsWindow.buttons.members)
 				button.anim
@@ -533,7 +533,7 @@ class CharacterEditor extends UIState {
 	function _edit_paste_offset(_) {
 		_set_offset(clipboard.x, clipboard.y);
 	}
-	
+
 	function _undo(undo:CharacterEditorChange) {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_UNDO_SOUND);
 		switch (undo) {
@@ -716,7 +716,7 @@ class CharacterEditor extends UIState {
 
 		for (anim => button in characterAnimsWindow.animButtons)
 			button.changeOffset(0, 0, false);
-		
+
 		if (addToUndo) undos.addToUndo(CCharClearOffsets(oldOffsets));
 	}
 
@@ -831,10 +831,10 @@ class CharacterEditor extends UIState {
 		if (stage != null && position != "NONE") {
 			if (stage.characterPoses.exists(stagePosition))
 				stage.characterPoses[stagePosition].revertCharacter(character);
-	
+
 			stagePosition = position.toLowerCase();
 			remove(character);
-	
+
 			if (stage.characterPoses.exists(stagePosition))
 				stage.applyCharStuff(character, stagePosition, 0, true);
 			_animation_play(null);

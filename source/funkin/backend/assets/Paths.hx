@@ -381,7 +381,7 @@ class Paths
 			return true;
 		return false;
 	}
-	
+
 	/**
 	 * Unintended for future normal usage, use getMultiFrames or loadMultiFrames instead.
 	 * 

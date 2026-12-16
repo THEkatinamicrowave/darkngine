@@ -597,10 +597,10 @@ varying vec4 border;
 
 void main(void) {
 	if ((all(greaterThanEqual(vTexCoord, border.xy)) && all(lessThanEqual(vTexCoord, border.zw))) == false) return;
-	
+
 	float quality = floor(uQuality) / 2.0;
 	vec2 texelSize = 1.0 / openfl_TextureSize;
-	
+
 	vec4 accumulated = vec4(0.0);
 	int sampleCount = 0;
 

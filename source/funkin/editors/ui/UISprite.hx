@@ -61,7 +61,6 @@ class UISprite extends FlxSprite {
 
 			FlxCamera._defaultCameras = __oldDefCams;
 		}
-
 	}
 
 	public override function draw() {

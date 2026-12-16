@@ -71,7 +71,7 @@ class CharacterAnimsWindow extends UIButtonList<CharacterAnimButton> {
 		if (curMoving == null && __oldMoving != null)
 			if (__movingAnimOldOrder != __oldMoving.ID) 
 				CharacterEditor.undos.addToUndo(CAnimEditOrder(__movingAnimOldOrder, __oldMoving.ID));
-		
+
 
 		animsList = [for (button in buttons) button.anim];
 		character.ghosts = ghosts;

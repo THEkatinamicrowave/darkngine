@@ -110,7 +110,7 @@ class CreditsDarkNgine extends funkin.options.TreeMenuScreen {
 		for (c in Options.contributors) {
 			var text = TU.translate("credits.totalContributions", [c.contributions, totalContributions, FlxMath.roundDecimal(c.contributions / totalContributions * 100, 2)]);
 			var opt:GithubIconOption = new GithubIconOption(c, text);
-			
+
 			add(opt);
 		}
 

@@ -65,7 +65,7 @@ class CharterStrumLineGroup extends FlxTypedGroup<CharterStrumline> {
 			if (c.leftEventRowText != null)
 				c.leftEventRowText.x = -c.leftEventRowText.width - 42;
 		}
-		
+
 		if (c.strumlineLockButton != null)
 			c.strumlineLockButton.x = minX - 160;
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="button.png">
 	<!-- Created without animate lol i wrote this-->
-	
+
 	<!-- Thanks yosh, and i wrote this script incase anyone ever needs to resize these xmls -->
 	<!-- Here you guys go :D https://try.haxe.org/#7C373001 -lunar -->
 

@@ -119,7 +119,7 @@ class CharacterCreationScreen extends UISubstateWindow {
 					break;
 				}
 		}
-		
+
 		// Add said animations >:D
 		for (anim => found in animationsFound) {
 			var animXml:Xml = Xml.createElement('anim');

@@ -47,7 +47,7 @@ class UIImageExplorer extends UIFileExplorer {
 
 		if (maxSize != null)
 			this.maxSize = maxSize;
-		
+
 		deleteButton.bWidth = 26;
 		deleteButton.bHeight = 26;
 
@@ -59,7 +59,7 @@ class UIImageExplorer extends UIFileExplorer {
 
 		directoryBG = new UISliceSprite(0, 0, 210+16, 8+12+4+22+8, 'editors/ui/inputbox');
 		directoryBG.alpha = 0.9; directoryBG.members.push(directoryTextBoxLabel = new UIText(8, 6, 0, TU.getRaw('uiImageExplorer.directory').format([directory]), 12));
-		
+
 		directoryTextBox = new UITextBox(8, 8+12+4, "", 210, 22, false, true);
 		directoryBG.members.push(directoryTextBox);
 
@@ -68,7 +68,7 @@ class UIImageExplorer extends UIFileExplorer {
 			var noExt = Path.withoutExtension(imagePath);
 			if (Paths.assetsTree.getPath('$noExt\\spritemap1.png') != null)
 				imagePath = '$noExt\\spritemap1.png';
-			
+
 			var fullImagePath:String = '${Path.normalize(Sys.getCwd())}/${Paths.assetsTree.getPath(imagePath)}'.replace('\\', '/');
 			if (FileSystem.exists(fullImagePath))
 				loadFile(fullImagePath);
@@ -183,7 +183,7 @@ class UIImageExplorer extends UIFileExplorer {
 			var dataPathExt:String = CoolUtil.imageHasFrameData(imagePath);
 			var dataPath:String = Path.withExtension(imagePath, dataPathExt);
 			var dataPathFile:String = !isAtlas && dataPathExt != null ? File.getContent(dataPath) : null;
-	
+
 			if (dataPathExt != null) {
 				frames = CoolUtil.loadFramesFromData(dataPathFile, dataPathExt);
 				animationList = CoolUtil.getAnimsListFromFrames(frames, dataPathExt);
@@ -291,7 +291,7 @@ class UIImageExplorer extends UIFileExplorer {
 
 		directoryIcon.x = directoryButton.x + directoryButton.bWidth/2 - (directoryIcon.width/2);
 		directoryIcon.y = directoryButton.y + directoryButton.bHeight/2 - (directoryIcon.height/2);
-		
+
 		directoryBG.x = x + bWidth - directoryBG.bWidth - 16;
 		directoryBG.y = directoryButton.y + directoryButton.bHeight + 8;
 
@@ -315,7 +315,7 @@ class UIImageExplorer extends UIFileExplorer {
 		directoryBG.follow(this,0,0);
 		directoryTextBox.follow(this, 0, 8+12+4);
 		directoryTextBoxLabel.follow(directoryBG, 8,6);
-		
+
 		if (uiElement != null && uiElement.exists) {
 			uiElement.follow(this, 16, 16+deleteButton.bHeight+4);
 			fileText.follow(this, 20, 16);

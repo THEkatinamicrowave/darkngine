@@ -59,12 +59,12 @@ class FNFLegacyParser {
 
 			if (newBeatsPerMeasure != beatsPerMeasure) {
 				beatsPerMeasure = newBeatsPerMeasure;
-				
+
 				result.events.push({
 					time: curTime,
 					name: "Time Signature Change",
 					params: [newBeatsPerMeasure, 4]
-				});	
+				});
 			}
 
 			if (camFocusedBF != (camFocusedBF = section.mustHitSection)) {

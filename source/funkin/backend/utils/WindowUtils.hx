@@ -99,7 +99,7 @@ final class WindowUtils {
 		if (updateWindow) {
 			final window = Lib.application.window;
 			final scale = MathUtil.minSmart(window.display.bounds.width / width, window.display.bounds.height / height, 1.0);
-			
+
 			window.resize(Std.int(width * scale), Std.int(height * scale));
 			window.move(
 				Std.int(window.display.safeArea.x + (window.display.safeArea.width - window.width) * 0.5),

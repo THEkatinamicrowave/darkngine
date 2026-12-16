@@ -41,10 +41,10 @@ class SysZip {
 	 */
 	public function unzipEntry(f:SysZipEntry):Bytes {
 		if (f.fileSize <= 0) return Bytes.alloc(0);
-		
+
 		fileInput.seek(f.seekPos, SeekBegin);
 		var data = fileInput.read(f.compressedSize);
-		
+
 		if (!f.compressed) return data;
 
 		var c = new haxe.zip.Uncompress(-15);
@@ -67,14 +67,14 @@ class SysZip {
 			entries.clear();
 			entries = new List();
 		}
-		
+
 		// --- locate End of Central Directory (EOCD) ---
 		var fileSize:Int = sys.FileSystem.stat(this.filePath).size; // probably need a better way to check the size of the file.
 		var scanSize:Int = (65535 < fileSize) ? 65535 : fileSize;
-		
+
 		// It seems this usually ends up being 0 anyways, but for cases where it might not be?? I'd just make sure. but Someone do some digging I don't know if this required.
 		fileInput.seek(fileSize - scanSize, SeekBegin);
-		
+
 		var buf = fileInput.read(scanSize);
 		var b = new haxe.io.BytesInput(buf);
 		// I LOVE USING MAGIC NUMBERS AND FORGETTING WHAT THEY DO 🔥🔥🔥🔥🔥🔥

@@ -103,7 +103,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 
 	private inline function set_ghostTapping(b:Bool):Bool
 		return this.ghostTapping = b;
-	
+
 	private function get_hitWindow() {
 		if (this.hitWindow != null) return this.hitWindow;
 		if (PlayState.instance != null) return Flags.USE_LEGACY_TIMING ? PlayState.instance.hitWindow : PlayState.instance.ratingManager.lastHitWindow;
@@ -306,7 +306,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	function __inputProcessJustPressed(note:Note) {
 		var strumID = note.strumID;
 		if (!__justPressed[strumID] || note.isSustainNote || note.wasGoodHit || !note.canBeHit) return;
-		
+
 		var cur = __notePerStrum[strumID];
 		if (cur == null) {
 			__notePerStrum[strumID] = note;
@@ -394,7 +394,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 				}
 			}
 		}
-		
+
 		for (i => s in members) s.updatePlayerInput(__pressed[i], __justPressed[i], __justReleased[i]);
 
 		if (PlayState.instance != null) PlayState.instance.gameAndCharsEvent("onPostInputUpdate", event);

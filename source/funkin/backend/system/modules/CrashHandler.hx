@@ -553,7 +553,7 @@ class CrashOverlay extends Sprite {
 
 		inline function __rowWidth(v:Int, offset:Int) {
 			var width = gap*(offset-1);
-			for(i in v...v+offset) { // couldn't i just use Lambda.fold here?
+			for (i in v...v+offset) { // couldn't i just use Lambda.fold here?
 				width += btns[i].width;
 			}
 			return width;
@@ -637,7 +637,7 @@ class CrashButton extends Sprite {
 		var labelField = bakeLabel(text);
 		boxW = labelField.width + PAD_X * 2;
 		boxH = labelField.height + PAD_Y * 2;
-		if(labelField != null) labelField.dispose();
+		if (labelField != null) labelField.dispose();
 		label = text;
 		drawBg(baseColor);
 
@@ -645,16 +645,16 @@ class CrashButton extends Sprite {
 		mouseChildren = false;
 		addEventListener(MouseEvent.CLICK, function(e) {
 			e.stopImmediatePropagation();
-			if(!disabled) callback();
+			if (!disabled) callback();
 		});
-		addEventListener(MouseEvent.MOUSE_OVER, (_) -> if(!disabled) drawBg(hoverColor));
-		addEventListener(MouseEvent.MOUSE_OUT, (_) -> if(!disabled) drawBg(baseColor));
+		addEventListener(MouseEvent.MOUSE_OVER, (_) -> if (!disabled) drawBg(hoverColor));
+		addEventListener(MouseEvent.MOUSE_OUT, (_) -> if (!disabled) drawBg(baseColor));
 	}
 
 	var tempTimer:Timer;
 	var oldLabel:String;
 	public function tempChange(text:String, ms:Int) {
-		if(tempTimer!=null) tempTimer.stop();
+		if (tempTimer!=null) tempTimer.stop();
 		else oldLabel = label;
 
 		label = text;
@@ -684,7 +684,7 @@ class CrashButton extends Sprite {
 		field.drawFrame(true);
 
 		var res:BitmapData = null;
-		if(field.graphic != null && field.graphic.bitmap != null) {
+		if (field.graphic != null && field.graphic.bitmap != null) {
 			res = field.graphic.bitmap.clone();
 		}
 		field.destroy();

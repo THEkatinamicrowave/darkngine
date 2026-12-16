@@ -130,7 +130,7 @@ class ControlsUtil {
 				var saveName = control.getAtt("saveName").getDefault("");
 				var defaultKeyP1 = control.getAtt("keyP1").getDefault("");
 				var defaultKeyP2 = control.getAtt("keyP2").getDefault("");
-				
+
 				var keyP1:Null<FlxKey> = 0;
 				var keyP2:Null<FlxKey> = 0;
 
@@ -149,14 +149,13 @@ class ControlsUtil {
 						if (defaultKeyP1 != "") keyP1 = FlxKey.fromString(defaultKeyP1);
 						Reflect.setProperty(FlxG.save.data, "P1_"+saveName, keyP1);
 					}
-						
+
 					if (p2 != null) {
 						keyP2 = p2;
 					} else {
 						if (defaultKeyP2 != "") keyP2 = FlxKey.fromString(defaultKeyP2);
 						Reflect.setProperty(FlxG.save.data, "P2_"+saveName, keyP2);
 					}
-
 				} else {
 					//if no save data just load the default
 					if (defaultKeyP1 != "") keyP1 = FlxKey.fromString(defaultKeyP1);

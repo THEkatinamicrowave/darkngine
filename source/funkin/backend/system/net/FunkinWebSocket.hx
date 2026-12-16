@@ -49,7 +49,7 @@ class FunkinWebSocket implements IFlxDestroyable {
 		else LogWs.mask &= ~LogWs.DATA;
 		return value;
 	}
-	
+
 	@:dox(hide) private var _ws:WebSocket;
 
 	/**
@@ -122,7 +122,7 @@ class FunkinWebSocket implements IFlxDestroyable {
 				// Can we just have a switch break in Haxe for the life of me bro 💔💔💔
 				if (AUTO_DECODE_PACKETS) {
 					var packet:FunkinPacket = FunkinPacket.fromJson(cast(data, String));
-					if (packet != null) {		
+					if (packet != null) {
 						packet.status = (packet.get("custom_status") ?? 200);
 
 						data = packet;
@@ -213,7 +213,7 @@ class FunkinWebSocket implements IFlxDestroyable {
 		return false;
 	}
 
-	
+
 	public static var MAX_BYTES_PER_CHUNK:Int = 16 * 1024; // 16KB
 
 	public function send_bytes(bytes:ByteArrayData, ?extra_start_data:Dynamic, ?extra_end_data:Dynamic):Void {
@@ -242,7 +242,7 @@ class FunkinWebSocket implements IFlxDestroyable {
 				};
 			}
 			bytes.position = 0;
-			
+
 			var bytes_end:FunkinPacket = new FunkinPacket();
 			bytes_end.set("chunks_complete", true);
 			bytes_end.appendJson(extra_end_data);

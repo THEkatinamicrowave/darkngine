@@ -128,7 +128,6 @@ class EditorPicker extends MusicBeatSubstate {
 			} else {
 				CoolUtil.openURL(Flags.URL_EDITOR_FALLBACK);
 			}
-
 		}
 		if (controls.BACK)
 			close();

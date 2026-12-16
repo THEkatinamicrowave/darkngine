@@ -81,7 +81,7 @@
 	<exec>
 		var prevID = nameTextBox.label.text;
 		var ratio = sprite.width / sprite.height;
-		
+
 		function onUpdate() {
 			if (nameTextBox.label.text != prevID)
 				self.winTitle = self.titleSpr.text = translate('win-sprite-title', [nameTextBox.label.text]);
@@ -98,7 +98,7 @@
 			previewSprite.setGraphicSize(85 * scaleXStepper.value * ratio, 85 * scaleYStepper.value);
 			previewSprite.updateHitbox();*/
 		}
-		
+
 		function onSave() {
 			sprite.name = nameTextBox.label.text;
 

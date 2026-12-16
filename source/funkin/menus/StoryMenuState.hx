@@ -222,7 +222,7 @@ class StoryMenuState extends MusicBeatState {
 			e.targetY = k - curWeek;
 			e.alpha = k == curWeek ? 1.0 : 0.6;
 		}
-		
+
 		var graphicPath:String = Paths.image(weeks[curWeek].bgSprite);
 		if (Assets.exists(graphicPath)) {
 			weekBGSprite.loadGraphic(graphicPath);

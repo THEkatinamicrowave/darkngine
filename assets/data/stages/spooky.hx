@@ -10,9 +10,9 @@ function postCreate() {
 }
 
 function beatHit(beat:Int) {
-    if (FlxG.random.bool(10) && (beat > lightningStrikeBeat + lightningStrikeOffset)) {
-      	lightningStrikeShit(true, beat);
-    }
+	if (FlxG.random.bool(10) && (beat > lightningStrikeBeat + lightningStrikeOffset)) {
+	  	lightningStrikeShit(true, beat);
+	}
 }
 
 public function lightningStrikeShit(playSound:Bool, beat:Int) {

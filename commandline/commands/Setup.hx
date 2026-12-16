@@ -95,7 +95,7 @@ class Setup {
 		final libsXML:Access = new Access(Xml.parse(libFileContents).firstElement());
 
 		function handleLib(libNode:Access) {
-			switch(libNode.name) {
+			switch (libNode.name) {
 				case "lib" | "git" | "custom":
 					final lib:Library = {
 						name: libNode.att.name,
@@ -146,7 +146,7 @@ class Setup {
 			}
 		}
 
-		final platform = switch(Sys.systemName()) {
+		final platform = switch (Sys.systemName()) {
 			case "Windows": "windows";
 			case "Mac": "mac";
 			case "Linux": "linux";
@@ -217,13 +217,13 @@ class Setup {
 		}
 
 		for (event in events) {
-			switch(event.type) {
+			switch (event.type) {
 				case INSTALL:
 					var lib:Library = event.data;
 					var globalSuffix:Null<String> = lib.global == "true" ? " --global" : "";
 					var skipDeps = lib.skipDeps ? " --skip-dependencies" : "";
 					var commandPrefix = commandSuffix + globalSuffix + skipDeps;// + " --no-timeout";
-					switch(lib.type) {
+					switch (lib.type) {
 						case "lib":
 							prettyPrint((lib.global == "true" ? "Globally installing" : "Locally installing") + ' "${lib.name}"...');
 							command('haxelib$commandPrefix install ${lib.name} ${lib.version != null ? " " + lib.version : " "}');

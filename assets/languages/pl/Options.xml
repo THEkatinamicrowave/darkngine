@@ -123,7 +123,7 @@
 
 			<str id="streamedMusic-name">Strumieniowana Muzyka</str>
 			<str id="streamedMusic-desc">Jeśli włączone, tylko muzyka będzie strumieniować audio, uwalniając więcej pamięci, na możliwy koszt większego użycia CPU. (EKSPERYMENTALNE)</str>
-	
+
 			<str id="streamedVocals-name">Strumieniowane Wokale</str>
 			<str id="streamedVocals-desc">Jeśli włączone, tylko wokale będą strumieniować audio, uwalniając więcej pamięci, na możliwy koszt większego użycia CPU. (EKSPERYMENTALNE)</str>
 		</group>
@@ -147,7 +147,7 @@
 
 		<str id="devMode-name">Tryb Dewelopera</str>
 		<str id="devMode-desc">Jeśli włączone, otrzymasz dostęp do funkcji deweloperskich, na przykład niektóre skróty klawiszowe, edytory, konsola, itd.</str>
-		
+
 		<str id="resetSaveData-name">Usuń Zapis Gry</str>
 		<str id="resetSaveData-desc">Wybierz aby usunąć zapis gry. To usunie wszystkie twoje wyniki.</str>
 	</group>
@@ -161,10 +161,10 @@
 
 		<str id="editorsResizable-name">Zmienny Rozmiar Edytorów</str>
 		<str id="editorsResizable-desc">Jeśli włączone, pozwoli edytorom na renderowanie poza bazową rozdzielczością 1280x720 oryginalnej gry, pozwalając na więcej detali i miejsca.</str>
-		
+
 		<str id="bypassEditorsResize-name">Objedź Zmienny Rozmiar</str>
 		<str id="bypassEditorsResize-desc">Pozwala obejść minimalną rodzielczość edytorów (Wymaga aby opcja "Zmienny Rozmiar Edytorów" była włączona).</str>
-		
+
 		<str id="editorSFX-name">Dźwięki Edytorów</str>
 		<str id="editorSFX-desc">Jeśli włączone, niektóre elementy edytorów będą grać dźwięki. (Na przykład: dźwięki pól wyboru...)</str>
 

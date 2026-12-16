@@ -35,10 +35,10 @@ class UIImageList extends UIButtonList<UIImageButton> {
 
 	public function makeNewButton(?img:String):UIImageButton {
 		var butt = new UIImageButton(10, 10, 650 - 20, 60 - 10, dirPath, img);
-			
+
 		if (onImage != null)
 			butt.onImage = onImage;
-			
+
 		return butt;
 	}
 
@@ -51,7 +51,7 @@ class UIImageList extends UIButtonList<UIImageButton> {
 			if (b.imageExplorer.uiElement != null && b.imageExplorer.uiElement.exists)
 				data.push(file);
 		}
-		
+
 		return data;
 	}
 
@@ -61,7 +61,7 @@ class UIImageList extends UIButtonList<UIImageButton> {
 		for (b in buttons)
 			if (b.imageExplorer.animationList != null)
 				anims = anims.concat(b.imageExplorer.animationList);
-		
+
 		return anims;
 	}
 }

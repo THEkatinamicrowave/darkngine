@@ -224,7 +224,7 @@ class InspectorObjectProperties {
 							index.value = 4;
 						case OUTLINE_CARDINAL:
 							index.value = 5;
-					}			
+					}
 					if (ImGui.combo("##Border StyleborderStyle", index, list)) {
 						switch (index.value) {
 							case 0:
@@ -246,7 +246,7 @@ class InspectorObjectProperties {
 						case SHADOW_XY(offsetX, offsetY):
 							//todo
 						default:
-					}	
+					}
 				}
 				dragFloatField("Border Size", "borderSize", text);
 				dragFloatField("Border Quality", "borderQuality", text);
@@ -257,7 +257,7 @@ class InspectorObjectProperties {
 				checkboxField("Word Wrap", "wordWrap", text);
 				checkboxField("Auto Size", "autoSize", text);
 				ImGui.endTable();
-			}				
+			}
 		}
 	}
 
@@ -383,7 +383,7 @@ class InspectorObjectProperties {
 								ImGui.endTable();
 							}
 							ImGui.treePop();
-						}						
+						}
 					}
 					ImGui.popID();
 					ImGui.treePop();
@@ -615,7 +615,6 @@ class InspectorObjectProperties {
 			if (ImGui.combo("##" + name + field, index, filteredFields)) {
 				Reflect.setProperty(object, field, Reflect.getProperty(t, filteredFields[index.value]));
 			}
-
 		}
 	}
 	#end

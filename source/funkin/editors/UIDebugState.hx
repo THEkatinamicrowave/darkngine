@@ -187,7 +187,7 @@ class UIDebugState extends UIState {
 							width, height, "editors/ui/context-bg"
 						]
 					);
-	
+
 					spliceSprites.push(cast add(spliceSprite));
 				}
 			}

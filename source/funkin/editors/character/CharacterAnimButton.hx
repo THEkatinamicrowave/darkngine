@@ -236,7 +236,7 @@ class CharacterAnimButton extends UIButton {
 		}
 
 		var oldName:String = anim;
-		
+
 		var flxAnimation:FlxAnimation = __getFlxAnimation();
 		flxAnimation.name = newName;
 
@@ -260,7 +260,7 @@ class CharacterAnimButton extends UIButton {
 		var animButton = parent.animButtons.get(this.anim);
 		parent.animButtons.remove(this.anim);
 		parent.animButtons.set(newName, animButton);
-		
+
 		this.anim = newName;
 		nameTextBox.label.text = newName;
 		updateText();
@@ -301,7 +301,7 @@ class CharacterAnimButton extends UIButton {
 
 		if (newOffsetX != null && newOffsetY != null && newOffsetX == animData.x && newOffsetY == animData.y)
 			return;
-		
+
 		var oldPosition:FlxPoint = FlxPoint.get(animData.x, animData.y);
 
 		if (newOffsetX != null) animData.x = newOffsetX;
@@ -484,7 +484,7 @@ class CharacterAnimButton extends UIButton {
 		XMLUtil.addAnimToSprite(parent.character, animData);
 
 		var anim = parent.character.animation.getByName(animData.name);
-		
+
 		if (anim != null && anim.frames.length > 0) {
 			validate();
 			parent.character.animation.play(animData.name);
