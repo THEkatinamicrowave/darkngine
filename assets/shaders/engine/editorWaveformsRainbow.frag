@@ -66,8 +66,7 @@ void outlineWaveform(vec2 pixel, vec2 offset) {
 		gl_FragColor = vec4(vec3(0.), 1.);
 }
 
-void main()
-{
+void main() {
 	vec2 pixel = openfl_TextureCoordv * textureRes;
 	pixel.y += pixelOffset;
 

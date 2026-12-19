@@ -9,8 +9,8 @@ vec4 blendOverlay(vec4 base, vec4 blend) {
 }
 
 void main() {
-    vec4 color = flixel_texture2D(bitmap, openfl_TextureCoordv);
+	vec4 color = flixel_texture2D(bitmap, openfl_TextureCoordv);
 	vec4 gf = flixel_texture2D(olayPixels, openfl_TextureCoordv.xy + vec2(0.1, 0.2));
 
-    gl_FragColor = blendOverlay(color, gf);
+	gl_FragColor = blendOverlay(color, gf);
 }

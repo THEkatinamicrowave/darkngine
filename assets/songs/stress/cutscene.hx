@@ -4,8 +4,10 @@ import funkin.options.Options;
 
 var tankman:FunkinSprite,
 	pico:FunkinSprite;
+
 var bf:Character,
 	gf:Character;
+
 var stressCutscene:FlxSound;
 var step:Int = 0;
 

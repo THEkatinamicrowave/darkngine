@@ -1,3 +1,4 @@
+//
 function next(event:DialogueNextLineEvent) {
 	var first = event.playFirst;
 	if (first && canProceed) {

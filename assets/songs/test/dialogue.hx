@@ -1,3 +1,4 @@
+//
 function next(event)
 	if (!event.playFirst) trace("-");
 

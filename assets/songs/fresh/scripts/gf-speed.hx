@@ -1,3 +1,4 @@
+//
 function beatHit(curBeat) {
 	switch (curBeat) {
 		case 16:

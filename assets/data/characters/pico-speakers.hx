@@ -1,4 +1,5 @@
-var dir = 2;
+//
+var dir:Int = 2;
 
 function onDance(event) {
 	event.cancel();

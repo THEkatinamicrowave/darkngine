@@ -53,7 +53,7 @@ function spawnTankmen() {
 	}
 }
 
-function update(elapsed) {
+function update(elapsed:Float) {
 	spawnTankmen();
 
 	var length = tankmanGroup.run.length;
@@ -106,20 +106,19 @@ class TankmenBG {
 	function update(elapsed) {
 		sprite.visible = !(sprite.x >= FlxG.width * 1.5 || sprite.x <= FlxG.width * -0.5);
 
-		if (sprite.animation.curAnim.name == 'run')
-		{
+		if (sprite.animation.curAnim.name == 'run') {
 			var endDirection:Float = (FlxG.width * 0.74) + endingOffset;
 
 			if (goingRight) {
 				endDirection = (FlxG.width * 0.02) - endingOffset;
 				sprite.x = (endDirection + (Conductor.songPosition - strumTime) * tankSpeed);
-			} else sprite.x = (endDirection - (Conductor.songPosition - strumTime) * tankSpeed);
+			} else
+				sprite.x = (endDirection - (Conductor.songPosition - strumTime) * tankSpeed);
 		}
 
-		if (Conductor.songPosition > strumTime)
-		{
+		if (Conductor.songPosition > strumTime) {
 			sprite.animation.play('shot');
-			sprite.animation.finishCallback = function(_) {
+			sprite.animation.finishCallback = function() {
 				killed = true;
 				grp.group.remove(sprite, true);
 				sprite.kill();
@@ -127,8 +126,7 @@ class TankmenBG {
 				grp.run.remove(this);
 			}
 
-			if (goingRight)
-			{
+			if (goingRight) {
 				sprite.offset.y = 200;
 				sprite.offset.x = 300;
 			}

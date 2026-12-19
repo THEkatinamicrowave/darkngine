@@ -1,13 +1,13 @@
 //
 import funkin.game.HudCamera;
 
-public var pixelNotesForBF = true;
-public var pixelNotesForDad = true;
-public var pixelSplashes = true;
-public var enablePixelUI = true;
-public var enablePixelGameOver = true;
-public var enableCameraHacks = Options.week6PixelPerfect;
-public var enablePauseMenu = true;
+public var pixelNotesForBF:Bool = true;
+public var pixelNotesForDad:Bool = true;
+public var pixelSplashes:Bool = true;
+public var enablePixelUI:Bool = true;
+public var enablePixelGameOver:Bool = true;
+public var enableCameraHacks:Bool = Options.week6PixelPerfect;
+public var enablePauseMenu:Bool = true;
 
 var oldStageQuality = FlxG.game.stage.quality;
 public var daPixelZoom = PlayState.daPixelZoom;
@@ -24,15 +24,15 @@ function onNoteCreation(event) {
 	if (event.note.isSustainNote) {
 		note.loadGraphic(Paths.image('stages/school/ui/arrowEnds'), true, 7, 6);
 		var maxCol = Math.floor(note.graphic.width / 7);
-		note.animation.add("hold", [strumID%maxCol]);
-		note.animation.add("holdend", [maxCol + strumID%maxCol]);
+		note.animation.add("hold", [strumID % maxCol]);
+		note.animation.add("holdend", [maxCol + strumID % maxCol]);
 	} else {
 		note.loadGraphic(Paths.image('stages/school/ui/arrows-pixels'), true, 17, 17);
 		var maxCol = Math.floor(note.graphic.width / 17);
-		note.animation.add("scroll", [maxCol + strumID%maxCol]);
+		note.animation.add("scroll", [maxCol + strumID % maxCol]);
 	}
 	var strumScale = event.note.strumLine.strumScale;
-	note.scale.set(daPixelZoom*strumScale, daPixelZoom*strumScale);
+	note.scale.set(daPixelZoom * strumScale, daPixelZoom * strumScale);
 	note.updateHitbox();
 	note.antialiasing = false;
 }
@@ -50,11 +50,11 @@ function onStrumCreation(event) {
 	var strumID = event.strumID % maxCol;
 
 	strum.animation.add("static", [strumID]);
-	strum.animation.add("pressed", [maxCol + strumID, (maxCol*2) + strumID], 12, false);
-	strum.animation.add("confirm", [(maxCol*3) + strumID, (maxCol*4) + strumID], 24, false);
+	strum.animation.add("pressed", [maxCol + strumID, (maxCol * 2) + strumID], 12, false);
+	strum.animation.add("confirm", [(maxCol * 3) + strumID, (maxCol * 4) + strumID], 24, false);
 
 	var strumScale = strumLines.members[event.player].strumScale;
-	strum.scale.set(daPixelZoom*strumScale, daPixelZoom*strumScale);
+	strum.scale.set(daPixelZoom * strumScale, daPixelZoom * strumScale);
 	strum.updateHitbox();
 	strum.antialiasing = false;
 }

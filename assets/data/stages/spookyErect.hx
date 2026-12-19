@@ -1,6 +1,6 @@
+//
 import openfl.filters.BitmapFilterShader;
 
-//
 // var rainShader:RuntimeRainShader;
 
 var lightningStrikeBeat:Int = 0;
@@ -22,13 +22,13 @@ function postCreate() {
 		FlxG.sound.load(Paths.sound(sound));
 }
 
-function postUpdate(elapsed:Float) {
-	// rainShader.update(elapsed);
-}
+// function postUpdate(elapsed:Float) {
+// 	rainShader.update(elapsed);
+// }
 
 function beatHit(beat:Int) {
 	if (FlxG.random.bool(10) && (beat > lightningStrikeBeat + lightningStrikeOffset)) {
-	  	lightningStrikeShit(true, beat);
+		lightningStrikeShit(true, beat);
 	}
 }
 

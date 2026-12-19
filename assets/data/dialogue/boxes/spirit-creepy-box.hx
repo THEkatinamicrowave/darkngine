@@ -1,3 +1,4 @@
+//
 import flixel.tweens.FlxTweenType;
 
 var aberration:FunkinShader = null;
@@ -9,7 +10,12 @@ function postCreate() {
 
 	if (Options.gameplayShaders) {
 		spirit.shader = FunkinShader.fromFile(Paths.fragShader('chromaticAberration'));
-		FlxTween.num(-0.003, 0.003, 3, {ease: FlxEase.sineInOut, type: FlxTweenType.PINGPONG}, function(num) { if (aberration == null) return; aberration.redOff = [0, -num]; aberration.blueOff = [0, num]; });
+		FlxTween.num(-0.003, 0.003, 3, {ease: FlxEase.sineInOut, type: FlxTweenType.PINGPONG}, () -> {
+			if (aberration == null) return;
+
+			aberration.redOff = [0, -num];
+			aberration.blueOff = [0, num];
+		});
 	}
 	cutscene.add(spirit);
 
@@ -28,10 +34,11 @@ function close(event) {
 
 	spirit.destroy();
 	spirit.shader = null;
-	new FlxTimer().start(0.4, function(swagTimer:FlxTimer) {
+	new FlxTimer().start(0.4, (swagTimer:FlxTimer) -> {
 		cutscene.dialogueCamera.alpha -= 0.15;
 
-		if (cutscene.dialogueCamera.alpha > 0) swagTimer.reset();
+		if (cutscene.dialogueCamera.alpha > 0)
+			swagTimer.reset();
 		else {
 			finished = true;
 			cutscene.close();

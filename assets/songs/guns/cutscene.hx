@@ -1,8 +1,11 @@
+//
 import funkin.system.FunkinSprite;
 
 var tankman:FunkinSprite;
+
 var tankTalk:FlxSound,
 	distorto:FlxSound;
+
 var timers:Array<FlxTimer> = [];
 var destroyDistorto:Bool = true;
 

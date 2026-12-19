@@ -10,14 +10,14 @@ float PI = 3.141592653589793;
 mat3 properHue(float h) {
 	float properH = h * (PI / 180.0);
 
-    float c = cos(properH);
-    float s = sin(properH);
+	float c = cos(properH);
+	float s = sin(properH);
 
-    float wR = 0.299;
-    float wG = 0.587;
-    float wB = 0.114;
+	float wR = 0.299;
+	float wG = 0.587;
+	float wB = 0.114;
 
-    return mat3(
+	return mat3(
 		(wR + (1.0 - wR) * c - wR * s), (wG - wG * c - wG * s), (wB - wB * c + (1.0 - wB) * s),
 		(wR - wR * c + 0.143 * s), (wG + (1.0 - wG) * c + 0.140 * s), (wB - wB * c - 0.283 * s),
 		(wR - wR * c - (1.0 - wR) * s), (wG - wG * c + wG * s), (wB + (1.0 - wB) * c + wB * s)
@@ -29,16 +29,16 @@ mat3 properSaturation(float s) {
 	if (properS > 0.0) properS = properS * 3.0;
 	properS = 1.0 + (properS / 100.0);
 
-    float lr = 0.2126;
-    float lg = 0.7152;
-    float lb = 0.0722;
+	float lr = 0.2126;
+	float lg = 0.7152;
+	float lb = 0.0722;
 
-    float inv = 1.0 - properS;
+	float inv = 1.0 - properS;
 
-    return mat3(
-      	(lr * inv + properS), (lg * inv), (lb * inv),
-    	(lr * inv), (lg * inv + properS), (lb * inv),
-        (lr * inv), (lg * inv), (lb * inv + properS)
+	return mat3(
+		(lr * inv + properS), (lg * inv), (lb * inv),
+		(lr * inv), (lg * inv + properS), (lb * inv),
+		(lr * inv), (lg * inv), (lb * inv + properS)
 	);
 }
 
@@ -47,14 +47,14 @@ float properBrightness(float b) {
 }
 
 float properContrast(float c) {
-    float e = 2.718281828459045;
+	float e = 2.718281828459045;
 
 	float newC = c;
-    newC = 1.0 + (newC / 100.0);
-    if (newC > 1.0) {
+	newC = 1.0 + (newC / 100.0);
+	if (newC > 1.0) {
 		newC = (((0.00852259 * pow(e, 4.76454 * (newC - 1.0))) * 1.01) - 0.0086078159) * 10.0; // yeah I have no clue
 		newC += 1.0;
-    }
+	}
 
 	return newC;
 }

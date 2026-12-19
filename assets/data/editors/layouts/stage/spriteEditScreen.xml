@@ -253,12 +253,12 @@
 					var newAnim = Xml.createElement('anim');
 					button.xml.addChild(newAnim);
 					actualChildren.push(newAnim);
-					//trace("added new at " + i + ": " + newAnim);
+					//trace('added new at $i: $newAnim');
 				}
 
 				final animData:AnimData = animations.buttons.members[i].animData;
 				final animNode:Xml = actualChildren[i];
-				//trace(animNode + "(" + i + ") before");
+				//trace('$animNode($i) before');
 				animNode.set("name", animData.name);
 				animNode.set("type", animTypeToString(animData.animType)); // XMLAnimType is abstract of int, the code is treating it as just int 
 				animNode.set("anim", animData.anim);
@@ -269,7 +269,7 @@
 				animNode.set("forced", CoolUtil.getDefault(animData.forced, false));
 				animNode.set("indices", CoolUtil.formatNumberRange(animData.indices));
 				animNode.set("label", animData.label);
-				//trace(animNode + "(" + i + ")");
+				//trace('$animNode($i)');
 				getEx('anims').set(animData.name, animData);
 			}
 

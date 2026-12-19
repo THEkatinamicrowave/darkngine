@@ -48,7 +48,7 @@
 				self.winTitle = self.titleSpr.text = translate('win-title', null, [animID.label.text]);
 			prevText = animID.label.text;
 
-			labelText.y = (useFrameLabel.y + (useFrameLabel.height / 2)) - (labelText.height / 2);
+			labelText.y = (useFrameLabel.y + (useFrameLabel.height * 0.5)) - (labelText.height * 0.5);
 		}
 
 		function onSave() {

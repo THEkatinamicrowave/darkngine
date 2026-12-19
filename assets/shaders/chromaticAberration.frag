@@ -4,8 +4,7 @@ uniform vec2 redOff;
 uniform vec2 greenOff;
 uniform vec2 blueOff;
 
-void main()
-{
+void main() {
 	vec2 uv = getCamPos(openfl_TextureCoordv);
 	vec4 col;
 	col.r = textureCam(bitmap, uv + redOff).r;

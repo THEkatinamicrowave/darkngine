@@ -1,3 +1,4 @@
+//
 var aberration:FunkinShader = null;
 
 function create() {

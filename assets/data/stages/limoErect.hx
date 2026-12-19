@@ -17,7 +17,7 @@ var fastCarCanDrive:Bool = false;
 
 function postCreate() {
 	for (sound in ['carPass0', 'carPass1'])
-	  	FlxG.sound.load(Paths.sound(sound));
+		FlxG.sound.load(Paths.sound(sound));
 
 	var sunOverlay:FlxSprite = new FlxSprite().loadGraphic(Paths.image('stages/limo/limoOverlay'));
 	sunOverlay.setGraphicSize(Std.int(sunOverlay.width * 2));

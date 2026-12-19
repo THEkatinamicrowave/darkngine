@@ -78,8 +78,7 @@ void lowDetailWaveform(vec2 pixel, float amplitude, float ampWidth) {
 	gl_FragColor = vec4(lowDetailCol * (pixel.y+pixelOffset>playerPosition ? 0.7 : 1.0), 1.0);
 }
 
-void main()
-{
+void main() {
 	vec2 pixel = openfl_TextureCoordv * textureRes;
 	pixel.y += pixelOffset;
 

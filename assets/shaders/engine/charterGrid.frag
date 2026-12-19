@@ -20,7 +20,7 @@ void main()
 	}
 	vec4 col = colorA;
 	bool flip = false;
-	
+
 	//horizontal
 	if (mod(pixelUV.x, GRID_SIZE * 2.0) < GRID_SIZE)
 		flip = !flip;

@@ -1,3 +1,4 @@
+//
 var sound:FlxSound;
 
 function create() {

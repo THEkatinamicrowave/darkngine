@@ -32,12 +32,12 @@ function postUpdate(elapsed:Float) {
 	lightShader.alphaShit = lightShader.alphaShit + shaderInput;
 
 	if (trainEnabled && trainMoving) {
-	  	trainFrameTiming += elapsed;
+		trainFrameTiming += elapsed;
 
-	  	if (trainFrameTiming >= (1 / 24)) {
+		if (trainFrameTiming >= (1 / 24)) {
 			updateTrainPos();
 			trainFrameTiming = 0;
-	  	}
+		}
 	}
 }
 
@@ -52,7 +52,7 @@ function beatHit(beat:Int) {
 	}
 
 	if (beat % 4 == 0) {
-	  	lightShader.alphaShit = 0;
+		lightShader.alphaShit = 0;
 
 		curLight = FlxG.random.int(0, lightColors.length - 1);
 		lights.color = lightColors[curLight];

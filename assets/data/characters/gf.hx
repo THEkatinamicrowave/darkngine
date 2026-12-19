@@ -2,5 +2,5 @@
 using StringTools;
 
 function onTryDance(e:CancellableEvent) {
-  	if (getAnimName().startsWith('hair') && !isAnimFinished()) e.cancel();
+	if (getAnimName().startsWith('hair') && !isAnimFinished()) e.cancel();
 }

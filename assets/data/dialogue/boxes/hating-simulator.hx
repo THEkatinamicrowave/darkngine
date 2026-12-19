@@ -1,3 +1,4 @@
+//
 var loopedTimer:FlxTimer;  // Hey! a man has fallen into the river in lego city! and if youre asking why this is here, you shall disappear!  - Nex
 var bgFade:FlxSprite;
 var hand:FlxSprite;
@@ -9,11 +10,9 @@ function postCreate() {
 	bgFade.alpha = 0;
 	cutscene.insert(0, bgFade);
 
-	loopedTimer = new FlxTimer().start(0.83, function(tmr:FlxTimer)
-	{
-		bgFade.alpha += (1 / 5) * 0.7;
-		if (bgFade.alpha > 0.7)
-			bgFade.alpha = 0.7;
+	loopedTimer = new FlxTimer().start(0.83, () -> {
+		bgFade.alpha += (0.2 * 0.7);
+		if (bgFade.alpha > 0.7) bgFade.alpha = 0.7;
 	}, 5);
 
 	hand = new FlxSprite(0, 600).loadGraphic(Paths.image('stages/school/ui/hand_textbox'));
@@ -31,13 +30,12 @@ function close(event) {
 	for (c in cutscene.charMap) c.visible = false;
 
 	loopedTimer.cancel();
-	loopedTimer = new FlxTimer().start(0.2, function(tmr:FlxTimer)
-	{
+	loopedTimer = new FlxTimer().start(0.2, () -> {
 		if (tmr.elapsedLoops <= 5) {
-			cutscene.dialogueBox.alpha -= 1 / 5;
-			cutscene.dialogueBox.text.alpha -= 1 / 5;
-			bgFade.alpha -= (1 / 5) * 0.7;
-			hand.alpha -= 1 / 5;
+			cutscene.dialogueBox.alpha -= 0.2;
+			cutscene.dialogueBox.text.alpha -= 0.2;
+			bgFade.alpha -= (0.2 * 0.7);
+			hand.alpha -= 0.2;
 		} else {
 			finished = true;
 			cutscene.close();

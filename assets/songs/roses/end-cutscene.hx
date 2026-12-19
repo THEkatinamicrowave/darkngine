@@ -1,3 +1,4 @@
+//
 var self = this;
 __script__.setParent(PlayState.instance);
 
