@@ -80,7 +80,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v28
         with:
           workflow: linux.yml
-          name: Codename Engine-ARM64
+          name: DarkNgine-ARM64
           path: artifacts/linux/full_build-arm64
           allow_forks: false
 
@@ -88,7 +88,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v28
         with:
           workflow: linux.yml
-          name: Codename Engine-ARM64 (Executable Only)
+          name: DarkNgine-ARM64 (Executable Only)
           path: artifacts/linux/executable-arm64
           allow_forks: false
 
