@@ -202,7 +202,7 @@ class MainState extends FlxState {
 				}
 			}
 
-			FlxG.switchState(cast Type.createInstance(startState, []));
+			FlxG.switchState(new DarkenOrbPreloader(startState));
 		}
 	}
 }

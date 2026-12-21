@@ -97,6 +97,7 @@ class Main extends Sprite
 		FakeCallCamera.instance = new FakeCallCamera();
 
 		addChild(game = new FunkinGame(gameWidth, gameHeight, MainState, Options.framerate, Options.framerate, skipSplash, startFullscreen));
+		// addChild(game = new FunkinGame(gameWidth, gameHeight, DarkenOrbPreloader, Options.framerate, Options.framerate, skipSplash, startFullscreen));
 
 		#if (cpp && HXCPP_GC_YIELDPOINT)
 		Lib.application.onFrameEnd.add(function() {
