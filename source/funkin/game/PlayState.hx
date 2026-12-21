@@ -923,7 +923,7 @@ class PlayState extends MusicBeatState
 					}) : strumLine.data.position;
 					if ((strumLine.characters[event.params[1]].curCharacter != event.params[2])
 						&& (characterChangePool.get(char).length < 1)) {
-						var charObj = new Character(0, 0, char, stage.isCharFlipped(stage.characterPoses[char] != null ? char : charPosName, strumLine.data.type == 1);
+						var charObj = new Character(0, 0, char, stage.isCharFlipped(stage.characterPoses[char] != null ? char : charPosName, strumLine.data.type == 1));
 						charObj.kill();
 						characterChangePool.get(char).push(charObj);
 					}
