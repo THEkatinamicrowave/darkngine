@@ -1882,7 +1882,7 @@ class PlayState extends MusicBeatState
 					strumLine.characters[event.params[1]] = newChar;
 					newChar.scripts.event("onCharacterChange", scriptEvent);
 
-					if (!event.params[8]) continue;
+					if (!event.params[8]) return;
 
 					//refresh icons
 					switch (event.params[0]) {
