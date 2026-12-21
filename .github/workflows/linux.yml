@@ -49,12 +49,13 @@ jobs:
       - name: Building the game
         run: |
           haxelib run lime build linux -DCOMPILE_EXPERIMENTAL
-      - name: Adding packaging files
-        run: |
-          mkdir -p export/release/linux/bin/packaging
-          cp -r packaging/freedesktop/. export/release/linux/bin/packaging/
-          cp packaging/icon.png export/release/linux/bin/packaging/io.github.darkenorb.darkngine.png
-          cp LICENSE NOTICE export/release/linux/bin/
+      # - name: Adding packaging files
+      #   run: |
+      #     mkdir -p export/release/linux/bin/packaging
+      #     cp -r packaging/freedesktop/. export/release/linux/bin/packaging/
+      #     cp packaging/icon.png export/release/linux/bin/packaging/io.github.darkenorb.darkngine.png
+      - name: Adding license files
+        run: cp LICENSE NOTICE export/release/linux/bin/
       # - name: Tar files
       #   run: tar -zcvf DarkNgine.tar.gz -C export/release/linux/bin .
       - name: Uploading artifact (executable)
@@ -137,12 +138,13 @@ jobs:
       - name: Building the game
         run: |
           haxelib run lime build linux -DCOMPILE_EXPERIMENTAL
-      - name: Adding packaging files
-        run: |
-          mkdir -p export/release/linux/bin/packaging
-          cp -r packaging/freedesktop/. export/release/linux/bin/packaging/
-          cp packaging/icon.png export/release/linux/bin/packaging/io.github.darkenorb.darkngine.png
-          cp LICENSE NOTICE export/release/linux/bin/
+      # - name: Adding packaging files
+      #   run: |
+      #     mkdir -p export/release/linux/bin/packaging
+      #     cp -r packaging/freedesktop/. export/release/linux/bin/packaging/
+      #     cp packaging/icon.png export/release/linux/bin/packaging/io.github.darkenorb.darkngine.png
+      - name: Adding license files
+        run: cp LICENSE NOTICE export/release/linux/bin/
       # - name: Tar files
       #   run: tar -zcvf DarkNgine.tar.gz -C export/release/linux/bin .
       - name: Uploading artifact (executable)
