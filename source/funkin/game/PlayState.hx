@@ -916,7 +916,7 @@ class PlayState extends MusicBeatState
 						characterChangePool.set(char, []);
 					}
 					var strumLine:StrumLine = strumLines.members[event.params[0]];
-					var charPosName:String = strumLine.data.position == null ? (switch(strumLine.data.type) {
+					var charPosName:String = strumLine.data.position == null ? (switch (strumLine.data.type) {
 						case 0: "dad";
 						case 1: "boyfriend";
 						case 2: "girlfriend";

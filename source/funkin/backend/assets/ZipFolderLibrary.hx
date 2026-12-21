@@ -138,7 +138,7 @@ class ZipFolderLibrary extends ModsFolderLibrary {
 		if (folder.endsWith("/")) folder = folder.substr(0, folder.length - 1);
 
 		var content:Array<String> = [];
-		for(name=>data in lowerCaseAssets) {
+		for (name=>data in lowerCaseAssets) {
 			// consider files in specific folder for now.
 			// "images/folder/file.png" - "images/"
 			if (name.startsWith(folder)) {
