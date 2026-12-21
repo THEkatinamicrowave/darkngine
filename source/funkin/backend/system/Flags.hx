@@ -264,6 +264,7 @@ class Flags {
 	public static var DISABLE_TRANSITIONS:Bool = false;
 	public static var DISABLE_LANGUAGES:Bool = false;
 	public static var DISABLE_AUTOUPDATER:Bool = false;
+	public static var DISABLE_SPLASHSCREEN:Bool = false;
 
 	public static var DISPATCH_DUMMY_SCRIPT:Bool = false;
 
@@ -275,6 +276,8 @@ class Flags {
 	public static var DEFAULT_GAMEOVER_SCRIPT:String = "";
 	@:also(funkin.menus.ui.FunkinSoundTray.script)
 	public static var DEFAULT_SOUNDTRAY_SCRIPT:String = "";
+	@:also(funkin.backend.system.CustomSplashScreen.script)
+	public static var DEFAULT_SPLASHSCREEN_SCRIPT:String = "";
 
 	public static var URL_WIKI:String = "https://codename-engine.com/";
 	public static var URL_EDITOR_FALLBACK:String = "https://www.youtube.com/watch?v=9Youam7GYdQ";

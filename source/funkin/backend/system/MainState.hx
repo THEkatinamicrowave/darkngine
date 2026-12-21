@@ -193,7 +193,10 @@ class MainState extends FlxState {
 				}
 			}
 
-			FlxG.switchState(new DarkenOrbPreloader(startState));
+			if (Flags.DISABLE_SPLASHSCREEN)
+				FlxG.switchState(Type.createInstance(startState, []));
+			else
+				FlxG.switchState(new CustomSplashScreen(startState));
 		}
 	}
 }
