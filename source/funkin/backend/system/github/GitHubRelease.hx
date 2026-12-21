@@ -38,14 +38,29 @@ typedef GitHubRelease = {
 
 	var node_id:String;
 
+	/**
+	 * Tag name of the release.
+	 */
 	var tag_name:String;
 
+	/**
+	 * The Commit Hash (Long) of the Release.
+	 */
 	var target_commitish:String;
 
+	/**
+	 * Name of the release.
+	 */
 	var name:String;
 
+	/**
+	 * Whether the release is a draft.
+	 */
 	var draft:Bool;
 
+	/**
+	 * Whether the release is a pre-release.
+	 */
 	var prerelease:Bool;
 
 	var created_at:String;
