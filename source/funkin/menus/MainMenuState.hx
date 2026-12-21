@@ -142,7 +142,7 @@ class MainMenuState extends MusicBeatState
 			if (controls.BACK)
 				FlxG.switchState(new TitleState());
 
-			#if MOD_SUPPORTRT
+			#if MOD_SUPPORT
 			if (controls.SWITCHMOD || (FlxG.mouse.justPressed && versionText != null && FlxG.mouse.overlaps(versionText))) {
 				openSubState(new ModSwitchMenu());
 				persistentUpdate = false;

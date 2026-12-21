@@ -37,9 +37,9 @@ class CustomSplashScreen extends MusicBeatState
 		if (event.cancelled)
 			return;
 
-		splashAnim = new FunkinSprite().loadSprite(Paths.image('splashscreen/splashDefault'));
-		splashAnim.addAnim('fullsequence', 'Splash Screen Full Sequence', 26, false);
-		splashAnim.screenCenter();
+		splashAnim = new FunkinSprite(FlxG.width * 0.5, FlxG.height * 0.5).loadSprite(Paths.image('splashscreen/splashDefault'));
+		// splashAnim.addAnim('fullsequence', 'Splash Screen Full Sequence', 26, false);
+		splashAnim.animateAtlas.anim.addByTimeline('fullsequence', splashAnim.animateAtlas.timeline, 26, false); // why
 		add(splashAnim);
 
 		splashSound = FlxG.sound.load(Paths.sound('splashSound'));

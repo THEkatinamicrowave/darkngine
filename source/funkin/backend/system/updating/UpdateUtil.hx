@@ -85,10 +85,6 @@ class UpdateUtil {
 			lastUpdateCheck.date = Date.now();
 			lastUpdateCheck.success = lastUpdateCheck.needsUpdate = false;
 			lastUpdateCheck.error = e.toString();
-		#else
-		if (!__shouldCheck(lazy)) return lastUpdateCheck;
-		return lastUpdateCheck = __checkForUpdates();
-		#end
 		}
 
 		finish();
@@ -117,7 +113,6 @@ class UpdateUtil {
 
 typedef UpdateCheckResult = {
 	var success:Bool;
-
 	var needsUpdate:Bool;
 	var releases:Array<GitHubRelease>;
 	var date:Date;
