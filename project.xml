@@ -22,8 +22,7 @@
 	<define name="DARK_MODE_WINDOW"/>
 
 	<!-- Should it checks for updates? -->
-	<!-- <define name="UPDATE_CHECKING" if="desktop" unless="hl || debug || TEST_BUILD"/> -->
-	<define name="UPDATE_CHECKING" if="desktop" unless="hl || debug"/>
+	<define name="UPDATE_CHECKING" if="desktop" unless="hl || debug || TEST_BUILD"/>
 
 	<section if="cpp">
 		<!-- Compile With Discord Rich Presence -->
@@ -120,6 +119,7 @@
 
 	<!-- ____________________________ Window Settings ___________________________ -->
 
+	<!-- Remove color-depth="32" and transparent="true" if you are not planning to use window per-pixel transparency -->
 	<window hardware="true" color-depth="32" transparent="true" fps="0" orientation="landscape"/>
 	<window unless="desktop" width="0" height="0" vsync="true" fullscreen="true"/>
 	<window if="desktop" type="opengl" width="1280" height="720" fullscreen="false" resizable="true" vsync="false" allowHighDPI="true"/>
@@ -195,7 +195,7 @@
 	<haxedef name="USE_ADAPTED_ASSETS" if="USE_ADAPTED_ASSETS"/>
 
 	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN"/>
-	<haxedef name="FLX_NO_DEBUG" unless="debug"/>
+	<haxedef name="FLX_NO_DEBUG"/>
 
 	<haxedef name="DISCORD_DISABLE_IO_THREAD" if="DISCORD_RPC"/>
 
@@ -230,23 +230,21 @@
 	<haxedef name="lime_disable_assets_version"/>
 
 	<haxedef name="HXCPP_M32" if="32bit"/>
-	<haxedef name="HXCPP_DEBUG_LINK" if="debug"/>
 	<!--C++20 seems doesn't seem to do anything but causes compile warnings-->
 	<!--<haxedef name="HXCPP_CPP20"/>-->
 	<!--<haxedef name="HXCPP_CLANG"/>-->
 	<!--<haxedef name="HXCPP_MSVC"/>-->
 	<haxedef name="HXCPP_GC_BLOCK_16K"/>
-	<!-- It should be good to use now (maybe? I've tested quite a few scenarios, and it should be fine.). -->
-	<haxedef name="HXCPP_GC_GENERATIONAL"/>
-	<!-- Requires the hxcpp fork that exports __hxcpp_gc_yieldpoint -->
-	<haxedef name="HXCPP_GC_YIELDPOINT" if="cpp"/>
-	<!-- This seems to causes more harm, but to be fair, its mostly because of text rendering -->
-	<!-- This is really important to fix honestly, try to get cairo text rendering not memory leak in the future -->
-	<!--<haxedef name="HXCPP_GC_DYNAMIC_SIZE"/>-->
+	<!-- Reduces GC Overhead, fast bump allocation -->
+	<haxedef name="HXCPP_GC_NURSERY"/>
 	<haxedef name="HXCPP_CHECK_POINTER"/>
 	<haxedef name="HXCPP_STACK_LINE"/>
 	<haxedef name="HXCPP_STACK_TRACE"/>
 	<!--<haxedef name="HXCPP_CATCH_SEGV"/>-->
+	<section if="debug">
+		<haxedef name="HXCPP_DEBUG_LINK" unless="windows"/>
+		<haxedef name="HXCPP_PDB_FILE" value="../bin/CodenameEngine.pdb" if="windows"/>
+	</section>
 	<haxedef name="HXCPP_FAST_LINK" unless="debug || HXCPP_OPTIMIZE_LINK"/>
 	<!--<haxedef name="HXCPP_ALIGN_ALLOC"/>--> <!--hxcpp.h(71): warning C4005: 'HXCPP_ALIGN_ALLOC': macro redefinition-->
 

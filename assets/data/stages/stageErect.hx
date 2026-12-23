@@ -4,9 +4,9 @@ var colorShaderDad:FunkinShader;
 var colorShaderGf:FunkinShader;
 
 function postCreate() {
-	colorShaderBf = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
-	colorShaderDad = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
-	colorShaderGf = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
+	colorShaderBf = FunkinShader.fromFile('adjustColor');
+	colorShaderDad = FunkinShader.fromFile('adjustColor');
+	colorShaderGf = FunkinShader.fromFile('adjustColor');
 
 	colorShaderBf.brightness = -23;
 	colorShaderBf.hue = 12;

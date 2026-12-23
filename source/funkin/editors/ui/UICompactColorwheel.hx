@@ -75,10 +75,10 @@ class UICompactColorwheel extends UISliceSprite {
 
 	var selectedSprite = null;
 	public override function update(elapsed:Float) {
-		var mousePos = FlxG.mouse.getScreenPosition(__lastDrawCameras[0], FlxPoint.get());
+		var mousePos = FlxG.mouse.getViewPosition(__lastDrawCameras[0], FlxPoint.get());
 		if (hovered && FlxG.mouse.justPressed) {
 			for (sprite in [colorSlider]) {
-				var spritePos:FlxPoint = sprite.getScreenPosition(FlxPoint.get(), __lastDrawCameras[0]);
+				var spritePos:FlxPoint = sprite.getViewPosition(FlxPoint.get(), __lastDrawCameras[0]);
 				if (FlxMath.inBounds(mousePos.x, spritePos.x - (hitBoxExtenstion/2), spritePos.x - (hitBoxExtenstion/2) + (sprite.width + hitBoxExtenstion)) && FlxMath.inBounds(mousePos.y, spritePos.y - (hitBoxExtenstion/2), spritePos.y - (hitBoxExtenstion/2) + (sprite.height + hitBoxExtenstion))) {
 					selectedSprite = sprite;
 					break;
@@ -87,7 +87,7 @@ class UICompactColorwheel extends UISliceSprite {
 		}
 
 		if (selectedSprite != null) {
-			var spritePos:FlxPoint = selectedSprite.getScreenPosition(FlxPoint.get(), __lastDrawCameras[0]);
+			var spritePos:FlxPoint = selectedSprite.getViewPosition(FlxPoint.get(), __lastDrawCameras[0]);
 			mousePos -= FlxPoint.weak(spritePos.x, spritePos.y);
 			mousePos.set(CoolUtil.bound(mousePos.x, 0, selectedSprite.width), CoolUtil.bound(mousePos.y, 0, selectedSprite.height));
 

@@ -23,10 +23,10 @@ function postCreate() {
 	sunOverlay.setGraphicSize(Std.int(sunOverlay.width * 2));
 	sunOverlay.updateHitbox();
 
-	var skyOverlay:FunkinShader = FunkinShader.fromFile(Paths.fragShader('overlayBlend'));
+	var skyOverlay:FunkinShader = FunkinShader.fromFile('overlayBlend');
 	skyOverlay.olayPixels = sunOverlay.pixels;
 
-	colorShader = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
+	colorShader = FunkinShader.fromFile('adjustColor');
 	colorShader.hue = -30;
 	colorShader.saturation = -20;
 	colorShader.contrast = 0;

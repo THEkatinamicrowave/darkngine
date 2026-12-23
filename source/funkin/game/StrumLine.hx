@@ -280,7 +280,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	 * Updates a note.
 	 * This updates the position, state, and handles the input.
 	**/
-	public function updateNote(daNote:Note) {
+	public dynamic function updateNote(daNote:Note) {
 		__updateNote_strum = members[daNote.noteData];
 		if (__updateNote_strum == null) return;
 
@@ -331,8 +331,36 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	var __justReleased:Array<Bool> = [];
 	var __notePerStrum:Array<Note> = [];
 
-	private var __inputProcessPressed:Note->Void;
-	private var __inputProcessJustPressed:Note->Void;
+	dynamic function __inputProcessPressed(note:Note) {
+		if (__pressed[note.strumID] && note.isSustainNote && note.strumTime < __updateNote_songPos && !note.wasGoodHit && note.sustainParent.wasGoodHit) {
+			if (PlayState.instance != null) PlayState.instance.goodNoteHit(this, note);
+			else __dispatchOnHit(note);
+		}
+	}
+	dynamic function __inputProcessJustPressed(note:Note) {
+		var strumID = note.strumID;
+		if (!__justPressed[strumID] || note.isSustainNote || note.wasGoodHit || !note.canBeHit) return;
+		
+		var cur = __notePerStrum[strumID];
+		if (cur == null) {
+			__notePerStrum[strumID] = note;
+			return;
+		}
+
+		var songPos = __updateNote_songPos;
+		var noteDist = Math.abs(note.strumTime - songPos);
+
+		var noteShouldAvoid = note.avoid;
+		var curShouldAvoid = cur.avoid;
+		if (!noteShouldAvoid && curShouldAvoid) {
+			__notePerStrum[strumID] = note;
+			return;
+		}
+
+		var curDist = Math.abs(cur.strumTime - songPos);
+		if (noteShouldAvoid == curShouldAvoid && noteDist < curDist)
+			__notePerStrum[strumID] = note;
+	}
 
 	/**
 	 * Updates the input for the strumline, and handles the input.
@@ -364,12 +392,9 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		if (PlayState.instance != null) PlayState.instance.gameAndCharsEvent("onInputUpdate", event);
 		if (event.cancelled) return;
 
-		if (event.pressed != null) __pressed = event.pressed;
-		else __pressed.resize(0);
-		if (event.justPressed != null) __justPressed = event.justPressed;
-		else __justPressed.resize(0);
-		if (event.justReleased != null) __justReleased = event.justReleased;
-		else __justReleased.resize(0);
+		__pressed = event.pressed ?? [];
+		__justPressed = event.justPressed ?? [];
+		__justReleased = event.justReleased ?? [];
 
 		if (__pressed.contains(true)) {
 			if (__justPressed.contains(true)) {

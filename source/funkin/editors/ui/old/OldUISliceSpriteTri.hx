@@ -126,7 +126,7 @@ class OldUISliceSpriteTri extends UISprite {
 				if (!camera.visible || !camera.exists || !isOnScreen(camera))
 					continue;
 
-				getScreenPosition(_point, camera).subtractPoint(offset);
+				getViewPosition(_point, camera).subtractPoint(offset);
 
 				#if !flash
 				camera.drawTriangles(graphic, vertices, indices, uvtData, colors, _point, blend, false, antialiasing, colorTransform, shader);
@@ -397,7 +397,7 @@ class OldUISliceSpriteTri extends UISprite {
 
 	@:access(flixel.FlxCamera)
 	override function getBoundingBox(camera:FlxCamera):FlxRect {
-		getScreenPosition(_point, camera);
+		getViewPosition(_point, camera);
 
 		_rect.set(_point.x, _point.y, bWidth, bHeight);
 		_rect = camera.transformRect(_rect);

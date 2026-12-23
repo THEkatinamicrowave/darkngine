@@ -63,7 +63,7 @@ class SliderOption extends TextOption implements ITreeFloatOption {
 				if (!FlxG.mouse.justPressed) FlxG.mouse.getPosition(p);
 				p.subtractPoint(camera.scroll);
 
-				slider.getScreenPosition(_point, camera);
+				slider.getViewPosition(_point, camera);
 				changeValue((FlxMath.remapToRange(p.x - _point.x, 0, slider.width, min, max) - currentValue) / step);
 			}
 		}

@@ -11,7 +11,7 @@ function postCreate() {
 		stageShit.updateHitbox();
 	}
 
-	wiggleBack = FunkinShader.fromFile(Paths.fragShader('wiggle'));
+	wiggleBack = FunkinShader.fromFile('wiggle');
 	wiggleBack.uTime = 0;
 	wiggleBack.uSpeed = 1.6;
 	wiggleBack.uFrequency = 1.6;
@@ -19,7 +19,7 @@ function postCreate() {
 	wiggleBack.effectType = 0;
 	backTrees.shader = wiggleBack;
 
-	wiggleSchool = FunkinShader.fromFile(Paths.fragShader('wiggle'));
+	wiggleSchool = FunkinShader.fromFile('wiggle');
 	wiggleSchool.uTime = 0;
 	wiggleSchool.uSpeed = 2;
 	wiggleSchool.uFrequency = 4;
@@ -27,7 +27,7 @@ function postCreate() {
 	wiggleSchool.effectType = 0;
 	school.shader = wiggleSchool;
 
-	wiggleGround = FunkinShader.fromFile(Paths.fragShader('wiggle'));
+	wiggleGround = FunkinShader.fromFile('wiggle');
 	wiggleGround.uTime = 0;
 	wiggleGround.uSpeed = 2;
 	wiggleGround.uFrequency = 4;
@@ -35,7 +35,7 @@ function postCreate() {
 	wiggleGround.effectType = 0;
 	street.shader = wiggleGround;
 
-	wiggleTrees = FunkinShader.fromFile(Paths.fragShader('wiggle'));
+	wiggleTrees = FunkinShader.fromFile('wiggle');
 	wiggleTrees.uTime = 0;
 	wiggleTrees.uSpeed = 2;
 	wiggleTrees.uFrequency = 4;

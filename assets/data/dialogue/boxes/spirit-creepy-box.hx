@@ -9,7 +9,7 @@ function postCreate() {
 	spirit.setGraphicSize(Std.int(spirit.width * 6));
 
 	if (Options.gameplayShaders) {
-		spirit.shader = FunkinShader.fromFile(Paths.fragShader('chromaticAberration'));
+		spirit.shader = FunkinShader.fromFile('chromaticAberration');
 		FlxTween.num(-0.003, 0.003, 3, {ease: FlxEase.sineInOut, type: FlxTweenType.PINGPONG}, () -> {
 			if (aberration == null) return;
 

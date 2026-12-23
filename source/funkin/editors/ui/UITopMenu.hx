@@ -97,7 +97,7 @@ class UITopMenuButton extends UISliceSprite {
 		//if (UIState.state.curContextMenu != null) {
 		//	UIState.state.curContextMenu.close();
 		//}
-		var screenPos = getScreenPosition(null, __lastDrawCameras[0] == null ? FlxG.camera : __lastDrawCameras[0]);
+		var screenPos = getViewPosition(null, __lastDrawCameras[0] == null ? FlxG.camera : __lastDrawCameras[0]);
 		curMenu = UIState.state.openContextMenu(contextMenu, null, screenPos.x, screenPos.y + bHeight);
 	}
 }

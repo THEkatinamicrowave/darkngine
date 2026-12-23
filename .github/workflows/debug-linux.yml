@@ -55,6 +55,13 @@ jobs:
         run: cp LICENSE NOTICE export/debug/linux/bin/
       # - name: Tar files
       #   run: tar -zcvf DarkNgine.tar.gz -C export/debug/linux/bin .
+      - name: Uploading artifact (executable)
+        uses: actions/upload-artifact@v7
+        with:
+          name: DarkNgine (Executable Only)
+          path: |
+            export/debug/linux/bin/DarkNgine
+            export/debug/linux/bin/lime.ndll
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:

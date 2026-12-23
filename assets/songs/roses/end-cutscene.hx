@@ -28,7 +28,7 @@ function create() {
 				if (red.alpha < 1) swagTimer.reset();
 				else {
 					if (Options.gameplayShaders) {
-						aberration = FunkinShader.fromFile(Paths.fragShader('chromaticAberration'));
+						aberration = FunkinShader.fromFile('chromaticAberration');
 						camGame.addShader(aberration);
 						change = true;
 					}

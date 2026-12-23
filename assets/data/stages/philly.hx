@@ -22,7 +22,7 @@ function postCreate() {
 	trainEnabled = true;
 	trainSound = FlxG.sound.load(Paths.sound('train_passes'));
 
-	lightShader = FunkinShader.fromFile(Paths.fragShader('phillyBuildings'));
+	lightShader = FunkinShader.fromFile('phillyBuildings');
 	lightShader.alphaShit = 1.0;
 	lights.shader = lightShader;
 }

@@ -24,7 +24,7 @@ function postCreate() {
 	trainEnabled = true;
 	trainSound = FlxG.sound.load(Paths.sound('train_passes'));
 
-	colorShader = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
+	colorShader = FunkinShader.fromFile('adjustColor');
 	colorShader.hue = -26;
 	colorShader.saturation = -16;
 	colorShader.contrast = 0;
@@ -33,7 +33,7 @@ function postCreate() {
 	dad.shader = bf.shader = gf.shader = train.shader = colorShader;
 	for (char in [dad, bf, gf]) char.useRenderTexture = true;
 
-	lightShader = FunkinShader.fromFile(Paths.fragShader('phillyBuildings'));
+	lightShader = FunkinShader.fromFile('phillyBuildings');
 	lightShader.alphaShit = 1.0;
 	lights.shader = lightShader;
 }

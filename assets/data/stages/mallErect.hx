@@ -2,7 +2,7 @@
 var colorShader:FunkinShader;
 
 function postCreate() {
-	colorShader = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
+	colorShader = FunkinShader.fromFile('adjustColor');
 	colorShader.hue = 5;
 	colorShader.saturation = 20;
 
@@ -12,7 +12,7 @@ function postCreate() {
 		c.useRenderTexture = true;
 	}
 
-	var colorShaderBoppers:FunkinShader = FunkinShader.fromFile(Paths.fragShader('adjustColor'));
+	var colorShaderBoppers:FunkinShader = FunkinShader.fromFile('adjustColor');
 	colorShaderBoppers.hue = 15;
 	colorShaderBoppers.brightness = 20;
 	bottomBoppers.shader = colorShaderBoppers;
