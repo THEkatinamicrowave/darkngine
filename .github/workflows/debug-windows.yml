@@ -45,13 +45,17 @@ jobs:
           name: DarkNgine Debug (Executable Only)
           path: |
             export/debug/windows/bin/DarkNgine.exe
-            export/debug/windows/bin/DarkNgine.pdb
             export/debug/windows/bin/lime.ndll
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:
           name: DarkNgine Debug
           path: export/debug/windows/bin
+      - name: Uploading artifact (debug symbols)
+        uses: actions/upload-artifact@v7
+        with:
+          name: DarkNgine Debug Symbols
+          path: export/debug/windows/obj/DarkNgine.pdb
       # - name: Clearing already existing cache
       #   uses: actions/github-script@v9
       #   with:
