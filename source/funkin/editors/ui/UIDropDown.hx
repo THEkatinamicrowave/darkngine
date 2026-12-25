@@ -88,7 +88,7 @@ class UIDropDown extends UISliceSprite {
 
 	public function openContextMenu() {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_DROPDOWNAPPEAR_SOUND);
-		var screenPos = getViewPosition(null, __lastDrawCameras[0] == null ? FlxG.camera : __lastDrawCameras[0]);
+		var screenPos = getScreenPosition(null, __lastDrawCameras[0] == null ? FlxG.camera : __lastDrawCameras[0]);
 		curMenu = UIState.state.openContextMenu([
 			for (k=>o in items) {
 				icon: (k == index) ? 1 : 0,

@@ -24,7 +24,7 @@ class StageSpritesWindow extends UIButtonList<StageElementButton> {
 		}
 		addButton.callback = () -> @:privateAccess {
 			var lastDrawCam = addButton.__lastDrawCameras[0];
-			var screenPos = addButton.getViewPosition(null, lastDrawCam == null ? FlxG.camera : lastDrawCam);
+			var screenPos = addButton.getScreenPosition(null, lastDrawCam == null ? FlxG.camera : lastDrawCam);
 			StageEditor.instance.openContextMenu([
 				{
 					label: translate("sprite"),

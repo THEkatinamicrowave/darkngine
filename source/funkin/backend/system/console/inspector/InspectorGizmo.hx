@@ -91,7 +91,7 @@ class InspectorGizmo {
 		}
 
 		var camera = prepareObjectCamera(objectData, object);
-		var bounds = object.getViewPosition(null, camera);
+		var bounds = object.getScreenPosition(null, camera);
 		var position = bounds.clone();
 		var origin = bounds.clone();
 		if (sprite != null) {

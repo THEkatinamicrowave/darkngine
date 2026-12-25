@@ -101,7 +101,7 @@ class FunkinText extends FlxText
 			}
 		}
 
-		getViewPosition(_point, camera).subtractPoint(offset).addPoint(origin);
+		getScreenPosition(_point, camera).subtractPoint(offset).addPoint(origin);
 		_matrix.translate(_point.x, _point.y);
 
 		if (isPixelPerfectRender(camera))
