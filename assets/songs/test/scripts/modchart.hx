@@ -23,7 +23,6 @@ function postUpdate(elapsed) {
 		}
 	}
 
-
 	// for (s in strumLines) {
 	// 	for (i in 0...4) {
 	// 		var n = s.members[i];

@@ -63,14 +63,13 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 			UIState.state.dragFocus = this;
 
 			// customizable grace time via flags?
-			if(FlxG.game.ticks - __prevClickMs < DOUBLE_CLICK_SELECT_GRACE_TIME) {
+			if (FlxG.game.ticks - __prevClickMs < DOUBLE_CLICK_SELECT_GRACE_TIME) {
 				selectAll();
 				__dragging = false;
 				__prevClickMs = -1000; // reset
 			} else {
 				__prevClickMs = FlxG.game.ticks;
 			}
-
 		} else if (__dragging) {
 			position = __getIndexAtMouse();
 			if (!FlxG.mouse.pressed)
@@ -100,7 +99,7 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 					__wasFocused = true;
 
 					// if a state changes the text,clear the histroy
-					if(label.text != __textBefore) {
+					if (label.text != __textBefore) {
 						changeHistory.clear();
 						__textBefore = label.text;
 						__lastDelta = 0;
@@ -117,7 +116,7 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 			} else {
 				if (__wasFocused) {
 					// dont disable typing if another text box took focus
-					if(!(UIState.state.currentFocus is UITextBox)) {
+					if (!(UIState.state.currentFocus is UITextBox)) {
 						FlxG.stage.window.textInputEnabled = false;
 					}
 					__wasFocused = false;
@@ -144,14 +143,14 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 	function __recordChange() {
 		final anchor = hasSelection() ? __anchor : -1;
 		
-		if(__textBefore == null) {
+		if (__textBefore == null) {
 			__textBefore = label.text;
 			__caretBefore = position;
 			__anchorBefore = anchor;
 			return;
 		}
 
-		if(label.text != __textBefore) {
+		if (label.text != __textBefore) {
 			final delta = label.text.length - __textBefore.length;
 			final change:Null<TextChange> = changeHistory.undoList[0];
 
@@ -208,11 +207,11 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 
 		var cx = 2.0, cy = 2.0;
 
-		for(i in 0...text.length+1) {
-			if(i < text.length && !__isNewline(text.charAt(i)) && __getCharacterRect(i)) {
+		for (i in 0...text.length+1) {
+			if (i < text.length && !__isNewline(text.charAt(i)) && __getCharacterRect(i)) {
 				cx = cacheRect.x;
 				cy = cacheRect.y;
-			} else if (i > 0) if(__isNewline(text.charAt(i-1))) {
+			} else if (i > 0) if (__isNewline(text.charAt(i-1))) {
 				//start of empty line
 				cx = 2; // the funi 2 offset
 				cy += lineHeight;
@@ -232,12 +231,12 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 		var closestIndex = 0;
 		var closestDistX = Math.POSITIVE_INFINITY, closestDistY = Math.POSITIVE_INFINITY;
 
-		for(i => rect in __getCaretRects()) {
+		for (i => rect in __getCaretRects()) {
 			// THIS TOOK ME LIKE 2 FREAKIN' HOURS
 			final dy = Math.max(0, Math.max(rect.y - point.y, point.y - rect.bottom));
 			final dx = Math.abs(point.x - rect.x);
 
-			if(dy < closestDistY || (dy == closestDistY && dx < closestDistX)) {
+			if (dy < closestDistY || (dy == closestDistY && dx < closestDistX)) {
 				closestIndex = i;
 				closestDistX = dx;
 				closestDistY = dy;
@@ -264,14 +263,14 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 		final rect = rects[Std.int(FlxMath.bound(position, 0, label.text.length))];
 		
 		#if REGION // UP on anywhere on the first line puts you at the start
-		if(direction < 0 && rect.y <= rects[0].y) {
+		if (direction < 0 && rect.y <= rects[0].y) {
 			return 0;// start
 			return position;
 		}
 		#end
 
 		#if REGION // DOWN anywhere on the final lind puts you at the end.
-		if(direction > 0 && rect.y >= rects[rects.length - 1].y) {
+		if (direction > 0 && rect.y >= rects[rects.length - 1].y) {
 			return label.text.length; // end
 		}
 		#end
@@ -294,12 +293,12 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 
 	function __updateSelectionSprite() {
 		final lines:Array<Rectangle> = [];
-		if((focused || __dragging) && hasSelection()) {
-			for(i in __selectionStart()...__selectionEnd()) {
-				if(!__getCharacterRect(i)) continue;
+		if ((focused || __dragging) && hasSelection()) {
+			for (i in __selectionStart()...__selectionEnd()) {
+				if (!__getCharacterRect(i)) continue;
 
 				final last = lines[lines.length - 1];
-				if(last != null && Math.abs(last.y - cacheRect.y) < 1) {
+				if (last != null && Math.abs(last.y - cacheRect.y) < 1) {
 					last.width = cacheRect.right - last.x;
 				} else {
 					lines.push(cacheRect.clone());
@@ -307,15 +306,15 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 			}
 		}
 
-		while(__selectionSprs.length < lines.length) {
+		while (__selectionSprs.length < lines.length) {
 			final spr = makeSelectionSprite();
 			members.insert(members.indexOf(caretSpr), spr);
 			__selectionSprs.push(spr);
 		}
 
-		for(i => spr in __selectionSprs) {
+		for (i => spr in __selectionSprs) {
 			spr.visible = i < lines.length;
-			if(!spr.visible) continue;
+			if (!spr.visible) continue;
 
 			final line = lines[i];
 
@@ -389,7 +388,7 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 	public function onKeyDown(e:KeyCode, modifier:KeyModifier) {
 		switch (e) {
 			case RETURN:
-				if(multiline && modifier.shiftKey) {
+				if (multiline && modifier.shiftKey) {
 					onTextInput('\n');
 					return;
 				}
@@ -402,18 +401,18 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 				}
 
 				selectAll();
-			case Z | Y if(modifier.ctrlKey):
+			case Z | Y if (modifier.ctrlKey):
 				__recordChange();
 				final undo = (e == Z) && !modifier.shiftKey;
 				final change:TextChange = undo ? changeHistory.undo() : changeHistory.redo();
 
-				if(change != null) {
+				if (change != null) {
 					label.text = __textBefore = undo ? change.textBefore : change.textAfter;
 					
 					var caret = undo ? change.caretBefore : change.caretAfter;
 					var anchor = undo ? change.anchorBefore : -1;
 
-					if(anchor >= 0 && Math.abs(anchor - caret) == 1) {
+					if (anchor >= 0 && Math.abs(anchor - caret) == 1) {
 						caret = Std.int(Math.max(anchor, caret));
 						anchor = -1;
 					}
@@ -558,7 +557,7 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 		text = StringTools.replace(text, "\r", "\n");
 
 		// non-multiline boxes cannot have newlines
-		if(!multiline) text = StringTools.replace(text, "\n", ' ');
+		if (!multiline) text = StringTools.replace(text, "\n", ' ');
 
 		__deleteSelectedText();
 		label.text = label.text.substr(0, position) + text + label.text.substr(position);

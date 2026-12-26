@@ -359,7 +359,6 @@ class Setup {
 		Sys.println('╚$header╝');
 	}
 
-
 	public static function centerText(text:String, width:Int):String {
 		final centerOffset = (width - text.length) / 2;
 		final left = repeat(' ', Math.floor(centerOffset));

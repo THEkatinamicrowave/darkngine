@@ -142,7 +142,7 @@ class ZipFolderLibrary extends ModsFolderLibrary {
 		var checkPath = _parsedAsset.toLowerCase();
 
 		@:privateAccess
-		for(k=>e in lowerCaseAssets) {
+		for (k=>e in lowerCaseAssets) {
 			if (k.toLowerCase().startsWith(checkPath)) {
 				if (nameMap.exists(k))
 					k = nameMap.get(k);

@@ -604,7 +604,6 @@ void main(void) {
 	vec4 accumulated = vec4(0.0);
 	int sampleCount = 0;
 
-
 	for (float dx = -quality; dx <= quality; dx += 2.0) {
 		for (float dy = -quality; dy <= quality; dy += 2.0) {
 			vec2 sampleCoord = vTexCoord + vec2(dx, dy) * texelSize;
