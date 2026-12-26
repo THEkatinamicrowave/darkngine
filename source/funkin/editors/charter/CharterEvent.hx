@@ -106,7 +106,7 @@ class CharterEvent extends UISliceSprite implements ICharterSelectable {
 			if (packData != null) {
 				var scriptFile = packData[4];
 				if (scriptFile != null)
-					script = Script.fromString(scriptFile, uiScript+'.hx');
+					script = Script.fromString(scriptFile, uiScript + '.hx');
 			}
 		}
 

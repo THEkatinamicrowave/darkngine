@@ -41,8 +41,8 @@ function create(event) {
 	confText(songText);
 	add(songText);
 
-	for (i=>e in menuItems) {
-		text = new FlxText(0, (22 * 6) + ((i+2) * 9 * 6), 0, e, 8, false);
+	for (i => e in menuItems) {
+		text = new FlxText(0, (22 * 6) + ((i + 2) * 9 * 6), 0, e, 8, false);
 		confText(text);
 	}
 

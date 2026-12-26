@@ -136,7 +136,7 @@ class SystemInfo extends FramerateCategory {
 				gpuName = Std.string(flixel.FlxG.stage.context3D.gl.getParameter(flixel.FlxG.stage.context3D.gl.RENDERER)).split("/")[0].trim();
 				#if !flash
 				var size = FlxG.bitmap.maxTextureSize;
-				gpuMaxSize = size+"x"+size;
+				gpuMaxSize = '${size}x$size';
 				#end
 				var lower = gpuName.toLowerCase();
 				if (lower.contains("llvmpipe") || lower.contains("softpipe") || lower.contains("swrast")) vRAM = "Software (RAM)";  // software renderers (cpu + system ram), mainly vms/containers with mesa  - Nex

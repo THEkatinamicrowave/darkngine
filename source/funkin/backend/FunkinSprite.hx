@@ -174,7 +174,7 @@ class FunkinSprite extends FlxAnimate implements IBeatReceiver implements IOffse
 		if (lastAnimContext != LOCK && length > 0 && diff % beatInterval == 0)
 		{
 			final coolBeatIndex = Std.int(diff / beatInterval); // does inlining local variables even do anything performance-wise?
-			final anim = beatAnims[FlxMath.wrap(coolBeatIndex, 0, length-1)];
+			final anim = beatAnims[FlxMath.wrap(coolBeatIndex, 0, length - 1)];
 
 			if (anim.name != null && anim.name != "null" && anim.name != "none")
 				playAnim(anim.name, anim.forced);

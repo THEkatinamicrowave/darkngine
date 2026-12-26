@@ -165,7 +165,7 @@ class CharterEventScreen extends UISubstateWindow {
 						var strumlineFormat = TU.getRaw("charterEventScreen.strumLine.format");
 						var dropdown = new UIDropDown(eventName.x, y, 320, 32, [
 							for (k=>s in cast(FlxG.state, Charter).strumLines.members)
-								strumlineFormat.format([k+1, s.strumLine.characters[0]])
+								strumlineFormat.format([k + 1, s.strumLine.characters[0]])
 						], cast value);
 						paramsPanel.add(dropdown); paramsFields.push(dropdown);
 						dropdown;

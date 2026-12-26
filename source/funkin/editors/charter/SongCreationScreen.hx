@@ -339,7 +339,7 @@ class SongCreationScreen extends UISubstateWindow {
 		titleSpr.y = windowSpr.y + ((30 - titleSpr.height) / 2);
 
 		saveButton.field.text = curPage == pages.length-1 ? TU.translate("editor.saveClose") : translate("next") + ' >';
-		titleSpr.text = '$winTitle (${curPage+1}/${pages.length})';
+		titleSpr.text = '$winTitle (${curPage + 1}/${pages.length})';
 
 		backButton.field.text = '< ' + translate("back");
 		backButton.visible = backButton.exists = curPage > 0;

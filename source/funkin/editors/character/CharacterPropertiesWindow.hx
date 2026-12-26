@@ -30,14 +30,14 @@ class CharacterPropertiesWindow extends UISliceSprite {
 		return TU.translate("characterEditor.characterProperties." + id, args);
 
 	public function new(x:Float, y:Float, character:Character) @:privateAccess {
-		super(x, y, 424+16, 204+20, "editors/ui/inputbox");
+		super(x, y, 424 + 16, 204 + 20, "editors/ui/inputbox");
 
 		function addLabelOn(ui:UISprite, text:String) {
 			var uiText:UIText = new UIText(ui.x, ui.y-24, 0, text);
 			members.push(uiText); labels.set(ui, uiText);
 		}
 
-		positionXStepper = new UINumericStepper(x+16, y+36, character.globalOffset.x, 0.001, 2, null, null, 104);
+		positionXStepper = new UINumericStepper(x + 16, y + 36, character.globalOffset.x, 0.001, 2, null, null, 104);
 		positionXStepper.onChange = (text:String) -> {
 			@:privateAccess positionXStepper.__onChange(text);
 			this.changePosition(positionXStepper.value, null);
@@ -45,16 +45,16 @@ class CharacterPropertiesWindow extends UISliceSprite {
 		members.push(positionXStepper);
 		addLabelOn(positionXStepper, translate("position"));
 
-		members.push(positionXYComma = new UIText(positionXStepper.x+104-32+0, positionXStepper.y + 9, 0, ",", 22));
+		members.push(positionXYComma = new UIText(positionXStepper.x + 104-32 + 0, positionXStepper.y + 9, 0, ",", 22));
 
-		positionYStepper = new UINumericStepper(positionXStepper.x+104-32+26, positionXStepper.y, character.globalOffset.y, 0.001, 2, null, null, 104);
+		positionYStepper = new UINumericStepper(positionXStepper.x + 104-32 + 26, positionXStepper.y, character.globalOffset.y, 0.001, 2, null, null, 104);
 		positionYStepper.onChange = (text:String) -> {
 			@:privateAccess positionYStepper.__onChange(text);
 			this.changePosition(null, positionYStepper.value);
 		};
 		members.push(positionYStepper);
 
-		scaleStepper = new UINumericStepper(positionYStepper.x+104-32+26, positionYStepper.y, character.scale.x, 0.001, 2, 0, null, 90);
+		scaleStepper = new UINumericStepper(positionYStepper.x + 104-32 + 26, positionYStepper.y, character.scale.x, 0.001, 2, 0, null, 90);
 		scaleStepper.onChange = (text:String) -> {
 			@:privateAccess scaleStepper.__onChange(text);
 			this.changeScale(scaleStepper.value);
@@ -66,15 +66,15 @@ class CharacterPropertiesWindow extends UISliceSprite {
 		editCharacterButton.field.size -= 2;
 		members.push(editCharacterButton);
 
-		editSpriteButton = new UIButton(editCharacterButton.x, editCharacterButton.y+24+6, translate("editSprite"), editCharacterSpriteUI, 120, 24);
+		editSpriteButton = new UIButton(editCharacterButton.x, editCharacterButton.y + 24 + 6, translate("editSprite"), editCharacterSpriteUI, 120, 24);
 		editSpriteButton.field.size -= 2;
 		members.push(editSpriteButton);
 
-		flipXCheckbox = new UICheckbox(scaleStepper.x+22, scaleStepper.y+32+14, translate("charFlipped"), character.isPlayer ? !character.__baseFlipped : character.__baseFlipped);
+		flipXCheckbox = new UICheckbox(scaleStepper.x + 22, scaleStepper.y + 32 + 14, translate("charFlipped"), character.isPlayer ? !character.__baseFlipped : character.__baseFlipped);
 		flipXCheckbox.onChecked = (checked:Bool) -> {this.changeFlipX(checked);};
 		members.push(flipXCheckbox);
 
-		cameraXStepper = new UINumericStepper(positionXStepper.x, positionXStepper.y+32+32+4, character.cameraOffset.x, 0.001, 2, null, null, 104);
+		cameraXStepper = new UINumericStepper(positionXStepper.x, positionXStepper.y + 32 + 32 + 4, character.cameraOffset.x, 0.001, 2, null, null, 104);
 		cameraXStepper.onChange = (text:String) -> {
 			@:privateAccess cameraXStepper.__onChange(text);
 			this.changeCamPosition(cameraXStepper.value, null);
@@ -82,20 +82,20 @@ class CharacterPropertiesWindow extends UISliceSprite {
 		members.push(cameraXStepper);
 		addLabelOn(cameraXStepper, translate("camPosition"));
 
-		members.push(cameraXYComma = new UIText(cameraXStepper.x + 104-32+0, cameraXStepper.y+9, 0, ",", 22));
+		members.push(cameraXYComma = new UIText(cameraXStepper.x + 104-32 + 0, cameraXStepper.y + 9, 0, ",", 22));
 
-		cameraYStepper = new UINumericStepper(cameraXStepper.x+104-32+26, cameraXStepper.y, character.cameraOffset.y, 0.001, 2, null, null, 104);
+		cameraYStepper = new UINumericStepper(cameraXStepper.x + 104-32 + 26, cameraXStepper.y, character.cameraOffset.y, 0.001, 2, null, null, 104);
 		cameraYStepper.onChange = (text:String) -> {
 			@:privateAccess cameraYStepper.__onChange(text);
 			this.changeCamPosition(null, cameraYStepper.value);
 		};
 		members.push(cameraYStepper);
 
-		antialiasingCheckbox = new UICheckbox(scaleStepper.x+22, flipXCheckbox.y+32, translate("antialiased"), character.antialiasing);
+		antialiasingCheckbox = new UICheckbox(scaleStepper.x + 22, flipXCheckbox.y + 32, translate("antialiased"), character.antialiasing);
 		antialiasingCheckbox.onChecked = (checked:Bool) -> {this.changeAntialiasing(checked);};
 		members.push(antialiasingCheckbox);
 
-		testAsDropDown = new UIDropDown(cameraXStepper.x, cameraXStepper.y+32+32+4, 193, 32, ["BOYFRIEND", "DAD"], character.playerOffsets ? 0 : 1);
+		testAsDropDown = new UIDropDown(cameraXStepper.x, cameraXStepper.y + 32 + 32 + 4, 193, 32, ["BOYFRIEND", "DAD"], character.playerOffsets ? 0 : 1);
 		testAsDropDown.onChange = (index:Int) -> {
 			CharacterEditor.instance.changeStagePosition(testAsDropDown.options[index]);
 		};
@@ -103,7 +103,7 @@ class CharacterPropertiesWindow extends UISliceSprite {
 		addLabelOn(testAsDropDown, translate("testCharAs"));
 		testAsDropDown.bWidth = 193; //REFUSES TO FUCKING SET TO 170 PIECE OF SHIT!!
 
-		designedAsDropDown = new UIDropDown(testAsDropDown.x+193+22, testAsDropDown.y, 193, 32, ["BOYFRIEND", "DAD"], character.playerOffsets ? 0 : 1);
+		designedAsDropDown = new UIDropDown(testAsDropDown.x + 193 + 22, testAsDropDown.y, 193, 32, ["BOYFRIEND", "DAD"], character.playerOffsets ? 0 : 1);
 		designedAsDropDown.onChange = (index:Int) -> {
 			CharacterEditor.instance.changeCharacterDesginedAs(designedAsDropDown.options[index] == "BOYFRIEND");
 		};
@@ -285,19 +285,19 @@ class CharacterPropertiesWindow extends UISliceSprite {
 
 	public function updateButtonsPos() {
 		positionXStepper.follow(this, 16, 36);
-		positionYStepper.follow(this, 16+104-32+26, 36);
-		positionXYComma.follow(this, 16+104-32+0, 36 + 9);
-		scaleStepper.follow(this, (16+104-32+26)+104-32+26, 36);
-		editCharacterButton.follow(this, ((16+104-32+26)+104-32+26)+90-32+26, 36-20);
-		editSpriteButton.follow(this, ((16+104-32+26)+104-32+26)+90-32+26, (36-20)+24+6);
-		flipXCheckbox.follow(this, (16+104-32+26)+104-32+26+22, 36+32+14);
+		positionYStepper.follow(this, 16 + 104-32 + 26, 36);
+		positionXYComma.follow(this, 16 + 104-32 + 0, 36 + 9);
+		scaleStepper.follow(this, (16 + 104-32 + 26) + 104-32 + 26, 36);
+		editCharacterButton.follow(this, ((16 + 104-32 + 26) + 104-32 + 26) + 90-32 + 26, 36-20);
+		editSpriteButton.follow(this, ((16 + 104-32 + 26) + 104-32 + 26) + 90-32 + 26, (36-20) + 24 + 6);
+		flipXCheckbox.follow(this, (16 + 104-32 + 26) + 104-32 + 26 + 22, 36 + 32 + 14);
 
-		cameraXStepper.follow(this, 16, 36+32+32+4);
-		cameraYStepper.follow(this, (16)+104-32+26, 36+32+32+4);
-		cameraXYComma.follow(this, 16 + 104-32+0, (36+32+32+4)+9);
-		antialiasingCheckbox.follow(this, ((16+104-32+26)+104-32+26)+22, 36+32+14+32);
-		testAsDropDown.follow(this, 16, (36+32+32+4)+32+32+4);
-		designedAsDropDown.follow(this, (16)+193+22, (36+32+32+4)+32+32+4);
+		cameraXStepper.follow(this, 16, 36 + 32 + 32 + 4);
+		cameraYStepper.follow(this, (16) + 104-32 + 26, 36 + 32 + 32 + 4);
+		cameraXYComma.follow(this, 16 + 104-32 + 0, (36 + 32 + 32 + 4) + 9);
+		antialiasingCheckbox.follow(this, ((16 + 104-32 + 26) + 104-32 + 26) + 22, 36 + 32 + 14 + 32);
+		testAsDropDown.follow(this, 16, (36 + 32 + 32 + 4) + 32 + 32 + 4);
+		designedAsDropDown.follow(this, (16) + 193 + 22, (36 + 32 + 32 + 4) + 32 + 32 + 4);
 
 		for (ui => text in labels)
 			text.follow(ui, 0, -24);

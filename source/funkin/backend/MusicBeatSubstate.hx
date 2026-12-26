@@ -119,7 +119,7 @@ class MusicBeatSubstate extends FlxSubState implements IBeatCancellableReceiver
 			(stateScripts = new ScriptPack(className)).setParent(this);
 		if (scriptsAllowed) {
 			if (stateScripts.scripts.length == 0) {
-				var scriptName = this.scriptName != null ? this.scriptName : className.substr(className.lastIndexOf(".")+1);
+				var scriptName = this.scriptName != null ? this.scriptName : className.substr(className.lastIndexOf(".") + 1);
 				for (i in funkin.backend.assets.ModsFolder.getLoadedMods()) {
 					var path = Paths.script('data/states/${scriptName}/LIB_$i');
 					var script = Script.create(path);

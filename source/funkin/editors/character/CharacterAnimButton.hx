@@ -68,11 +68,11 @@ class CharacterAnimButton extends UIButton {
 		field.fieldWidth = 0; framesOffset = 9;
 		field.size = 14;
 
-		animationDisplayBG = new UISliceSprite(x+12, y+12+18+12, 128, 128, 'editors/ui/inputbox-small');
+		animationDisplayBG = new UISliceSprite(x + 12, y + 12 + 18 + 12, 128, 128, 'editors/ui/inputbox-small');
 		members.push(animationDisplayBG);
 		foldableButtons.push(animationDisplayBG);
 
-		nameTextBox = new UITextBox(animationDisplayBG.x+126+16, animationDisplayBG.y, animData.name, 104, 22, false, true);
+		nameTextBox = new UITextBox(animationDisplayBG.x + 126 + 16, animationDisplayBG.y, animData.name, 104, 22, false, true);
 		nameTextBox.onChange = (newName:String) -> {this.changeName(newName);};
 		members.push(nameTextBox);
 		foldableButtons.push(nameTextBox);
@@ -84,7 +84,7 @@ class CharacterAnimButton extends UIButton {
 		foldableButtons.push(animTextBox);
 		addLabelOn(animTextBox, translate("anim"), 12);
 
-		positionXStepper = new UINumericStepper(animTextBox.x, animTextBox.y+32+18, animData.x, 0.001, 2, null, null, 64, 22, true);
+		positionXStepper = new UINumericStepper(animTextBox.x, animTextBox.y + 32 + 18, animData.x, 0.001, 2, null, null, 64, 22, true);
 		positionXStepper.onChange = (text:String) -> {
 			@:privateAccess positionXStepper.__onChange(text);
 			this.changeOffset(positionXStepper.value, null);
@@ -93,10 +93,10 @@ class CharacterAnimButton extends UIButton {
 		foldableButtons.push(positionXStepper);
 		addLabelOn(positionXStepper, translate("position"), 12);
 
-		members.push(XYComma = new UIText(positionXStepper.x+104-32+0, positionXStepper.y + 9, 0, ",", 18));
+		members.push(XYComma = new UIText(positionXStepper.x + 104-32 + 0, positionXStepper.y + 9, 0, ",", 18));
 		foldableButtons.push(XYComma);
 
-		positionYStepper = new UINumericStepper(positionXStepper.x+104-32+26, positionXStepper.y, animData.y, 0.001, 2, null, null, 64, 22, true);
+		positionYStepper = new UINumericStepper(positionXStepper.x + 104-32 + 26, positionXStepper.y, animData.y, 0.001, 2, null, null, 64, 22, true);
 		positionYStepper.onChange = (text:String) -> {
 			@:privateAccess positionYStepper.__onChange(text);
 			this.changeOffset(null, positionYStepper.value);
@@ -133,7 +133,7 @@ class CharacterAnimButton extends UIButton {
 		foldableButtons.push(indicesTextBox);
 		addLabelOn(indicesTextBox, translate("indices"), 12);
 
-		animIcon = new FlxSprite(x-(10+16), y+8).loadGraphic(Paths.image("editors/character/anim-icons"), true, 16, 12);
+		animIcon = new FlxSprite(x-(10 + 16), y + 8).loadGraphic(Paths.image("editors/character/anim-icons"), true, 16, 12);
 		animIcon.animation.add("play", [0]);
 		animIcon.animation.add("error", [1]);
 		// animIcon.color = 0xFFD60E0E;
@@ -147,7 +147,7 @@ class CharacterAnimButton extends UIButton {
 		deleteButton.color = 0xFFAC3D3D;
 		members.push(deleteButton);
 
-		deleteIcon = new FlxSprite(x-(10+16), y+8).loadGraphic(Paths.image("editors/deleter"));
+		deleteIcon = new FlxSprite(x-(10 + 16), y + 8).loadGraphic(Paths.image("editors/deleter"));
 		deleteIcon.color = 0xFFD60E0E;
 		deleteIcon.antialiasing = false;
 		members.push(deleteIcon);
@@ -171,7 +171,7 @@ class CharacterAnimButton extends UIButton {
 		ghostButton.alpha = 0.5;
 		members.push(ghostButton);
 
-		ghostIcon = new FlxSprite(x-(10+16), y+8).loadGraphic(Paths.image('editors/character/ghost'), true, 16, 12);
+		ghostIcon = new FlxSprite(x-(10 + 16), y + 8).loadGraphic(Paths.image('editors/character/ghost'), true, 16, 12);
 		ghostIcon.animation.add("alive", [0]);
 		ghostIcon.animation.add("dead", [1]);
 		ghostIcon.animation.play("dead");
@@ -185,7 +185,7 @@ class CharacterAnimButton extends UIButton {
 
 	public inline function updateButtonsPos() {
 		animIcon.follow(this, 22, (52/2) - (animIcon.height/2) + (animIcon.animation.name == "error" ? 2 : 0));
-		field.follow(this, 22+16+10, (52/2) - (field.height/2) + 1);
+		field.follow(this, 22 + 16 + 10, (52/2) - (field.height/2) + 1);
 
 		deleteButton.follow(this, 380, 14);
 		deleteIcon.follow(deleteButton, (deleteButton.bWidth/2)-6.5, (deleteButton.bHeight/2)-6);
@@ -211,7 +211,7 @@ class CharacterAnimButton extends UIButton {
 		indicesTextBox.follow(this, 158, 164);
 
 		for (ui => text in labels) {
-			text.follow(ui, -(2+(ui is UICheckbox?12:0)), -(18+(ui is UICheckbox?6:0)));
+			text.follow(ui, -(2 + (ui is UICheckbox?12:0)), -(18 + (ui is UICheckbox?6:0)));
 			text.visible = text.active = ui.visible;
 		}
 	}
@@ -427,8 +427,8 @@ class CharacterAnimButton extends UIButton {
 			parent.displayWindowSprite.updateHitbox();
 
 			parent.displayWindowSprite.follow(
-				this, 16+(128/2)-((parent.displayWindowSprite.frame.sourceSize.x*displayData.scale)/2),
-				8+32+8+2+11+(128/2)-((parent.displayWindowSprite.frame.sourceSize.y*displayData.scale)/2)
+				this, 16 + (128/2)-((parent.displayWindowSprite.frame.sourceSize.x*displayData.scale)/2),
+				8 + 32 + 8 + 2 + 11 + (128/2)-((parent.displayWindowSprite.frame.sourceSize.y*displayData.scale)/2)
 			);
 			parent.displayWindowSprite.draw();
 		}

@@ -39,7 +39,7 @@ class CharterWaveformHandler extends FlxBasic {
 		if ((ampsNeeded/3) % 1 > 0) pixelsNeeded += 1;
 
 		var waveData:BitmapData = new BitmapData(
-			ampSqrt, 1+Math.floor(pixelsNeeded/ampSqrt), true, 0xFF000000
+			ampSqrt, 1 + Math.floor(pixelsNeeded/ampSqrt), true, 0xFF000000
 		);
 
 		for (y in 0...waveData.height)
@@ -51,7 +51,7 @@ class CharterWaveformHandler extends FlxBasic {
 					var startTime:Float = Conductor.getTimeForStep(gridY/40);
 					if (startTime > sound.length) if (color == 0) break; else continue;
 
-					var endTime:Float = Conductor.getTimeForStep((gridY+1)/40);
+					var endTime:Float = Conductor.getTimeForStep((gridY + 1)/40);
 					if (endTime > sound.length) if (color == 0) break; else continue;
 
 					var amplitude:Float = analyzer.analyze(startTime, endTime);

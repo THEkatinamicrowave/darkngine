@@ -21,12 +21,12 @@ class CharterAutoSaveUI extends UISliceSprite {
 	public function new(x:Float, y:Float) {
 		super(x, y, 300, 46, "editors/ui/inputbox");
 
-		icon = new FlxSprite(x+12, y+9).loadGraphic(Paths.image("editors/autosave-icons"), true, 10, 10);
+		icon = new FlxSprite(x + 12, y + 9).loadGraphic(Paths.image("editors/autosave-icons"), true, 10, 10);
 		icon.animation.add("icon", [for (i in 0...3) i], 0, true);
 		icon.animation.play("icon"); icon.animation.curAnim.curFrame = 0;
 		members.push(icon);
 
-		members.push(autosavingText = new UIText(x+12+10+4, y+8, 0, TU.translate("editor.autosavingIn", ["?", "..."]), 12));
+		members.push(autosavingText = new UIText(x + 12 + 10 + 4, y + 8, 0, TU.translate("editor.autosavingIn", ["?", "..."]), 12));
 
 		progressBarBack = new FlxSprite(x + 10, y + bHeight - 20).makeGraphic(Std.int(bWidth-20), 10, 0x00000000, true);
 		progressBarBack.drawRoundRect(0, 0, progressBarBack.width, progressBarBack.height, 4, 6, 0xFF727272, null, {smoothing: false});
@@ -39,7 +39,7 @@ class CharterAutoSaveUI extends UISliceSprite {
 		progressBar.antialiasing = false; progressBar.clipRect = new FlxRect(0, 0, progressBar.width, progressBar.height);
 		members.push(progressBar);
 
-		cancelButton = new UIButton(x-(10+16), y+8, null, () -> {
+		cancelButton = new UIButton(x-(10 + 16), y + 8, null, () -> {
 			if (cancelled || !showedAnimation) return;
 			cancelled = true; __timer.cancel(); __tween.cancel();
 
@@ -54,7 +54,7 @@ class CharterAutoSaveUI extends UISliceSprite {
 		cancelButton.color = 0xFFAC3D3D; cancelButton.alpha = 0.2;
 		members.push(cancelButton); cancelButton.visible = false;
 
-		cancelIcon = new FlxSprite(x-(10+16), y+8).loadGraphic(Paths.image("editors/autosave-delete"));
+		cancelIcon = new FlxSprite(x-(10 + 16), y + 8).loadGraphic(Paths.image("editors/autosave-delete"));
 		cancelIcon.color = 0xFFD60E0E;
 		members.push(cancelIcon);
 
@@ -70,7 +70,7 @@ class CharterAutoSaveUI extends UISliceSprite {
 		__tween = FlxTween.num(0, 1, time, null, (v:Float) -> {
 			if ((progress = v) < .95) {
 				autosavingText.text = TU.translate("editor.autosavingIn", [
-					Math.min(Math.round(time), 1+Math.floor(Math.abs(time-(progress*time)))),
+					Math.min(Math.round(time), 1 + Math.floor(Math.abs(time-(progress*time)))),
 					".".repeat(Math.floor((progress*time*3)%4))
 				]);
 			}
@@ -92,10 +92,10 @@ class CharterAutoSaveUI extends UISliceSprite {
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
-		cancelButton.follow(this, bWidth-(10+24), 7);
+		cancelButton.follow(this, bWidth-(10 + 24), 7);
 		cancelButton.alpha = alpha * .7;
 
-		cancelIcon.follow(cancelButton, 3.5+1, 2);
+		cancelIcon.follow(cancelButton, 3.5 + 1, 2);
 		cancelIcon.alpha = alpha;
 
 		cancelIcon.visible = cancelButton.visible;
@@ -103,7 +103,7 @@ class CharterAutoSaveUI extends UISliceSprite {
 		icon.follow(this, 12, 9);
 		icon.alpha = alpha;
 
-		autosavingText.follow(this, 12+10+4, 8);
+		autosavingText.follow(this, 12 + 10 + 4, 8);
 		autosavingText.alpha = alpha;
 
 		for (bar in [progressBar, progressBarBack]) {

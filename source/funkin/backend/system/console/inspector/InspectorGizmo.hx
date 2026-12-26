@@ -192,7 +192,7 @@ class InspectorGizmo {
 		var halfSize = size/2;
 		var halfArrow = arrowWidth/2;
 		var halfSizeMinusHalfArrow = halfSize-halfArrow;
-		var halfSizePlusHalfArrow = halfSize+halfArrow;
+		var halfSizePlusHalfArrow = halfSize + halfArrow;
 
 		ImGui.setCursorPos(halfSizeMinusHalfArrow, 0);
 		ImGui.invisibleButton("##vertArrow", arrowWidth, halfSizeMinusHalfArrow);
@@ -316,7 +316,7 @@ class InspectorGizmo {
 		var halfArrow = arrowWidth/2;
 		var lineLength = halfSize-halfArrow;
 		var halfSizeMinusHalfArrow = halfSize-halfArrow;
-		var halfSizePlusHalfArrow = halfSize+halfArrow;
+		var halfSizePlusHalfArrow = halfSize + halfArrow;
 
 		ImGui.setCursorPos(0, 0);
 		ImGui.invisibleButton("##rotation", size, size);
@@ -381,10 +381,10 @@ class InspectorGizmo {
 		var halfSize = size/2;
 		var halfBox = scaleBoxWidth/2;
 		var halfSizeMinusHalfBox = halfSize-halfBox;
-		var halfSizePlusHalfBox = halfSize+halfBox;
+		var halfSizePlusHalfBox = halfSize + halfBox;
 		var halfArrow = arrowWidth/2;
 		var halfSizeMinusHalfArrow = halfSize-halfArrow;
-		var halfSizePlusHalfArrow = halfSize+halfArrow;
+		var halfSizePlusHalfArrow = halfSize + halfArrow;
 
 		ImGui.setCursorPos(halfSizeMinusHalfArrow, 0);
 		ImGui.invisibleButton("##vertArrow", arrowWidth, halfSizeMinusHalfArrow);

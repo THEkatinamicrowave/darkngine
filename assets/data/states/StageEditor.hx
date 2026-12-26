@@ -135,8 +135,8 @@ function rotateByDegrees(p, angle) {
  **/
 
 function MOVE_CENTER(sprite, relative) {
-	sprite.x = storedPos.x-relative.x;
-	sprite.y = storedPos.y-relative.y;
+	sprite.x = storedPos.x - relative.x;
+	sprite.y = storedPos.y - relative.y;
 }
 
 function SCALE_TOP_RIGHT(sprite, relative) {

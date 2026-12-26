@@ -65,7 +65,7 @@ class CharacterInfoScreen extends UISubstateWindow {
 		add(iconColorPicker);
 		addLabelOn(iconColorPicker, translate("icon"));
 
-		iconColorWheel = new UIColorwheel(iconColorPicker.x+12+125+12+22, iconColorPicker.y, character.iconColor);
+		iconColorWheel = new UIColorwheel(iconColorPicker.x + 12 + 125 + 12 + 22, iconColorPicker.y, character.iconColor);
 		add(iconColorWheel);
 		addLabelOn(iconColorWheel, translate("iconColor"));
 
@@ -77,7 +77,7 @@ class CharacterInfoScreen extends UISubstateWindow {
 		add(durationStepper);
 		addLabelOn(durationStepper, translate("singDuration"));
 
-		useDurationCheckbox = new UICheckbox(durationStepper.x + durationStepper.bWidth + 20, durationStepper.y+6, translate("useSingDuration"), character.holdTime != -1);
+		useDurationCheckbox = new UICheckbox(durationStepper.x + durationStepper.bWidth + 20, durationStepper.y + 6, translate("useSingDuration"), character.holdTime != -1);
 		useDurationCheckbox.onChecked = (checked:Bool) -> {durationStepper.selectable = checked;};
 		add(useDurationCheckbox);
 
@@ -88,7 +88,7 @@ class CharacterInfoScreen extends UISubstateWindow {
 		addLabelOn(defaultAnimFPS, translate("defaultFPS"));
 		oldDefFPS = character.defaultAnimFPS;
 
-		customPropertiesButtonList = new UIButtonList<PropertyButton>(iconColorWheel.x+iconColorWheel.bWidth+22, iconColorWheel.y, 290, 200, '', FlxPoint.get(280, 35), null, 5);
+		customPropertiesButtonList = new UIButtonList<PropertyButton>(iconColorWheel.x + iconColorWheel.bWidth + 22, iconColorWheel.y, 290, 200, '', FlxPoint.get(280, 35), null, 5);
 		customPropertiesButtonList.frames = Paths.getFrames('editors/ui/inputbox');
 		customPropertiesButtonList.cameraSpacing = 0;
 		customPropertiesButtonList.addButton.callback = function() {

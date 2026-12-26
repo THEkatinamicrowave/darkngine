@@ -1022,7 +1022,7 @@ class Charter extends UIState {
 						if (s.draggable) {
 							var changePoint:FlxPoint = FlxPoint.get(verticalChange, horizontalChange);
 							if (!FlxG.keys.pressed.SHIFT)
-								changePoint.x -= ((s.step + verticalChange) - quantStepRounded(s.step+verticalChange, verticalChange > 0 ? 0.35 : 0.65));
+								changePoint.x -= ((s.step + verticalChange) - quantStepRounded(s.step + verticalChange, verticalChange > 0 ? 0.35 : 0.65));
 
 							var boundedChange:FlxPoint = changePoint.clone();
 
@@ -1459,11 +1459,11 @@ class Charter extends UIState {
 	// dynamic in case scripts want to add more text
 	public dynamic function getSongPosInfoText(songLength:Float, curChange):String {
 		return'${CoolUtil.timeToStr(Conductor.songPosition)} / ${CoolUtil.timeToStr(songLength)}'
-			+'\n'+SONGPOSINFO_STEP.format({ugly[0]=curStep;ugly;})
-			+'\n'+SONGPOSINFO_BEAT.format({ugly[0]=curBeat;ugly;})
-			+'\n'+SONGPOSINFO_MEASURE.format({ugly[0]=curMeasure;ugly;})
-			+'\n'+SONGPOSINFO_BPM.format({ugly[0]=(curChange != null && curChange.continuous && curChange.endSongTime > songPos) ? FlxMath.roundDecimal(Conductor.bpm, 3) : Conductor.bpm;ugly;})
-			+'\n'+SONGPOSINFO_TIMESIGNATURE.format({ugly[0]=Conductor.beatsPerMeasure;ugly[1]=Conductor.denominator;ugly;});
+			+ '\n' + SONGPOSINFO_STEP.format({ugly[0]=curStep;ugly;})
+			+ '\n' + SONGPOSINFO_BEAT.format({ugly[0]=curBeat;ugly;})
+			+ '\n' + SONGPOSINFO_MEASURE.format({ugly[0]=curMeasure;ugly;})
+			+ '\n' + SONGPOSINFO_BPM.format({ugly[0]=(curChange != null && curChange.continuous && curChange.endSongTime > songPos) ? FlxMath.roundDecimal(Conductor.bpm, 3) : Conductor.bpm;ugly;})
+			+ '\n' + SONGPOSINFO_TIMESIGNATURE.format({ugly[0]=Conductor.beatsPerMeasure;ugly[1]=Conductor.denominator;ugly;});
 	}
 
 	public override function update(elapsed:Float) {
@@ -1512,7 +1512,7 @@ class Charter extends UIState {
 				for (button in quantButtons) {
 					button.visible = ((button.quant == quant) ||
 						(button.quant == quants[FlxMath.wrap(quants.indexOf(quant)-1, 0, quants.length-1)]) ||
-						(button.quant == quants[FlxMath.wrap(quants.indexOf(quant)+1, 0, quants.length-1)]));
+						(button.quant == quants[FlxMath.wrap(quants.indexOf(quant) + 1, 0, quants.length-1)]));
 					button.selectable = button.visible;
 					if (!button.visible) continue;
 
@@ -2403,7 +2403,7 @@ class Charter extends UIState {
 
 	function _note_selectmeasure(_) {
 		selection = [for (note in notesGroup.members)
-			if (note.step > Conductor.curMeasure*Conductor.getMeasureLength() && note.step < (Conductor.curMeasure+1)*Conductor.getMeasureLength()) note
+			if (note.step > Conductor.curMeasure*Conductor.getMeasureLength() && note.step < (Conductor.curMeasure + 1)*Conductor.getMeasureLength()) note
 		];
 	}
 
@@ -2506,7 +2506,7 @@ class Charter extends UIState {
 		final noteKeys:Array<Array<Array<FlxKey>>> = [[[ZERO], [NUMPADZERO]], [[ONE], [NUMPADONE]], [[TWO], [NUMPADTWO]], [[THREE], [NUMPADTHREE]], [[FOUR], [NUMPADFOUR]], [[FIVE], [NUMPADFIVE]],
 												[[SIX], [NUMPADSIX]], [[SEVEN], [NUMPADSEVEN]], [[EIGHT], [NUMPADEIGHT]], [[NINE], [NUMPADNINE]]];
 		for (i=>type in noteTypes) {
-			var realNoteID:Int = i+1; // Default Note not stored
+			var realNoteID:Int = i + 1; // Default Note not stored
 			var newChild:UIContextMenuOption = {
 				// TODO: make this translatable?
 				label: '(${realNoteID}) ${type}',

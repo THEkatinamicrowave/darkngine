@@ -40,7 +40,7 @@ class ConsoleCommandManager {
 		var rawArgs = "";
 		if (strLower.indexOf(" ") != -1) {
 			targetCmd = strLower.substring(0, strLower.indexOf(" "));
-			rawArgs = str.substring(str.indexOf(" ")+1, str.length);
+			rawArgs = str.substring(str.indexOf(" ") + 1, str.length);
 		}
 
 		if (ConsoleCommandManager.commands.exists(targetCmd)) {

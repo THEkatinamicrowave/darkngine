@@ -122,48 +122,48 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 			curEvent = id;
 			var curEvent = events[curEvent];
 			eventName.text = curEvent.name;
-			bWidth = eventName.x + eventName.width+16;
+			bWidth = eventName.x + eventName.width + 16;
 
 			// add new elements
 			for (k=>param in EventsData.getEventParams(curEvent.name)) {
 				function addLabel() {
-					var label:UIText = new UIText(eventName.x+6, winHeight, 0, param.name);
+					var label:UIText = new UIText(eventName.x + 6, winHeight, 0, param.name);
 					winHeight += label.height + 4;
 					paramsPanel.add(label);
 
-					bWidth = Math.max(bWidth, label.x+label.width+10);
+					bWidth = Math.max(bWidth, label.x + label.width + 10);
 				};
 
 				var value:Dynamic = CoolUtil.getDefault(curEvent.params[k], param.defValue);
 				var lastAdded = switch (param.type) {
 					case TString:
 						addLabel();
-						var textBox:UITextBox = new UITextBox(eventName.x+6, winHeight, cast value);
+						var textBox:UITextBox = new UITextBox(eventName.x + 6, winHeight, cast value);
 						paramsPanel.add(textBox); paramsFields.push(textBox);
 						textBox;
 					case TBool:
 						winHeight += 2;
-						var checkbox = new UICheckbox(eventName.x+8, winHeight, param.name, cast value);
+						var checkbox = new UICheckbox(eventName.x + 8, winHeight, param.name, cast value);
 						paramsPanel.add(checkbox); paramsFields.push(checkbox);
 						checkbox;
 					case TInt(min, max, step):
 						addLabel();
-						var numericStepper = new UINumericStepper(eventName.x+6, winHeight, cast value, step.getDefault(1), 0, min, max);
+						var numericStepper = new UINumericStepper(eventName.x + 6, winHeight, cast value, step.getDefault(1), 0, min, max);
 						paramsPanel.add(numericStepper); paramsFields.push(numericStepper);
 						numericStepper;
 					case TFloat(min, max, step, precision):
 						addLabel();
-						var numericStepper = new UINumericStepper(eventName.x+6, winHeight, cast value, step.getDefault(1), precision, min, max);
+						var numericStepper = new UINumericStepper(eventName.x + 6, winHeight, cast value, step.getDefault(1), precision, min, max);
 						paramsPanel.add(numericStepper); paramsFields.push(numericStepper);
 						numericStepper;
 					case TStrumLine:
 						addLabel();
-						var dropdown = new UIDropDown(eventName.x+6, winHeight, 320, 32, [for (k=>s in cast(FlxG.state, Charter).strumLines.members) 'Strumline #${k+1} (${s.strumLine.characters[0]})'], cast value);
+						var dropdown = new UIDropDown(eventName.x + 6, winHeight, 320, 32, [for (k=>s in cast(FlxG.state, Charter).strumLines.members) 'Strumline #${k + 1} (${s.strumLine.characters[0]})'], cast value);
 						paramsPanel.add(dropdown); paramsFields.push(dropdown);
 						dropdown;
 					case TColorWheel:
 						addLabel();
-						var colorWheel = new UIColorwheel(eventName.x+6, winHeight, value is String ? FlxColor.fromString(value) : Std.int(value));
+						var colorWheel = new UIColorwheel(eventName.x + 6, winHeight, value is String ? FlxColor.fromString(value) : Std.int(value));
 						paramsPanel.add(colorWheel); paramsFields.push(colorWheel);
 						colorWheel;
 					case TDropDown(options):
@@ -172,20 +172,20 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 						if (optionIndex < 0) {
 							optionIndex = 0;
 						}
-						var dropdown = new UIDropDown(eventName.x+6, winHeight, 320, 32, options, optionIndex);
+						var dropdown = new UIDropDown(eventName.x + 6, winHeight, 320, 32, options, optionIndex);
 						paramsPanel.add(dropdown); paramsFields.push(dropdown);
 						dropdown;
 					case TCharacter:
 						addLabel();
 						var charFileList = Character.getList(false, false, null, true);
-						var textBox:UIAutoCompleteTextBox = new UIAutoCompleteTextBox(eventName.x+6, winHeight, cast value);
+						var textBox:UIAutoCompleteTextBox = new UIAutoCompleteTextBox(eventName.x + 6, winHeight, cast value);
 						textBox.suggestItems = charFileList;
 						paramsPanel.add(textBox); paramsFields.push(textBox);
 						textBox;
 					case TStage:
 						addLabel();
 						var stageFileList = Stage.getList(false);
-						var textBox:UIAutoCompleteTextBox = new UIAutoCompleteTextBox(eventName.x+6, winHeight, cast value);
+						var textBox:UIAutoCompleteTextBox = new UIAutoCompleteTextBox(eventName.x + 6, winHeight, cast value);
 						textBox.suggestItems = stageFileList;
 						paramsPanel.add(textBox); paramsFields.push(textBox);
 						textBox;
@@ -206,17 +206,17 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 			eventName.text = TU.translate("charterEventScreen.noEvent");
 			curEvent = -1;
 
-			bWidth = eventName.x + eventName.width+16;
+			bWidth = eventName.x + eventName.width + 16;
 		}
 
 		winHeight = Math.max(winHeight, (eventsList.buttonSize.y * (eventsList.buttons.length + 1))-4) + 10;
-		bWidth += 10+75+10+4; // add events list width to account for event name being on a diff cam +4 because margins >:D
+		bWidth += 10 + 75 + 10 + 4; // add events list width to account for event name being on a diff cam +4 because margins >:D
 		update(0);
 	}
 
 	public function boundWindow() {
 		var screenPos:FlxPoint = CoolUtil.pointToScreenPosition(FlxPoint.get(chartEvent.x, chartEvent.y + chartEvent.bHeight));
-		screenPos.x -= chartEvent.global ? -8 : 68+12; screenPos.y += 8;
+		screenPos.x -= chartEvent.global ? -8 : 68 + 12; screenPos.y += 8;
 
 		bg.bWidth = cam.width = cast bWidth-6;
 		bg.bHeight = cam.height = cast winHeight + 10;
@@ -234,8 +234,8 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 
 		cam.x = screenPos.x; cam.y = screenPos.y;
 
-		eventCam.x = cam.x+10+75+10; eventCam.y = cam.y+10;
-		eventCam.width = bg.bWidth-(10+75+10); eventCam.height = bg.bHeight - 20;
+		eventCam.x = cam.x + 10 + 75 + 10; eventCam.y = cam.y + 10;
+		eventCam.width = bg.bWidth-(10 + 75 + 10); eventCam.height = bg.bHeight - 20;
 
 		screenPos.put();
 	}
@@ -255,7 +255,7 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 
 		if (FlxMath.inBounds(mousepoint.x, 0, bg.bWidth) && FlxMath.inBounds(mousepoint.y, 0, bg.bHeight)) {
 			Charter.instance.shouldScroll = false;
-			if (FlxMath.inBounds(mousepoint.x, 10+75+10, eventCam.width) && FlxMath.inBounds(mousepoint.y, 10, eventCam.height)) {
+			if (FlxMath.inBounds(mousepoint.x, 10 + 75 + 10, eventCam.width) && FlxMath.inBounds(mousepoint.y, 10, eventCam.height)) {
 				var boundingParamYHeight:Float = boundingParamY;
 				if (lastParamSprite != null) {
 					if (lastParamSprite is UISliceSprite) boundingParamYHeight += cast(lastParamSprite, UISliceSprite).bHeight;
@@ -280,7 +280,7 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 		sinner += elapsed;
 
 		downIndicator.setPosition(((eventCam.width/2)) - (downIndicator.fieldWidth/2), (eventCam.height-downIndicator.height) - 2 - (FlxMath.fastSin(sinner*2) * 2));
-		downIndicator.alpha = CoolUtil.fpsLerp(downIndicator.alpha, (eventCam.scroll.y+eventCam.height > boundingParamY) ? 0 : 1, 1/3);
+		downIndicator.alpha = CoolUtil.fpsLerp(downIndicator.alpha, (eventCam.scroll.y + eventCam.height > boundingParamY) ? 0 : 1, 1/3);
 	}
 
 	public function quit() {

@@ -553,7 +553,7 @@ class CrashOverlay extends Sprite {
 
 		inline function __rowWidth(v:Int, offset:Int) {
 			var width = gap*(offset-1);
-			for (i in v...v+offset) { // couldn't i just use Lambda.fold here?
+			for (i in v...v + offset) { // couldn't i just use Lambda.fold here?
 				width += btns[i].width;
 			}
 			return width;
@@ -563,7 +563,7 @@ class CrashOverlay extends Sprite {
 		final rowsIGuess = Math.ceil(btns.length / cols);
 
 		final textHeight = maxScroll > 0 ? viewHeight : info.height;
-		final startingY = FlxMath.bound(info.y+ textHeight + 24, null, h - margin -(rowsIGuess * rowGap - 10));
+		final startingY = FlxMath.bound(info.y + textHeight + 24, null, h - margin -(rowsIGuess * rowGap - 10));
 
 		var x = 0.0;
 		for (i => btn in btns)

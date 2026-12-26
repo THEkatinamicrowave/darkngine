@@ -35,7 +35,7 @@ class CharacterDragModeWindow extends UISliceSprite {
 	public function new(x:Float, y:Float) {
 		super(x, y, 300, 32, "editors/ui/inputbox");
 
-		dragModeText = new UIText(x, y+this.bHeight/2-7, 300, '');
+		dragModeText = new UIText(x, y + this.bHeight/2-7, 300, '');
 		dragModeText.alignment = CENTER;
 		members.push(dragModeText);
 

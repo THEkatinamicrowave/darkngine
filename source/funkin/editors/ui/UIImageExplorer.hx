@@ -57,10 +57,10 @@ class UIImageExplorer extends UIFileExplorer {
 	 	directoryIcon = new UIText(directoryButton.x, directoryButton.y, 0, "/", 14);
 		members.push(directoryIcon);
 
-		directoryBG = new UISliceSprite(0, 0, 210+16, 8+12+4+22+8, 'editors/ui/inputbox');
+		directoryBG = new UISliceSprite(0, 0, 210 + 16, 8 + 12 + 4 + 22 + 8, 'editors/ui/inputbox');
 		directoryBG.alpha = 0.9; directoryBG.members.push(directoryTextBoxLabel = new UIText(8, 6, 0, TU.getRaw('uiImageExplorer.directory').format([directory]), 12));
 
-		directoryTextBox = new UITextBox(8, 8+12+4, "", 210, 22, false, true);
+		directoryTextBox = new UITextBox(8, 8 + 12 + 4, "", 210, 22, false, true);
 		directoryBG.members.push(directoryTextBox);
 
 		if (image != null) {
@@ -242,8 +242,8 @@ class UIImageExplorer extends UIFileExplorer {
 		uiElement.scale.set(imageScale, imageScale);
 		uiElement.updateHitbox();
 
-		bWidth = Std.int(uiElement.width)+32; bHeight = Std.int(uiElement.height)+32+deleteButton.bHeight+4;
-		uiElement.x = x+16; uiElement.y = y+16+deleteButton.bHeight+4;
+		bWidth = Std.int(uiElement.width) + 32; bHeight = Std.int(uiElement.height) + 32 + deleteButton.bHeight + 4;
+		uiElement.x = x + 16; uiElement.y = y + 16 + deleteButton.bHeight + 4;
 
 		uiElement.antialiasing = true;
 		members.push(uiElement);
@@ -276,7 +276,7 @@ class UIImageExplorer extends UIFileExplorer {
 		message.add(')');
 		message.add(isAtlas ? ' - ${translate("atlas")}' : ' - ${translate("spritemap")}');
 
-		fileText = new UIText(x+20, y+16, bWidth-20-deleteButton.bWidth-16, "");
+		fileText = new UIText(x + 20, y + 16, bWidth-20-deleteButton.bWidth-16, "");
 		fileText.applyMarkup(message.toString(), [new FlxTextFormatMarkerPair(new FlxTextFormat(0xFFAD1212), "#")]);
 		members.push(fileText);
 
@@ -299,7 +299,7 @@ class UIImageExplorer extends UIFileExplorer {
 		directoryTextBoxLabel.y = directoryBG.y + 6;
 
 		directoryTextBox.x = directoryBG.x + 8;
-		directoryTextBox.y = directoryBG.y + 8+12+4;
+		directoryTextBox.y = directoryBG.y + 8 + 12 + 4;
 
 		if (!__firstLoad) allowDirectories = true;
 
@@ -313,11 +313,11 @@ class UIImageExplorer extends UIFileExplorer {
 	override function updateButtonsPos() {
 		super.updateButtonsPos();
 		directoryBG.follow(this,0,0);
-		directoryTextBox.follow(this, 0, 8+12+4);
+		directoryTextBox.follow(this, 0, 8 + 12 + 4);
 		directoryTextBoxLabel.follow(directoryBG, 8,6);
 
 		if (uiElement != null && uiElement.exists) {
-			uiElement.follow(this, 16, 16+deleteButton.bHeight+4);
+			uiElement.follow(this, 16, 16 + deleteButton.bHeight + 4);
 			fileText.follow(this, 20, 16);
 		}
 

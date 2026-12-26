@@ -101,7 +101,7 @@ class ConsoleHscript {
 				if (script is HScript) {
 					var hscript:HScript = cast script;
 					if (hscript.interp == null) continue;
-					var name = "_"+Path.withoutExtension(script.fileName);
+					var name = "_" + Path.withoutExtension(script.fileName);
 					while (interp.varExists(name)) name += "0"; //hopefully prevent duplicates
 					name = name.replace(" ", "_");
 					name = name.replace(".", "_");

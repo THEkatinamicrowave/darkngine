@@ -431,7 +431,7 @@ class Paths
 		if (!key.endsWith("/")) key += "/";
 		var content = assetsTree.getFolders('assets/$key', source);
 		if (addPath) {
-			for (k=>e in content)
+			for (k => e in content)
 				content[k] = '$key$e';
 		}
 		return content;

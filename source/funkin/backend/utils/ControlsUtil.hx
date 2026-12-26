@@ -20,8 +20,8 @@ class ControlsUtil {
 		if (controls.byName.exists(name)) return;
 
 		controls.byName.set(name, new FlxActionDigital(name));
-		controls.byName.set(name+"_P", new FlxActionDigital(name+"_P"));
-		controls.byName.set(name+"_R", new FlxActionDigital(name+"_R"));
+		controls.byName.set(name + "_P", new FlxActionDigital(name + "_P"));
+		controls.byName.set(name + "_R", new FlxActionDigital(name + "_R"));
 		storedCustomControls.push(name);
 	}
 
@@ -31,10 +31,10 @@ class ControlsUtil {
 		var pressed:FlxActionDigital = controls.byName.get(name);
 		if (pressed != null) Controls.addKeys(pressed, keys, PRESSED);
 
-		var justPressed:FlxActionDigital = controls.byName.get(name+"_P");
+		var justPressed:FlxActionDigital = controls.byName.get(name + "_P");
 		if (justPressed != null) Controls.addKeys(justPressed, keys, JUST_PRESSED);
 
-		var justReleased:FlxActionDigital = controls.byName.get(name+"_R");
+		var justReleased:FlxActionDigital = controls.byName.get(name + "_R");
 		if (justReleased != null) Controls.addKeys(justReleased, keys, JUST_RELEASED);
 	}
 
@@ -44,10 +44,10 @@ class ControlsUtil {
 		var pressed:FlxActionDigital = controls.byName.get(name); 
 		if (pressed != null) Controls.removeKeys(pressed, keys);
 
-		var justPressed:FlxActionDigital = controls.byName.get(name+"_P"); 
+		var justPressed:FlxActionDigital = controls.byName.get(name + "_P"); 
 		if (justPressed != null) Controls.removeKeys(justPressed, keys);
 
-		var justReleased:FlxActionDigital = controls.byName.get(name+"_R"); 
+		var justReleased:FlxActionDigital = controls.byName.get(name + "_R"); 
 		if (justReleased != null) Controls.removeKeys(justReleased, keys);
 	}
 
@@ -63,15 +63,15 @@ class ControlsUtil {
 			var pressed:FlxActionDigital = controls.byName.get(name);
 			if (pressed != null) pressed.destroy();
 
-			var justPressed:FlxActionDigital = controls.byName.get(name+"_P");
+			var justPressed:FlxActionDigital = controls.byName.get(name + "_P");
 			if (justPressed != null) justPressed.destroy();
 
-			var justReleased:FlxActionDigital = controls.byName.get(name+"_R");
+			var justReleased:FlxActionDigital = controls.byName.get(name + "_R");
 			if (justReleased != null) justReleased.destroy();
 
 			controls.byName.remove(name);
-			controls.byName.remove(name+"_P");
-			controls.byName.remove(name+"_R");
+			controls.byName.remove(name + "_P");
+			controls.byName.remove(name + "_R");
 		}
 	}
 
@@ -139,22 +139,22 @@ class ControlsUtil {
 				ControlsUtil.initCustomControl(PlayerSettings.player2.controls, name);
 
 				if (saveName != "") {
-					var p1:Null<FlxKey> = Reflect.getProperty(FlxG.save.data, "P1_"+saveName);
-					var p2:Null<FlxKey> = Reflect.getProperty(FlxG.save.data, "P2_"+saveName);
+					var p1:Null<FlxKey> = Reflect.getProperty(FlxG.save.data, "P1_" + saveName);
+					var p2:Null<FlxKey> = Reflect.getProperty(FlxG.save.data, "P2_" + saveName);
 
 					//check for save data (and load default if it doesnt exist)
 					if (p1 != null) {
 						keyP1 = p1;
 					} else {
 						if (defaultKeyP1 != "") keyP1 = FlxKey.fromString(defaultKeyP1);
-						Reflect.setProperty(FlxG.save.data, "P1_"+saveName, keyP1);
+						Reflect.setProperty(FlxG.save.data, "P1_" + saveName, keyP1);
 					}
 
 					if (p2 != null) {
 						keyP2 = p2;
 					} else {
 						if (defaultKeyP2 != "") keyP2 = FlxKey.fromString(defaultKeyP2);
-						Reflect.setProperty(FlxG.save.data, "P2_"+saveName, keyP2);
+						Reflect.setProperty(FlxG.save.data, "P2_" + saveName, keyP2);
 					}
 				} else {
 					//if no save data just load the default

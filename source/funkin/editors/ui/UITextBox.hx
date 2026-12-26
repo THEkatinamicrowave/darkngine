@@ -207,7 +207,7 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 
 		var cx = 2.0, cy = 2.0;
 
-		for (i in 0...text.length+1) {
+		for (i in 0...text.length + 1) {
 			if (i < text.length && !__isNewline(text.charAt(i)) && __getCharacterRect(i)) {
 				cx = cacheRect.x;
 				cy = cacheRect.y;

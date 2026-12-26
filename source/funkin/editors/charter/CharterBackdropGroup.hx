@@ -86,7 +86,7 @@ class CharterBackdropGroup extends FlxTypedGroup<CharterBackdrop> {
 			grid.notesGroup.clear();
 			notesGroup.forEach((n) -> {
 				if (n.exists && n.visible) {
-					var onStr:Bool = (n.snappedToGrid ? n.strumLineID : CoolUtil.boundInt(Std.int((n.x+n.width)/(40*strumLine.keyCount)), 0, strumLineGroup.members.length-1)) == i;
+					var onStr:Bool = (n.snappedToGrid ? n.strumLineID : CoolUtil.boundInt(Std.int((n.x + n.width)/(40*strumLine.keyCount)), 0, strumLineGroup.members.length-1)) == i;
 					if (onStr) grid.notesGroup.add(n);
 				}
 			});
@@ -294,7 +294,7 @@ class CharterBackdrop extends FlxTypedGroup<FlxBasic> {
 		waveformSprite.scale.set(keyCount * 40, FlxG.height * (1/cameras[0].zoom));
 		waveformSprite.updateHitbox();
 
-		waveformSprite.y = (cameras[0].scroll.y+FlxG.height/2)-(waveformSprite.height/2);
+		waveformSprite.y = (cameras[0].scroll.y + FlxG.height/2)-(waveformSprite.height/2);
 
 		if (waveformSprite.y < 0) {waveformSprite.scale.y += waveformSprite.y; waveformSprite.y = 0;}
 		if (waveformSprite.y + waveformSprite.height > bottomLimit.y) {
@@ -426,13 +426,13 @@ class CharterGridSeperatorBase extends FlxSprite {
 
 	private function drawBeats(offset:Float = 0.0) {
 		for (i in beatStepTimes) {
-			y = (i*40)+offset;
+			y = (i*40) + offset;
 			super.draw();
 		}
 	}
 	private function drawMeasures(offset:Float = 0.0) {
 		for (i in measureStepTimes) {
-			y = (i*40)+offset;
+			y = (i*40) + offset;
 			super.draw();
 		}
 	}
@@ -582,14 +582,14 @@ class EventBackdrop extends FlxBackdrop {
 		super.draw();
 
 		eventBeatSeparator.cameras = cameras;
-		eventBeatSeparator.xPos = global ? x : x+width;
+		eventBeatSeparator.xPos = global ? x : x + width;
 		eventBeatSeparator.draw();
 
-		topSeparator.x = global ? x : (x+width) - 20;
+		topSeparator.x = global ? x : (x + width) - 20;
 		topSeparator.cameras = this.cameras;
 		if (!Options.charterShowSections) topSeparator.draw();
 
-		bottomSeparator.x = global ? x : (x+width) - 20;
+		bottomSeparator.x = global ? x : (x + width) - 20;
 		bottomSeparator.cameras = this.cameras;
 		bottomSeparator.draw();
 	}

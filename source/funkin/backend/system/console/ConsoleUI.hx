@@ -319,7 +319,7 @@ class ConsoleUI {
 				ImGui.colorEdit3("Search Arguments##Style Editor", SEARCH_ARGS_COLOR, ImGuiColorEditFlags.NoInputs);
 				ImGui.separatorText("Text Colors");
 				for (x => i in CONSOLE_COLOR_ORDER) {
-					ImGui.colorEdit3('Text Color #${x+1}##Text Colors', consoleColors[i], ImGuiColorEditFlags.NoInputs | ImGuiColorEditFlags.NoLabel);
+					ImGui.colorEdit3('Text Color #${x + 1}##Text Colors', consoleColors[i], ImGuiColorEditFlags.NoInputs | ImGuiColorEditFlags.NoLabel);
 					if ((x + 1) % Std.int(CONSOLE_COLOR_ORDER.length / 2) != 0) ImGui.sameLine(0, 2);
 				}
 				ImGui.showStyleEditor();
@@ -434,8 +434,8 @@ class ConsoleUI {
 
 		if (countDuplicatedOutput.value && times > 1) {
 			var last = lines[lines.length-1];
-			last.segs.push({text: "  ("+times+"x)", color: LIGHTGRAY});
-			last.plain += "  ("+times+"x)";
+			last.segs.push({text: '  (${times}x)', color: LIGHTGRAY});
+			last.plain += '  (${times}x)';
 		}
 		return lines;
 	}
@@ -541,7 +541,7 @@ class ConsoleUI {
 		if (commandSearch.length > 0) {
 			var targetIndex = cyclingCommands ? cycleIndex : commandSearch.length;
 			var start = targetIndex - (SEARCH_MAX_OUTPUT-1);
-			var end = targetIndex+1;
+			var end = targetIndex + 1;
 			if (start < 0) start = 0;
 			if (end < SEARCH_MAX_OUTPUT) end = SEARCH_MAX_OUTPUT;
 			if (end > commandSearch.length) end = commandSearch.length;
@@ -556,7 +556,7 @@ class ConsoleUI {
 						var cmdName:String = cmd.name;
 						var inputName:String = getConsoleInputStringForSearch(cmd);
 						var before:String = cmdName.substring(0, cmd.searchIndex);
-						var after:String = cmdName.substring(cmd.searchIndex+inputName.length, cmdName.length);
+						var after:String = cmdName.substring(cmd.searchIndex + inputName.length, cmdName.length);
 
 						if (before != "") {
 							if (i == commandSearch.length-1) ImGui.pushStyleColor(ImGuiCol.Text, SEARCH_SELECTED_COLOR.toImColor());
@@ -565,7 +565,7 @@ class ConsoleUI {
 							if (i == commandSearch.length-1) ImGui.popStyleColor();
 						}
 						ImGui.pushStyleColor(ImGuiCol.Text, SEARCH_HIGHLIGHT_COLOR.toImColor());
-						ImGui.textUnformatted(cmdName.substring(cmd.searchIndex, cmd.searchIndex+inputName.length));
+						ImGui.textUnformatted(cmdName.substring(cmd.searchIndex, cmd.searchIndex + inputName.length));
 						ImGui.popStyleColor();
 						if (after != "") {
 							if (i == commandSearch.length-1) ImGui.pushStyleColor(ImGuiCol.Text, SEARCH_SELECTED_COLOR.toImColor());
@@ -630,7 +630,7 @@ class ConsoleUI {
 			var c = thingsThatMeanTheresANewThing.charAt(i);
 			var b = str.lastIndexOf(c, pos);
 			var e = str.indexOf(c, pos);
-			if (b != -1 && b+1 > begin+1) begin = b+1;
+			if (b != -1 && b + 1 > begin + 1) begin = b + 1;
 			if (e != -1 && e < end) end = e;
 		}
 		var scriptVarStr = str.substring(begin, end);
@@ -763,11 +763,11 @@ class ConsoleUI {
 					data.deleteChars(0, data.bufTextLen);
 					data.insertChars(0, autoComplete);
 					data.setSelection(data.bufTextLen, data.bufTextLen);
-					currentHscriptVarEnd = currentHscriptVarStart+autoComplete.length;
+					currentHscriptVarEnd = currentHscriptVarStart + autoComplete.length;
 				} else {
 					data.deleteChars(currentHscriptVarStart, currentHscriptVarEnd-currentHscriptVarStart);
 					data.insertChars(currentHscriptVarStart, autoComplete);
-					currentHscriptVarEnd = currentHscriptVarStart+autoComplete.length;
+					currentHscriptVarEnd = currentHscriptVarStart + autoComplete.length;
 					data.setSelection(currentHscriptVarEnd, currentHscriptVarEnd);
 				}
 			}
@@ -794,7 +794,7 @@ class ConsoleUI {
 				} else {
 					data.deleteChars(currentHscriptVarStart, currentHscriptVarEnd-currentHscriptVarStart);
 					data.insertChars(currentHscriptVarStart, autoComplete);
-					currentHscriptVarEnd = currentHscriptVarStart+autoComplete.length;
+					currentHscriptVarEnd = currentHscriptVarStart + autoComplete.length;
 					data.setSelection(currentHscriptVarEnd, currentHscriptVarEnd);
 				}
 			}

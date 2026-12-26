@@ -43,7 +43,7 @@ class UIWindow extends UISliceSprite {
 		__rect.x = x;
 		__rect.width = bWidth;
 		if (content.exists) {
-			__rect.y = y+topHeight;
+			__rect.y = y + topHeight;
 			__rect.height = bHeight-topHeight;
 		}
 		hovered = content.exists && UIState.state.isOverlapping(this, __rect);

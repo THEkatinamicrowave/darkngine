@@ -102,7 +102,7 @@ class EditorPicker extends MusicBeatSubstate {
 		if (curMousePos.x != oldMousePos.x || curMousePos.y != oldMousePos.y) {
 			oldMousePos.set(curMousePos.x, curMousePos.y);
 			curSelected = -1;
-			changeSelection(Std.int(curMousePos.y / optionHeight)+1);
+			changeSelection(Std.int(curMousePos.y / optionHeight) + 1);
 		}
 
 		if (controls.ACCEPT || FlxG.mouse.justReleased) {

@@ -31,7 +31,7 @@ class UIButtonList<T:UIButton> extends UIWindow {
 		if (buttonsOffset != null) this.buttonsOffset = buttonsOffset;
 		super(x, y, width, height, windowName);
 
-		buttonCameras = new FlxCamera(Std.int(x), Std.int(y+cameraSpacing), width, height-cameraSpacing-1);
+		buttonCameras = new FlxCamera(Std.int(x), Std.int(y + cameraSpacing), width, height-cameraSpacing-1);
 		FlxG.cameras.add(buttonCameras, false);
 		buttonCameras.bgColor = 0;
 
@@ -78,7 +78,7 @@ class UIButtonList<T:UIButton> extends UIWindow {
 					(bWidth/2) - (buttonSize.x/2) + globalButtonOffset.x + buttonsOffset.x,
 					CoolUtil.fpsLerp(button.y, endButtonY + globalButtonOffset.y + buttonsOffset.y, 0.25));
 			}
-			endButtonY += button.bHeight+buttonSpacing;
+			endButtonY += button.bHeight + buttonSpacing;
 			if (button.hovered && FlxG.mouse.justPressed) curMoving = button;
 		}
 
@@ -137,7 +137,7 @@ class UIButtonList<T:UIButton> extends UIWindow {
 			// -1 on each vertical sides for the little gap at the bottom of the window
 			buttonCameras.height = bHeight - cameraSpacing - 2;
 			buttonCameras.x = __lastDrawCameras[0].x + x - __lastDrawCameras[0].scroll.x;
-			buttonCameras.y = __lastDrawCameras[0].y + y + cameraSpacing - __lastDrawCameras[0].scroll.y+1;
+			buttonCameras.y = __lastDrawCameras[0].y + y + cameraSpacing - __lastDrawCameras[0].scroll.y + 1;
 			buttonCameras.zoom = __lastDrawCameras[0].zoom;
 		}
 	}

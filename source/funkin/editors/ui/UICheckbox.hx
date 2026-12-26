@@ -45,7 +45,7 @@ class UICheckbox extends UISprite {
 
 	public inline function updatePositions() {
 		check.follow(this);
-		field.follow(this, (small ? 14 : 20)+5, 0);
+		field.follow(this, (small ? 14 : 20) + 5, 0);
 	}
 
 	public override function draw() {

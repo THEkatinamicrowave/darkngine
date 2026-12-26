@@ -196,7 +196,7 @@ class UIDebugState extends UIState {
 		var spliceTopButton:UITopMenuButton = cast topMenuSpr.members[topMenuSpr.members.length-1];
 
 		spliceText.x = spliceTopButton.x + spliceTopButton.bWidth - 2;
-		spliceText.y = spliceTopButton.label.y+1;
+		spliceText.y = spliceTopButton.label.y + 1;
 
 		spliceText.text = '(${spliceSprites.length}) 9-Splice Sprites';
 

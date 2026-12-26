@@ -70,7 +70,7 @@ class ParamFormatInfo implements IFormatInfo {
 			var fe = str.indexOf("}", fi);
 
 			this.strings.push(str.substring(i, fi));
-			this.indexes.push(Std.parseInt(str.substring(fi+1, fe)));
+			this.indexes.push(Std.parseInt(str.substring(fi + 1, fe)));
 			i = fe + 1;
 		}
 	}

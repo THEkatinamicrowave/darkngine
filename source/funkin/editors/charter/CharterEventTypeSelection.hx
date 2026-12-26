@@ -27,7 +27,7 @@ class CharterEventTypeSelection extends UISubstateWindow {
 
 		var w:Int = winWidth - 20;
 
-		buttonCameras = new FlxCamera(Std.int(windowSpr.x+41), Std.int(windowSpr.y), w, (32 * 16));
+		buttonCameras = new FlxCamera(Std.int(windowSpr.x + 41), Std.int(windowSpr.y), w, (32 * 16));
 		FlxG.cameras.add(buttonCameras, false);
 		buttonCameras.bgColor = 0;
 
@@ -104,8 +104,8 @@ class CharterEventTypeSelection extends UISubstateWindow {
 
 		buttonCameras.zoom = subCam.zoom;
 
-		buttonCameras.x = -subCam.scroll.x + Std.int(windowSpr.x+10);
-		buttonCameras.y = -subCam.scroll.y + Std.int(windowSpr.y+41);
+		buttonCameras.x = -subCam.scroll.x + Std.int(windowSpr.x + 10);
+		buttonCameras.y = -subCam.scroll.y + Std.int(windowSpr.y + 41);
 
 		if (buttons.length > 16)
 			buttonCameras.scroll.y = CoolUtil.bound(buttonCameras.scroll.y - (buttonsBG.hovered ? FlxG.mouse.wheel : 0) * 12, 0,
@@ -115,7 +115,7 @@ class CharterEventTypeSelection extends UISubstateWindow {
 		downIndicator.setPosition((buttonsBG.bWidth/2) - (downIndicator.fieldWidth/2), (buttonsBG.bHeight-downIndicator.height-22) - (FlxMath.fastSin(sinner*2) * 4));
 
 		upIndicator.alpha = CoolUtil.fpsLerp(upIndicator.alpha, (buttons[0].y + buttonCameras.scroll.y > buttons[0].bHeight) ? 1 : 0, 1/3);
-		downIndicator.alpha = CoolUtil.fpsLerp(downIndicator.alpha, (buttonCameras.scroll.y+buttonCameras.height > buttons[buttons.length-1].y) ? 0 : 1, 1/3);
+		downIndicator.alpha = CoolUtil.fpsLerp(downIndicator.alpha, (buttonCameras.scroll.y + buttonCameras.height > buttons[buttons.length-1].y) ? 0 : 1, 1/3);
 	}
 
 	override function destroy() {

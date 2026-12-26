@@ -103,8 +103,8 @@ class UpdateScreen extends MusicBeatState {
 
 		var updateInt:Int = cast updater.updateStep;
 		progressBar.value = updateInt;
-		generalProgress.text = TU.translate('updateScreen.general-${updateInt+1}');
-		partProgress.text = TU.translate('updateScreen.part-${updateInt+1}');
+		generalProgress.text = TU.translate('updateScreen.general-${updateInt + 1}');
+		partProgress.text = TU.translate('updateScreen.part-${updateInt + 1}');
 		switch (updater.updateStep) {
 			case UpdateStep.DOWNLOADING:
 				progressBar.value += (bytesLoaded / totalBytes);

@@ -65,8 +65,8 @@ class ScriptableShader extends FlxBasic implements IHScriptCustomBehaviour {
 			get: get,
 			set: set
 		});
-		script.set("get_"+name, get);
-		script.set("set_"+name, set);
+		script.set("get_" + name, get);
+		script.set("set_" + name, set);
 	}
 
 	public override function update(elapsed:Float) script.callOne("update", elapsed);

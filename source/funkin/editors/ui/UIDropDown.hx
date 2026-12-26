@@ -52,7 +52,7 @@ class UIDropDown extends UISliceSprite {
 		dropButton = new UIButton(0, 0, null, null, height, height);
 		members.push(dropButton);
 
-		dropIcon = new FlxSprite(x-(10+16), y+8).loadGraphic(Paths.image("editors/ui/dropdown-button"));
+		dropIcon = new FlxSprite(x-(10 + 16), y + 8).loadGraphic(Paths.image("editors/ui/dropdown-button"));
 		dropIcon.antialiasing = false;
 		members.push(dropIcon);
 	}

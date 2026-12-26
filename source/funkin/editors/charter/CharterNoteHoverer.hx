@@ -66,7 +66,7 @@ class CharterNoteHoverer extends CharterNote {
 							y = (draggingNote.step + verticalChange);
 							if (!FlxG.keys.pressed.SHIFT)
 								y -= ((draggingNote.step + verticalChange)
-									- Charter.instance.quantStepRounded(draggingNote.step+verticalChange, verticalChange > 0 ? 0.35 : 0.65));
+									- Charter.instance.quantStepRounded(draggingNote.step + verticalChange, verticalChange > 0 ? 0.35 : 0.65));
 							y *= 40;
 							var newID:Int = CoolUtil.boundInt(draggingNote.fullID + horizontalChange, 0, Charter.instance.strumLines.totalKeyCount-1);
 							x = (id=newID) * 40; y = CoolUtil.bound(y, 0, (Charter.instance.__endStep*40) - height);

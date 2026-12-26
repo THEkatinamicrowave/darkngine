@@ -194,7 +194,7 @@ class FNFLegacyParser {
 				sectionBeats: notes[section-1] != null ? notes[section-1].sectionBeats : chart.meta.beatsPerMeasure.getDefault(4)
 			};
 
-			var sectionEndTime:Float = Conductor.getTimeForStep(Conductor.getMeasureLength() * (section+1));
+			var sectionEndTime:Float = Conductor.getTimeForStep(Conductor.getMeasureLength() * (section + 1));
 			while (events.length > 0 && events[0].time < sectionEndTime) {
 				var event:ChartEvent = events.shift();
 				switch (event.name) {

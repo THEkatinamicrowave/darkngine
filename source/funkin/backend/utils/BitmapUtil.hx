@@ -111,6 +111,6 @@ final class BitmapUtil {
 			}
 		}
 
-		return new Rectangle(minX, minY, maxX-minX+1, maxY-minY+1);
+		return new Rectangle(minX, minY, maxX-minX + 1, maxY-minY + 1);
 	}
 }

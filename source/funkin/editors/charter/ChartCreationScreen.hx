@@ -67,7 +67,7 @@ class ChartCreationScreen extends UISubstateWindow {
 		add(scrollSpeedTextBox);
 		addLabelOn(scrollSpeedTextBox, TU.translate("chartCreation.scrollSpeed"));
 
-		strumLineList = new UIButtonList<StrumLineButton>(difficultyNameTextBox.x, difficultyNameTextBox.y+difficultyNameTextBox.bHeight+36, 620, (552-179)-16, null, FlxPoint.get(620, 246), null, 6);
+		strumLineList = new UIButtonList<StrumLineButton>(difficultyNameTextBox.x, difficultyNameTextBox.y + difficultyNameTextBox.bHeight + 36, 620, (552-179)-16, null, FlxPoint.get(620, 246), null, 6);
 		strumLineList.frames = Paths.getFrames('editors/ui/inputbox');
 		strumLineList.cameraSpacing = 0;
 
@@ -207,7 +207,7 @@ class StrumLineButton extends UIButton {
 			return uiText;
 		}
 
-		charactersList = new UIButtonList<CompactCharacterButton>(16, 8+26, 210, 160, null, FlxPoint.get(200, 40), null, 5);
+		charactersList = new UIButtonList<CompactCharacterButton>(16, 8 + 26, 210, 160, null, FlxPoint.get(200, 40), null, 5);
 		charactersList.frames = Paths.getFrames('editors/ui/inputbox');
 		charactersList.cameraSpacing = 0;
 
@@ -223,7 +223,7 @@ class StrumLineButton extends UIButton {
 		cameraClipShader.hset("clipRect", [0, 0, 100, 100]);
 		charactersList.buttonCameras.addShader(cameraClipShader);
 
-		typeDropdown = new UIDropDown(charactersList.x + charactersList.bWidth + 16, 8+26, 200, 32, ["OPPONENT", "PLAYER", "ADDITIONAL"], strumLine.type);
+		typeDropdown = new UIDropDown(charactersList.x + charactersList.bWidth + 16, 8 + 26, 200, 32, ["OPPONENT", "PLAYER", "ADDITIONAL"], strumLine.type);
 		members.push(typeDropdown);
 		addLabelOn(typeDropdown, TU.translate("charterStrumLine.type"));
 
@@ -285,15 +285,15 @@ class StrumLineButton extends UIButton {
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
-		charactersList.follow(this, 16, 8+26);
-		typeDropdown.follow(this, charactersList.x + charactersList.bWidth + 16, 8+26);
-		stagePositionDropdown.follow(this, typeDropdown.x + 200 - 32 + 26, 8+26);
-		hudScaleStepper.follow(this, typeDropdown.x, 8+26 + 64);
-		hudXStepper.follow(this, hudScaleStepper.x + 80 - 32 + 26, 8+26 + 64);
-		hudYStepper.follow(this, hudXStepper.x + 84 - 32 + 26, 8+26 + 64);
-		visibleCheckbox.follow(this, hudYStepper.x + hudYStepper.bWidth + 42, 8+26 + 64 + 9);
-		scrollSpeedStepper.follow(this, typeDropdown.x, 8+26 + 128);
-		usesChartScrollSpeed.follow(this, scrollSpeedStepper.x + 104, 8+26 + 135);
+		charactersList.follow(this, 16, 8 + 26);
+		typeDropdown.follow(this, charactersList.x + charactersList.bWidth + 16, 8 + 26);
+		stagePositionDropdown.follow(this, typeDropdown.x + 200 - 32 + 26, 8 + 26);
+		hudScaleStepper.follow(this, typeDropdown.x, 8 + 26 + 64);
+		hudXStepper.follow(this, hudScaleStepper.x + 80 - 32 + 26, 8 + 26 + 64);
+		hudYStepper.follow(this, hudXStepper.x + 84 - 32 + 26, 8 + 26 + 64);
+		visibleCheckbox.follow(this, hudYStepper.x + hudYStepper.bWidth + 42, 8 + 26 + 64 + 9);
+		scrollSpeedStepper.follow(this, typeDropdown.x, 8 + 26 + 128);
+		usesChartScrollSpeed.follow(this, scrollSpeedStepper.x + 104, 8 + 26 + 135);
 
 		deleteButton.follow(this, 16, 246-32-11);
 		deleteIcon.follow(this, 16 + ((deleteButton.bWidth/2)-(15/2)), (246-32-11) + ((deleteButton.bHeight/2)-(16/2)));
@@ -304,7 +304,7 @@ class StrumLineButton extends UIButton {
 
 		var subState:ChartCreationScreen = cast FlxG.state.subState;
 		var strumLineList:UIButtonList<StrumLineButton> = subState.strumLineList;
-		cameraClipShader.hset("clipRect", [0, (-y-(8+26))+cameras[0].scroll.y, strumLineList.bWidth, strumLineList.bHeight]);
+		cameraClipShader.hset("clipRect", [0, (-y-(8 + 26)) + cameras[0].scroll.y, strumLineList.bWidth, strumLineList.bHeight]);
 	}
 }
 

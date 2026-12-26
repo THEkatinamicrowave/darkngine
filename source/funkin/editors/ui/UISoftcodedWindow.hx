@@ -64,7 +64,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 				text += input.substring(idx);
 				break;
 			}
-			var block = input.substring(idx+2, ei);
+			var block = input.substring(idx + 2, ei);
 			text += exec(block);
 			input = input.substring(ei + 1);
 		}

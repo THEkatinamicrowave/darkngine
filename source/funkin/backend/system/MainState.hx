@@ -66,7 +66,7 @@ class MainState extends FlxState {
 		// We are doing it like this because think about it: it's 1 for loop lol
 		// We just need to know if any of these values is true, so if only one is true and we are not close to being done in the loop, that's fine.
 		for (ext in Flags.ALLOWED_ZIP_EXTENSIONS) {
-			if (FileSystem.exists(quick_modsPath+"."+ext)) {
+			if (FileSystem.exists(quick_modsPath + "." + ext)) {
 				isZipMod = true;
 				break;
 			}

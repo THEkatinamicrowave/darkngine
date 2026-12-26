@@ -318,7 +318,7 @@ class CharacterEditor extends UIState {
 		uiGroup.cameras = [uiCamera];
 		add(cameraHoverDummy = new CameraHoverDummy(uiGroup, FlxPoint.weak(0, 0)));
 
-		characterPropertiesWindow = new CharacterPropertiesWindow((FlxG.width-(440)-16) - (((500-16)-(440))/2), 23+12+10, character);
+		characterPropertiesWindow = new CharacterPropertiesWindow((FlxG.width-(440)-16) - (((500-16)-(440))/2), 23 + 12 + 10, character);
 		uiGroup.add(characterPropertiesWindow);
 
 		dragModeWindow = new CharacterDragModeWindow(16, FlxG.height - 60 - 5);
@@ -330,7 +330,7 @@ class CharacterEditor extends UIState {
 		animationText = new UIText(0, 0, 0, "");
 		uiGroup.add(animationText);
 
-		characterAnimsWindow = new CharacterAnimsWindow((FlxG.width-(500-16)-16), characterPropertiesWindow.y+224+16, character);
+		characterAnimsWindow = new CharacterAnimsWindow((FlxG.width-(500-16)-16), characterPropertiesWindow.y + 224 + 16, character);
 		uiGroup.add(characterPropertiesWindow.animsWindow = characterAnimsWindow);
 
 		add(uiGroup);
@@ -478,7 +478,7 @@ class CharacterEditor extends UIState {
 		characterAnimsWindow.x = (FlxG.width-(500-16)-16);
 		dragModeWindow.y = (FlxG.height - 32 - 12);
 
-		characterAnimsWindow.bHeight = Std.int(FlxG.height-(characterPropertiesWindow.y+characterPropertiesWindow.bHeight)-(32));
+		characterAnimsWindow.bHeight = Std.int(FlxG.height-(characterPropertiesWindow.y + characterPropertiesWindow.bHeight)-(32));
 	}
 
 	// TOP MENU OPTIONS

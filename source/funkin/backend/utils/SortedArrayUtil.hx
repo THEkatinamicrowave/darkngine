@@ -27,7 +27,7 @@ final class SortedArrayUtil {
 			i = Math.floor(iMin + (iMax - iMin) / 2);
 			mid = getVal(array[i]);
 			if (mid < val)
-				iMin = i+1
+				iMin = i + 1
 			else if (mid > val)
 				iMax = i-1;
 			else {

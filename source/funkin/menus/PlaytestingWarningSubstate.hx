@@ -76,19 +76,19 @@ class PlaytestingWarningSubstate extends MusicBeatSubstate
 		super.update(elapsed); sinner += elapsed;
 
 		titleAlphabet.offset.y = FlxMath.fastSin(sinner) * 12;
-		disclaimer.offset.y = FlxMath.fastSin(sinner+.8) * 8;
+		disclaimer.offset.y = FlxMath.fastSin(sinner + .8) * 8;
 
 		if (controls.RIGHT_P) changeSelection(1);
 		if (controls.LEFT_P) changeSelection(-1);
 
 		for (i => option in options) {
-			option.x = FlxG.width * ((1+i)/4) - (option.fieldWidth/2);
+			option.x = FlxG.width * ((1 + i)/4) - (option.fieldWidth/2);
 			switch (i) {
 				case 1: option.x -= 20;
 			}
 			if (i == curSelected) indicator.x = option.x + (option.fieldWidth/2) - (indicator.fieldWidth/2);
 			option.alpha = i == curSelected ? 1 : 0.4;
-			option.y = disclaimer.y + disclaimer.height + 140 + (FlxMath.fastSin((sinner*2)+1.2+(.3*i)) * 4);
+			option.y = disclaimer.y + disclaimer.height + 140 + (FlxMath.fastSin((sinner*2) + 1.2 + (.3*i)) * 4);
 			option.offset.y = CoolUtil.fpsLerp(option.offset.y, i == curSelected ? 10 : -10, 1/6);
 		}
 
@@ -102,7 +102,7 @@ class PlaytestingWarningSubstate extends MusicBeatSubstate
 
 	function changeSelection(change:Int) {
 		CoolUtil.playMenuSFX(SCROLL, 0.7);
-		curSelected = FlxMath.wrap(curSelected+change, 0, options.length-1);
+		curSelected = FlxMath.wrap(curSelected + change, 0, options.length-1);
 	}
 
 	override function destroy() {

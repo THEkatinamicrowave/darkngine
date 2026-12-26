@@ -49,7 +49,7 @@ class ZipFolderLibrary extends ModsFolderLibrary {
 		videoCacheRemap = [];
 		for (entry in zip.entries) {
 			var name = entry.fileName.toLowerCase();
-			if (_videoExtensions.contains(Path.extension(name))) getPath(prefix+name);
+			if (_videoExtensions.contains(Path.extension(name))) getPath(prefix + name);
 		}
 
 		var count:Int = 0;
@@ -142,7 +142,7 @@ class ZipFolderLibrary extends ModsFolderLibrary {
 		var checkPath = _parsedAsset.toLowerCase();
 
 		@:privateAccess
-		for (k=>e in lowerCaseAssets) {
+		for (k => e in lowerCaseAssets) {
 			if (k.toLowerCase().startsWith(checkPath)) {
 				if (nameMap.exists(k))
 					k = nameMap.get(k);
@@ -159,6 +159,6 @@ class ZipFolderLibrary extends ModsFolderLibrary {
 		return content;
 	}
 
-	override public function list(type:String):Array<String> { return [for (k=>e in nameMap) '$prefix$e']; }
+	override public function list(type:String):Array<String> { return [for (k => e in nameMap) '$prefix$e']; }
 }
 #end
