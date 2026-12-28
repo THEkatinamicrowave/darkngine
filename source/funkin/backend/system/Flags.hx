@@ -65,17 +65,21 @@ class Flags {
 
 	@:lazy public static var VERSION_MESSAGE:String = 'DarkNgine v$VERSION\nCodename Engine v$CNE_VERSION';
 
+	// -- Codename Engine's GitHub Information --
 	public static var REPO_OWNER:String = "THEkatinamicrowave";
 	public static var REPO_NAME:String = "darkngine";
 	public static var REPO_URL(get, never):String;
 	public static function get_REPO_URL():String { return 'https://github.com/$REPO_OWNER/$REPO_NAME'; }
 
-	public static var UPDATER_REPO_OWNER:String = "THEkatinamicrowave";
-	public static var UPDATER_REPO_NAME:String = "darkngine";
+	public static var UPDATER_REPO_OWNER:String = REPO_OWNER;
+	public static var UPDATER_REPO_NAME:String = REPO_NAME;
+	public static var UPDATER_REPO_URL(get, never):String;
+	public static function get_UPDATER_REPO_URL():String { return 'https://github.com/$UPDATER_REPO_OWNER/$UPDATER_REPO_NAME'; }
 
-	// -- Codename Engine's Release Asset File Names --
+	// -- Codename Engine's Updater Information --
 	@:lazy public static var UPDATER_VERSION_TAG:String = 'v${Application.current.meta.get('version')}';
 	public static var UPDATER_FILE_NAME:String = "update";
+	public static var UPDATE_TIMEOUT:Int = 5; // in seconds.
 
 	public static var CNE_NAME:String = "CodenameEngine";
 	public static var CNE_OWNER:String = "CodenameCrew";
