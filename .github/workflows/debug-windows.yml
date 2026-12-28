@@ -1,8 +1,10 @@
 name: Windows Debug Builds
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
-
 env:
   HAXE_VERSION: 4.3.7
   HXCPP_COMPILE_CACHE: ${{ github.workspace }}/.hxcpp_cache
@@ -10,7 +12,6 @@ env:
 jobs:
   x64_debug_build:
     name: Windows x64 Debug Build
-    permissions: write-all
     runs-on: windows-latest
     steps:
       - name: Pulling the new commit

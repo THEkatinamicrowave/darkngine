@@ -155,7 +155,7 @@ class HealthIcon extends FunkinSprite
 		try {
 			xmlData = iconFoundData ? Xml.parse(Assets.getText(iconXmlPath)) : null;
 		} catch(e) {
-			Logs.trace('Error while parsing icon data for $char: ${e.message}', ERROR);
+			Logs.error('Error while parsing icon data for $char: ${e.message}');
 			xmlData = null;
 		}
 		var xmlValid = xmlData != null && (xmlData = xmlData.firstElement()) != null;
@@ -204,19 +204,19 @@ class HealthIcon extends FunkinSprite
 				switch (node.nodeName) {
 					case "transition":
 						if (this.animated == false) {
-							Logs.trace('Icon ${char} data <transition> is not allowed when not animated', WARNING);
+							Logs.warn('Icon ${char} data <transition> is not allowed when not animated');
 							continue;
 						}
 						if (!node.exists("anim")) {
-							Logs.trace('Icon ${char} data <transition> is missing anim', WARNING);
+							Logs.warn('Icon ${char} data <transition> is missing anim');
 							continue;
 						}
 						if (!node.exists("to")) {
-							Logs.trace('Icon ${char} data <transition> is missing to', WARNING);
+							Logs.warn('Icon ${char} data <transition> is missing to');
 							continue;
 						}
 						if (!node.exists("from")) {
-							Logs.trace('Icon ${char} data <transition> is missing from', WARNING);
+							Logs.warn('Icon ${char} data <transition> is missing from');
 							continue;
 						}
 
@@ -239,15 +239,15 @@ class HealthIcon extends FunkinSprite
 							animation.getByName(animName).flipX = isPlayer != iconIsPlayer;
 					case "anim":
 						if (!this.animated) {
-							Logs.trace('Icon ${char} data <anim> is not allowed when not animated', WARNING);
+							Logs.warn('Icon ${char} data <anim> is not allowed when not animated');
 							continue;
 						}
 						if (!node.exists("name")) {
-							Logs.trace('Icon ${char} data <anim> is missing name', WARNING);
+							Logs.warn('Icon ${char} data <anim> is missing name');
 							continue;
 						}
 						if (!node.exists("anim")) {
-							Logs.trace('Icon ${char} data <anim> is missing anim', WARNING);
+							Logs.warn('Icon ${char} data <anim> is missing anim');
 							continue;
 						}
 
@@ -276,11 +276,11 @@ class HealthIcon extends FunkinSprite
 							animation.getByName(animName).flipX = isPlayer != iconIsPlayer;
 					case "step":
 						if (!node.exists("percent")) {
-							Logs.trace('Icon ${char} data <step> is missing percent', WARNING);
+							Logs.warn('Icon ${char} data <step> is missing percent');
 							continue;
 						}
 						if (!node.exists("name")) {
-							Logs.trace('Icon ${char} data <step> is missing name', WARNING);
+							Logs.warn('Icon ${char} data <step> is missing name');
 							continue;
 						}
 

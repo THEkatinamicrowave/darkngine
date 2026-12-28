@@ -726,8 +726,8 @@ class Charter extends UIState {
 		refreshBPMSensitive();
 
 		// Just for now until i add event stacking -lunar
-		try {__relinkUndos();}
-		catch (e) {Logs.trace('Failed to relink undos: ${Std.string(e)}', ERROR);}
+		try __relinkUndos();
+		catch (e) Logs.error('Failed to relink undos: ${Std.string(e)}');
 
 		__applyPlaytestInfo();
 	}

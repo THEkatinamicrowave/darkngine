@@ -523,7 +523,7 @@ class XMLImportedScriptInfo {
 		var path = Paths.script(folder + node.getAtt("script"));
 		var daScript = Script.create(path);
 		if (daScript is DummyScript) {
-			Logs.trace('Script Extension at ${path} does not exist.', ERROR);
+			Logs.error('Script Extension at ${path} does not exist.');
 			return null;
 		}
 

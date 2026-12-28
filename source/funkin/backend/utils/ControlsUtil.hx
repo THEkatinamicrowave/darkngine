@@ -13,7 +13,6 @@ import flixel.input.keyboard.FlxKey;
 import haxe.xml.Access;
 
 class ControlsUtil {
-
 	private static var storedCustomControls:Array<String> = [];
 
 	public static function initCustomControl(controls:Controls, name:String) {
@@ -109,7 +108,7 @@ class ControlsUtil {
 				try {
 					access = new Access(Xml.parse(Paths.assetsTree.getSpecificAsset(source, "TEXT")).firstElement());
 				} catch(e) {
-					Logs.trace('Error while parsing controls.xml: ${Std.string(e)}', ERROR);
+					Logs.error('Error while parsing controls.xml: ${Std.string(e)}');
 				}
 
 				if (access != null) {
@@ -122,9 +121,7 @@ class ControlsUtil {
 	private static inline function parseControlsXml(xml:Access) {
 		for (category in xml.elements) {
 			for (control in category.elements) {
-				if (!control.has.name) {
-					continue;
-				} 
+				if (!control.has.name) continue;
 
 				var name = control.getAtt("name");
 				var saveName = control.getAtt("saveName").getDefault("");

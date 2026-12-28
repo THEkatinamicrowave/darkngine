@@ -184,14 +184,8 @@ class FunkinSprite extends FlxAnimate implements IBeatReceiver implements IOffse
 	public function stepHit(curBeat:Int) {}
 	public function measureHit(curMeasure:Int) {}
 
-	public override function draw() {
-		// re-implementing the `onDraw` functionality from `FlxSprite` since `FlxAnimate` didn't have this, so we have to add it back in ourselves
-		if (this.isAnimate && this.__drawOverrided) {
-			this.__drawOverrided = false;
-			this.onDraw(this);
-			this.__drawOverrided = true;
-			return;
-		}
+	// for custom scripted classes to override
+	override public function draw():Void {
 		super.draw();
 	}
 

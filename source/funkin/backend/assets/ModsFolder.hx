@@ -15,7 +15,6 @@ using StringTools;
 import sys.FileSystem;
 #end
 
-
 class ModsFolder {
 	/**
 	 * INTERNAL - Only use when editing source mods!!
@@ -52,8 +51,7 @@ class ModsFolder {
 	 */
 	public static function init() {
 		if (!getModsList().contains(Options.lastLoadedMod)) {
-			if (Options.lastLoadedMod != null)
-				Logs.warn("Mod \"" + Options.lastLoadedMod + "\" not found in mods list, switching to base game!");
+			if (Options.lastLoadedMod != null) Logs.warn("Mod \"" + Options.lastLoadedMod + "\" not found in mods list, switching to base game!");
 			Options.lastLoadedMod = null;
 		}
 	}

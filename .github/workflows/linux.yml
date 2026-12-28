@@ -1,5 +1,7 @@
 name: Linux Builds
 
+permissions:
+  contents: read
 on:
   push:
   workflow_dispatch:
@@ -12,7 +14,6 @@ env:
 jobs:
   x64_build:
     name: Linux x64 Build
-    permissions: write-all
     runs-on: ubuntu-26.04
     steps:
       - name: Pulling the new commit
@@ -100,7 +101,6 @@ jobs:
 
   arm_build:
     name: Linux ARM64 Build
-    permissions: write-all
     runs-on: ubuntu-26.04-arm
     steps:
       - name: Pulling the new commit

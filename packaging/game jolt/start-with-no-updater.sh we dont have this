@@ -1,0 +1,12 @@
+#!/bin/sh
+# game jolt doesnt have launch options, so im shipping this file too inside its releases
+
+cd "$(dirname "$0")" || exit 1
+if [ -d DarkNgine.app ]; then
+	bin=DarkNgine.app/Contents/MacOS/DarkNgine
+else
+	bin=./DarkNgine
+fi
+
+[ -x "$bin" ] || chmod +x "$bin" 2>/dev/null
+exec "$bin" -no-update-check "$@"

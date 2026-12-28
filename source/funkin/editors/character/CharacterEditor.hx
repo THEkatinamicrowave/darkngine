@@ -569,9 +569,7 @@ class CharacterEditor extends UIState {
 						}
 
 						characterPropertiesWindow.changeSprite(paths);
-					} catch (e) {
-						trace('ERROR COMPLETING UNDO: $e');
-					};
+					} catch (e) Logs.error('ERROR COMPLETING UNDO: $e');
 				}
 			case CAnimCreate(animID, animData):
 				characterAnimsWindow.deleteAnimation(characterAnimsWindow.buttons.members[animID], false);
@@ -650,9 +648,7 @@ class CharacterEditor extends UIState {
 						}
 
 						characterPropertiesWindow.changeSprite(paths);
-					} catch (e) {
-						trace('ERROR COMPLETING UNDO: $e');
-					};
+					} catch (e) Logs.error('ERROR COMPLETING UNDO: $e');
 				}
 			case CAnimCreate(animID, animData):
 				characterAnimsWindow.addAnimation(animData, animID, false);
@@ -879,7 +875,7 @@ class CharacterEditor extends UIState {
 	public function changeCharacterIsPlayer(player:Bool) @:privateAccess {
 		if (character.__swappedLeftRightAnims)
 			character.swapLeftRightAnimations();
-		if (character.isPlayer) 
+		if (character.isPlayer)
 			character.flipX = !character.__baseFlipped;
 
 		character.isPlayer = player;

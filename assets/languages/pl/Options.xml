@@ -138,9 +138,6 @@
 		<str id="forceCrash-name">Zmuś Zawieszenie</str>
 		<str id="forceCrash-desc">Wybierz by zmusić grę do zawieszenia.</str>
 
-		<str id="betaUpdates-name">Nocne Aktualizacje</str>
-		<str id="betaUpdates-desc">Jeśli włączone, uwzględni nocne budowy gry przy sprawdzaniu aktualizacji.</str>
-
 		<str id="checkForUpdates-name">Sprawdź Aktualizacje</str>
 		<str id="checkForUpdates-desc">Wybierz by sprawdzić czy nie ma nowszej wersji silnika.</str>
 		<str id="checkForUpdates-noUpdateFound">Nie znaleziono aktualizacji.</str>
@@ -186,5 +183,4 @@
 		<str id="legacyMemoryCounter-name">Klasyczny Licznik Pamięci</str>
 		<str id="legacyMemoryCounter-desc">Jeśli włączone, licznik pamięci pokaże użycie pamięci GC Haxe i jego szczyt (oryginalne zachowanie) zamiast pamięci roboczej widocznej w Menedżerze Zadań.</str>
 	</group>
-
 </language>
