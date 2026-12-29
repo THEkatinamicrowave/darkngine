@@ -1503,6 +1503,12 @@ class PlayState extends MusicBeatState
 			}
 		}
 
+		if (Flags.RECENTER_SCORE_TEXTS) {
+			final half = (missesTxt.fieldWidth - missesTxt.textField.textWidth) * 0.5 - 12;
+			accuracyTxt.x = healthBarBG.x + 50 - Math.max(0, accuracyTxt.textField.textWidth - half);
+			scoreTxt.x = healthBarBG.x + 50 + Math.max(0, scoreTxt.textField.textWidth - half);
+		}
+
 		ratingStuffValid = true;
 	}
 
@@ -1559,7 +1565,7 @@ class PlayState extends MusicBeatState
 		if (generatedMusic)
 			moveCamera();
 
-		if (camZooming) 
+		if (camZooming)
 			updateCamZoom();
 
 		// RESET = Quick Game Over Screen
@@ -1858,7 +1864,7 @@ class PlayState extends MusicBeatState
 					if (Flags.CHARACTER_CHANGE_FULL_CACHE) {
 						if (newChar.__swappedLeftRightAnims)
 							newChar.swapLeftRightAnimations();
-						if (newChar.isPlayer) 
+						if (newChar.isPlayer)
 							newChar.flipX = !newChar.__baseFlipped;
 
 						newChar.isPlayer = oldChar.isPlayer;
@@ -1892,8 +1898,10 @@ class PlayState extends MusicBeatState
 					if (event.params[8]) switch (event.params[0]) {
 						case 0:
 							iconP2.setIcon(dad.getIcon());
+							iconP2.y = healthBar.y - (iconP2.height * 0.5);
 						case 1:
 							iconP1.setIcon(bf.getIcon());
+							iconP1.y = healthBar.y - (iconP1.height * 0.5);
 					}
 
 					if (event.params[9]) {

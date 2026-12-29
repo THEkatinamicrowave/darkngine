@@ -341,8 +341,8 @@ class KeybindsOptions extends MusicBeatSubstate {
 		for (source in filePaths) {
 			var access:Access = null;
 
-			try access = new Access(Xml.parse(Assets.getText(source)).firstElement());
-			catch(e) Logs.error('Error while parsing controls.xml: ${Std.string(e)}');
+			try access = {new Access(Xml.parse(Assets.getText(source)).firstElement());}
+			catch (e) {Logs.error('Error while parsing controls.xml: ${Std.string(e)}');}
 
 			if (access != null) {
 				for (category in access.elements) {

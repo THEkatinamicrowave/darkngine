@@ -647,9 +647,10 @@ class Charter extends UIState {
 			data.volume = PlayState.SONG.meta.volume;
 
 			vocals = FlxG.sound.load(data);
+		} else {
+			vocals = FlxG.sound.list.recycle(FlxSound);
+			vocals.alive = vocals.exists = true;
 		}
-		else
-			vocals.alive = (vocals = FlxG.sound.list.recycle(FlxSound)).exists = true;
 
 		vocals.muted = !PlayState.SONG.meta.needsVoices;
 		vocals.group = FlxG.sound.defaultMusicGroup;
@@ -726,8 +727,8 @@ class Charter extends UIState {
 		refreshBPMSensitive();
 
 		// Just for now until i add event stacking -lunar
-		try __relinkUndos();
-		catch (e) Logs.error('Failed to relink undos: ${Std.string(e)}');
+		try {__relinkUndos();}
+		catch (e) {Logs.error('Failed to relink undos: ${Std.string(e)}');}
 
 		__applyPlaytestInfo();
 	}
