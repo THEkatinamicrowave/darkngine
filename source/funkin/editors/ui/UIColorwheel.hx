@@ -109,9 +109,11 @@ class UIColorwheel extends UISliceSprite {
 	public function updateWheel(checkChanged:Bool = true, fromRaw:Bool = false) {
 		if (checkChanged) colorChanged = true;
 
-		if (fromRaw)
-			hue = curColor.hue; saturation = curColor.saturation; brightness = curColor.brightness;
-		else
+		if (fromRaw) {
+			hue = curColor.hue;
+			saturation = curColor.saturation;
+			brightness = curColor.brightness;
+		} else
 			curColor = FlxColor.fromHSB(hue, saturation, brightness);
 
 		colorPickerShader.hset("hue", hue / 360);
