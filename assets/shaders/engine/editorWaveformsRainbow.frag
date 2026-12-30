@@ -53,26 +53,18 @@ float getAmplitude(float x) {
 }
 
 float getAmpWidth(float amplitude) {
-	return (1.0-amplitude) * textureRes.x;
+	return (1.0 - amplitude) * textureRes.x;
 }
 
 bool inWaveForm(vec2 pixel, float width) {
-	float widthdiv2 = width/2.0;
-	return pixel.x > widthdiv2 && pixel.x < textureRes.x-widthdiv2;
+	float widthdiv2 = width * 0.5;
+	return pixel.x > widthdiv2 && pixel.x < (textureRes.x - widthdiv2);
 }
 
 float getHightlight(float ampwidth) {
-	float remapCoord = (ampwidth/textureRes.x)/2.0;
-	float mappedCoord = map(openfl_TextureCoordv.x, remapCoord, 1.0-remapCoord, 0.0, 1.0);
-	return 1.0-(abs(mappedCoord-0.5)*2.0);
-}
-
-void outlineWaveform(vec2 pixel, vec2 offset) {
-	float amplitude = getAmplitude(pixel.y - offset.y);
-	float ampwidth = (1.0-amplitude) * textureRes.x;
-
-	if (!inWaveForm(pixel, ampwidth))
-		gl_FragColor = vec4(vec3(0.), 1.);
+	float remapCoord = (ampwidth / textureRes.x) * 0.5;
+	float mappedCoord = map(openfl_TextureCoordv.x, remapCoord, 1.0 - remapCoord, 0.0, 1.0);
+	return 1.0 - (abs(mappedCoord - 0.5) * 2.0);
 }
 
 void main() {
@@ -82,21 +74,21 @@ void main() {
 	float amplitude = getAmplitude(pixel.y);
 	float ampwidth = getAmpWidth(amplitude);
 
-	gl_FragColor = vec4(vec3(0.0), .1);
-
 	vec2 uv = openfl_TextureCoordv.xy - 0.5;
 
 	float c = BACKLIGHT;
 	float a = abs(uv.x);
-	float s = 1.0 - smoothstep(0.0, ampwidth/textureRes.x, a);
+	float s = 1.0 - smoothstep(0.0, ampwidth / textureRes.x, a);
+
 	c *= 1.33 - smoothstep(0.0, 0.5, a);
-	c*=c*c;
-	c += s*.5;
+	c *= c * c;
+	c += s * 0.5;
 
-	if (inWaveForm(pixel, ampwidth))
-		c += s;
+	if (inWaveForm(pixel, ampwidth)) c += s;
 
-	gl_FragColor = vec4((cos(6.283 * (uv.y + time + vec3(0.0,.33,0.66)))*map(getHightlight(amplitude), 0.0, 1.0, 0.5, 1.0)) + GLOW, 1.0) * c * BRIGHTNESS;
-	gl_FragColor.xyz *= map(getHightlight(amplitude), 0.0, 1.0, 0.5, 1.0);
-	gl_FragColor.xyz *= pixel.y+pixelOffset>playerPosition ? 0.6 : 1.0;
+	vec4 col = vec4((cos(6.283 * (uv.y + time + vec3(0.0,.33,0.66)))*map(getHightlight(amplitude), 0.0, 1.0, 0.5, 1.0)) + GLOW, 1.0) * c * BRIGHTNESS;
+	col.rgb *= map(getHightlight(amplitude), 0.0, 1.0, 0.5, 1.0);
+	col.rgb *= (pixel.y + pixelOffset) > playerPosition ? 0.6 : 1.0;
+
+	gl_FragColor = col;
 }
