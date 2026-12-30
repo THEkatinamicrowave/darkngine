@@ -484,6 +484,7 @@ class Charter extends UIState {
 		selectionBox.visible = false;
 		selectionBox.scrollFactor.set(1, 1);
 		selectionBox.incorporeal = true;
+		selectionBox.camera = charterCamera;
 
 		noteHoverer = new CharterNoteHoverer();
 		noteDeleteAnims = new CharterDeleteAnim();
