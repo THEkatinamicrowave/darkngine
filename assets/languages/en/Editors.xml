@@ -386,6 +386,10 @@
 					<str id="pasteOffset">Paste Offset</str>
 					<str id="undo">Undo</str>
 					<str id="redo">Redo</str>
+					<str id="dadPosChar">Dad Stage Pos. Character</str>
+					<str id="bfPosChar">BF Stage Pos. Character</str>
+					<str id="gfPosChar">GF Stage Pos. Character</str>
+					<str id="usePosChar">Use {0}</str>
 					<str id="editInfo">Edit information</str>
 					<str id="editSprite">Edit sprite</str>
 				</group>

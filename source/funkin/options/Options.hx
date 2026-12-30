@@ -128,6 +128,9 @@ class Options
 	public static var characterAxis:Bool = true;
 	public static var characterDragging:CharacterDragMode = OFFSET;
 	public static var characterPosGuideAlpha:Float = 0.5;
+	public static var dadStagePosChar:String = Flags.DEFAULT_OPPONENT;
+	public static var bfStagePosChar:String = Flags.DEFAULT_CHARACTER;
+	public static var gfStagePosChar:String = Flags.DEFAULT_GIRLFRIEND;
 	public static var playAnimOnOffset:Bool = false;
 
 	/**

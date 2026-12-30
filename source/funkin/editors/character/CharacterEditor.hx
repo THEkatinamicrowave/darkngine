@@ -14,6 +14,7 @@ import funkin.backend.utils.XMLUtil.AnimData;
 import funkin.editors.ui.UIContextMenu.UIContextMenuOption;
 import funkin.editors.ui.UIContextMenu.UIContextMenuOptionSpr;
 import funkin.game.Character;
+import haxe.io.Path;
 import haxe.xml.Access;
 import haxe.xml.Printer;
 import funkin.editors.ui.UIImageExplorer.ImageSaveData;
@@ -30,6 +31,9 @@ class CharacterEditor extends UIState {
 	public var dad:Character;
 	public var gf:Character;
 	public var boyfriend:Character;
+	public var stagePosCharsList:Array<String> = [
+		for (c in Paths.getFolderContent('data/characters').filter(a -> Path.extension(a) == "xml")) Path.withoutExtension(Path.withoutDirectory(c))
+	];
 
 	public static var instance(get, never):CharacterEditor;
 
@@ -134,6 +138,19 @@ class CharacterEditor extends UIState {
 						label: translate("edit.redo"),
 						keybinds: [[CONTROL, Y], [CONTROL, SHIFT, Z]],
 						onSelect: _edit_redo
+					},
+					null,
+					{
+						label: translate("edit.dadPosChar"),
+						childs: preparePosCharList(Options.dadStagePosChar, "dad")
+					},
+					{
+						label: translate("edit.bfPosChar"),
+						childs: preparePosCharList(Options.bfStagePosChar, "boyfriend")
+					},
+					{
+						label: translate("edit.gfPosChar"),
+						childs: preparePosCharList(Options.gfStagePosChar, "girlfriend")
 					},
 					null,
 					{
@@ -336,9 +353,9 @@ class CharacterEditor extends UIState {
 		add(uiGroup);
 
 		charShader = FunkinShader.fromFile('engine/characterPosGuide');
-		dad = new Character(0, 0, Flags.DEFAULT_OPPONENT, false, true, true);
-		gf = new Character(0, 0, Flags.DEFAULT_GIRLFRIEND, false, true, true);
-		boyfriend = new Character(0, 0, Flags.DEFAULT_CHARACTER, true, true, true);
+		dad = new Character(0, 0, Options.dadStagePosChar, false, true, true);
+		gf = new Character(0, 0, Options.gfStagePosChar, false, true, true);
+		boyfriend = new Character(0, 0, Options.bfStagePosChar, true, true, true);
 		for (i in [dad, boyfriend, gf]) {
 			i.cameras = [charCamera];
 			i.shader = charShader;
@@ -732,6 +749,69 @@ class CharacterEditor extends UIState {
 		characterAnimsWindow.animButtons.get(characterFakeAnim).changeOffset(
 			FlxMath.roundDecimal(x, 2), FlxMath.roundDecimal(y, 2)
 		);
+	}
+
+	function preparePosCharList(name:String, targetPos:String):Array<UIContextMenuOption> {
+		var newChilds:Array<UIContextMenuOption> = [];
+
+		var posCharText = TU.getRaw("characterEditor.edit.usePosChar");
+		for (c in stagePosCharsList)
+			newChilds.push({
+				label: posCharText.format([c]),
+				icon: (name == c) ? 1 : 0,
+				onSelect: (_) -> {
+					changeStagePosChar(c, targetPos);
+					for (option in newChilds) option.icon = 0;
+					var selectedIndex = stagePosCharsList.indexOf(c);
+					if (selectedIndex >= 0) newChilds[selectedIndex].icon = 1;
+				}
+			});
+
+		return newChilds;
+	}
+
+	function changeStagePosChar(newChar:String, targetPos:String) {
+		var stagePos:Character = switch (targetPos) {
+			case "dad": dad;
+			case "boyfriend": boyfriend;
+			case "girlfriend": gf;
+			default: throw 'Unknown stage character position "$targetPos"';
+		};
+
+		var newPos = new Character(0, 0, newChar, stagePos.isPlayer, true, true);
+		newPos.cameras = [charCamera];
+		newPos.shader = charShader;
+		newPos.color = FlxColor.interpolate(newPos.iconColor ?? -1, -1, 0.4);
+		newPos.useRenderTexture = true;
+		newPos.alpha = Options.characterPosGuideAlpha;
+
+		if (stage != null) {
+			var characterPosition = stage.characterPoses[targetPos];
+			characterPosition.revertCharacter(stagePos);
+			characterPosition.prepareCharacter(newPos, 0);
+		}
+		remove(stagePos);
+		stagePos.destroy();
+
+		if (stage != null)
+			insert(members.indexOf(stage.characterPoses[targetPos]), newPos);
+
+		switch (targetPos) {
+			case "dad":
+				dad = newPos;
+				Options.dadStagePosChar = newChar;
+
+			case "boyfriend":
+				boyfriend = newPos;
+				Options.bfStagePosChar = newChar;
+
+			case "girlfriend":
+				gf = newPos;
+				Options.gfStagePosChar = newChar;
+
+			default:
+				throw 'Unknown stage character position "$targetPos"';
+		}
 	}
 
 	function buildStagesUI() {
