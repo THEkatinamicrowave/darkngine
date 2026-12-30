@@ -6,7 +6,7 @@ class FunkinRatioScaleMode extends RatioScaleMode {
 	@:isVar public var width(get, set):Null<Int> = null;
 	@:isVar public var height(get, set):Null<Int> = null;
 
-	public override function updateGameSize(Width:Int, Height:Int):Void
+	override public function updateGameSize(Width:Int, Height:Int):Void
 	{
 		var ratio:Float = width / height;
 		var realRatio:Float = Width / Height;

@@ -3,7 +3,7 @@ package funkin.editors.extra;
 class AxisGizmo extends FlxObject {
 	var _worldPos:FlxPoint = FlxPoint.get();
 
-	public override function draw() {
+	override public function draw() {
 		super.draw();
 
 		for (camera in cameras) {
@@ -24,7 +24,7 @@ class AxisGizmo extends FlxObject {
 		}
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		_worldPos.put();
 	}

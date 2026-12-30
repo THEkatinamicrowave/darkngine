@@ -10,7 +10,7 @@ class WarningState extends MusicBeatState {
 
 	var transitioning:Bool = false;
 
-	public override function create() {
+	override public function create() {
 
 		titleAlphabet = new Alphabet(0, 0, "WARNING", true);
 		titleAlphabet.screenCenter(X);
@@ -37,7 +37,7 @@ class WarningState extends MusicBeatState {
 		DiscordUtil.call("onMenuLoaded", ["Beta Warning"]);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (controls.ACCEPT && transitioning) {

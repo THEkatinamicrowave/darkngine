@@ -88,7 +88,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of the cached BitmapData
 		@return	The cached BitmapData instance
 	**/
-	public override function getBitmapData(id:String):BitmapData
+	override public function getBitmapData(id:String):BitmapData
 		return promote(bitmapData, bitmapData2, id);
 
 	/**
@@ -97,7 +97,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of the cached Font
 		@return	The cached Font instance
 	**/
-	public override function getFont(id:String):Font
+	override public function getFont(id:String):Font
 		return promote(font, font2, id);
 
 	/**
@@ -106,7 +106,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of the cached Sound
 		@return	The cached Sound instance
 	**/
-	public override function getSound(id:String):Sound
+	override public function getSound(id:String):Sound
 		return promote(sound, sound2, id);
 
 	/**
@@ -115,7 +115,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of a BitmapData asset
 		@return	Whether the object has been cached
 	**/
-	public override function hasBitmapData(id:String):Bool
+	override public function hasBitmapData(id:String):Bool
 		return bitmapData.exists(id) || bitmapData2.exists(id);
 
 	/**
@@ -124,7 +124,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of a Font asset
 		@return	Whether the object has been cached
 	**/
-	public override function hasFont(id:String):Bool
+	override public function hasFont(id:String):Bool
 		return font.exists(id) || font2.exists(id);
 
 	/**
@@ -133,7 +133,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of a Sound asset
 		@return	Whether the object has been cached
 	**/
-	public override function hasSound(id:String):Bool
+	override public function hasSound(id:String):Bool
 		return sound.exists(id) || sound2.exists(id);
 
 	/**
@@ -142,7 +142,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of a BitmapData asset
 		@return	`true` if the asset was removed, `false` if it was not in the cache
 	**/
-	public override function removeBitmapData(id:String):Bool {
+	override public function removeBitmapData(id:String):Bool {
 		#if lime
 		LimeAssets.cache.image.remove(id);
 		#end
@@ -155,7 +155,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of a Font asset
 		@return	`true` if the asset was removed, `false` if it was not in the cache
 	**/
-	public override function removeFont(id:String):Bool {
+	override public function removeFont(id:String):Bool {
 		#if lime
 		LimeAssets.cache.font.remove(id);
 		#end
@@ -168,7 +168,7 @@ class FunkinCache extends AssetCache {
 		@param	id	The ID of a Sound asset
 		@return	`true` if the asset was removed, `false` if it was not in the cache
 	**/
-	public override function removeSound(id:String):Bool {
+	override public function removeSound(id:String):Bool {
 		#if lime
 		LimeAssets.cache.audio.remove(id);
 		#end

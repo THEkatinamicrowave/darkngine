@@ -76,29 +76,6 @@ class HealthIcon extends FunkinSprite
 
 	private var _iconAnimData:IconAnimData;
 
-	/**
-	 * Helper for HScript who can't make maps
-	 *
-	 * THIS IS DEPRECATED AND WILL BE REMOVED IN THE FUTURE
-	 *
-	 * Please set the healthSteps directly in the script instead, hscript does support maps
-	 *
-	 * @param steps Something like this: `[[0, 1], [20, 0]]` or `[[0, "losing"], [20, "neutral"]]` for animated icons
-	 */
-	@:dox(hide) @:noCompletion @:deprecated("use healthSteps instead")
-	public function setHealthSteps(steps:Array<Array<OneOfTwo<String, Int>>>):Void { // helper for hscript that can't do maps
-		if (steps == null) return;
-		healthSteps = [];
-		for (s in steps)
-			if (s.length > 1)
-				healthSteps[s[0]] = s[1];
-
-		if (Lambda.count(healthSteps) <= 0) healthSteps = [
-			0 => (this.animated ? "losing" : 1), // losing icon
-			20 => (this.animated ? "neutral" : 0), // normal icon
-		];
-	}
-
 	public function new(?char:String, isPlayer:Bool = false)
 	{
 		super();

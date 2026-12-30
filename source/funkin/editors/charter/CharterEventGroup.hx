@@ -11,7 +11,7 @@ class CharterEventGroup extends FlxTypedGroup<CharterEvent> {
 	public var autoSort:Bool = true;
 	var __lastSort:Int = 0;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		if (!CharterEventGroup.stopThisFuckingShitDudeIstg) filterEvents();
 		if (autoSort && members.length != __lastSort)
@@ -20,12 +20,12 @@ class CharterEventGroup extends FlxTypedGroup<CharterEvent> {
 		eventsRowText.y = FlxMath.lerp(eventsRowText.y, -40 + (members[0] != null ? Math.min(members[0].y, 0) : 0), 1/10);
 	}
 
-	public override function remove(v:CharterEvent, force:Bool = true):CharterEvent {
+	override public function remove(v:CharterEvent, force:Bool = true):CharterEvent {
 		v.ID = -1;
 		return super.remove(v, force);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		for (event in members) {
 			event.eventsBackdrop = eventsBackdrop;
 			event.snappedToGrid = true;

@@ -57,7 +57,7 @@ class AlphabetEditor extends UIState {
 	public var defaultTmr:Float = 0.0;
 	public var charsForDefault:Array<Array<String>> = [];
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		WindowUtils.suffix = " (" + translate("name") + ")";
@@ -314,7 +314,7 @@ class AlphabetEditor extends UIState {
 	}
 
 	var lastChar:String = "";
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (glyphChar.label.text != lastChar) {

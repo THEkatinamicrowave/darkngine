@@ -174,7 +174,7 @@ class MainMenuState extends MusicBeatState
 		}
 	}
 
-	public override function switchTo(nextState:FlxState):Bool {
+	override public function switchTo(nextState:FlxState):Bool {
 		try {
 			menuItems.forEach(function(spr:FlxSprite) {
 				FlxTween.tween(spr, {alpha: 0}, 0.5, {ease: FlxEase.quintOut});

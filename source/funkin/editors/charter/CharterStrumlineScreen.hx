@@ -45,7 +45,7 @@ class CharterStrumlineScreen extends UISubstateWindow {
 		if (onSave != null) this.onSave = onSave;
 	}
 
-	public override function create() {
+	override public function create() {
 		var creatingStrumLine:Bool = strumLine == null;
 
 		if (creatingStrumLine)
@@ -246,7 +246,7 @@ class CharterStrumlineScreen extends UISubstateWindow {
 		FlxG.cameras.remove(strumLineCam);
 	}
 
-	public override function onResize(width:Int, height:Int) {
+	override public function onResize(width:Int, height:Int) {
 		super.onResize(width, height);
 		if (!UIState.resolutionAware) return;
 

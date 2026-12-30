@@ -26,7 +26,7 @@ class PropertyButton extends UIButton {
 		updatePos();
 	}
 
-	public override function update(elapsed) {
+	override public function update(elapsed) {
 		super.update(elapsed);
 		updatePos();
 	}

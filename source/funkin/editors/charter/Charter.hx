@@ -130,7 +130,7 @@ class Charter extends UIState {
 		}
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		WindowUtils.suffix = " (" + TU.translate("editor.chart.name") + ")";
@@ -875,7 +875,7 @@ class Charter extends UIState {
 		}
 	}
 
-	public override function beatHit(curBeat:Int) {
+	override public function beatHit(curBeat:Int) {
 		super.beatHit(curBeat);
 		if (FlxG.sound.music.playing) {
 			if (Options.charterMetronomeEnabled)
@@ -1473,7 +1473,7 @@ class Charter extends UIState {
 			+ '\n' + SONGPOSINFO_TIMESIGNATURE.format({ugly[0]=Conductor.beatsPerMeasure;ugly[1]=Conductor.denominator;ugly;});
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		if (Options.charterRainbowWaveforms) {
 			__timer += elapsed/8;
 			for (shader in waveformHandler.waveShaders) {
@@ -1634,7 +1634,7 @@ class Charter extends UIState {
 		strumlineLockButton.text.visible = strumlineLockButton.button.selectable = strumlineLockButton.button.visible = strumLines.members.length > 0;
 	}
 
-	public override function onResize(width:Int, height:Int) {
+	override public function onResize(width:Int, height:Int) {
 		super.onResize(width, height);
 		if (!UIState.resolutionAware) return;
 

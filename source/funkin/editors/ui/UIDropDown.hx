@@ -73,7 +73,7 @@ class UIDropDown extends UISliceSprite {
 		}
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		var opened = curMenu.contextMenuOpened();
 		framesOffset = (opened || (hovered && FlxG.mouse.pressed)) ? 18 : (hovered ? 9 : 0);
 		if (FlxG.mouse.justReleased && (hovered || dropButton.hovered) && !opened)

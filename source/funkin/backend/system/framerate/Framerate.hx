@@ -115,7 +115,7 @@ class Framerate extends Sprite {
 	var lastBoundsWidth:Float = 0;
 	var lastBoundsHeight:Float = 0;
 	var refreshTimer:Int = 0;
-	public override function __enterFrame(t:Float) {
+	override public function __enterFrame(t:Float) {
 		final targetAlpha:Float = debugMode > 0 ? 1 : 0;
 		alpha = Math.abs(alpha - targetAlpha) < 0.005 ? targetAlpha : CoolUtil.fpsLerp(alpha, targetAlpha, 0.5);
 

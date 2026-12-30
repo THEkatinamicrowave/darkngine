@@ -208,7 +208,7 @@ class SystemInfo extends FramerateCategory {
 		visible = Options.fpsCounterSystem;
 	}
 
-	public override function __enterFrame(t:Float) {
+	override public function __enterFrame(t:Float) {
 		if (alpha <= 0.05 || !visible) return;
 
 		var buf = new StringBuf();

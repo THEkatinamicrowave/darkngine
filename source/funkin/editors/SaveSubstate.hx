@@ -26,7 +26,7 @@ class SaveSubstate extends MusicBeatSubstate {
 			this.options = options;
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		#if lime_funkin
@@ -46,7 +46,7 @@ class SaveSubstate extends MusicBeatSubstate {
 		#end
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		parent.persistentUpdate = false;
 	}

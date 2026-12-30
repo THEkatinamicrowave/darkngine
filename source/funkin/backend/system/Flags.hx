@@ -37,19 +37,6 @@ class Flags {
 
 	public static var MOD_ICONS:Array<String> = ["icon16", "icon24", "icon32", "icon"];
 
-	// DEPRECATED (Remove these later probably 8 API VERSION)
-	@:lazy public static var MOD_ICON64:Null<String> = null;
-	@:lazy public static var MOD_ICON32:Null<String> = null;
-	@:lazy public static var MOD_ICON24:Null<String> = null;
-	@:lazy public static var MOD_ICON16:Null<String> = null;
-	@:lazy public static var MOD_ICON:Null<String> = null;
-
-	public static var MOD_DISCORD_CLIENT_ID:String = "";
-	public static var MOD_DISCORD_LOGO_KEY:String = "";
-	public static var MOD_DISCORD_LOGO_TEXT:String = "";
-
-	public static var MOD_REDIRECT_STATES:Map<String, String> = [];
-
 	// -- Codename's Default Flags --
 	@:lazy public static var SAVE_PATH:String = haxe.macro.Compiler.getDefine("SAVE_PATH");
 	@:lazy public static var SAVE_NAME:String = haxe.macro.Compiler.getDefine("SAVE_NAME");
@@ -100,11 +87,6 @@ class Flags {
 	public static var SOUND_EXTS:Array<String> = [#if web "mp3", "ogg", #else "ogg", "mp3", #end "flac", "opus", "wav"];
 	public static var VIDEO_EXTS:Array<String> = ["mp4", "webm", "mkv", "mov"]; // is there any more? // yes frakits
 	public static var IMAGE_EXTS:Array<String> = ["png", "jpg", "jpeg", "bmp", "svg", "gif", "webp"];
-
-	// DEPRECATED (Remove these later probably 5 API VERSION)
-	@:lazy public static var SOUND_EXT:Null<String> = null;
-	@:lazy public static var VIDEO_EXT:Null<String> = null;
-	@:lazy public static var IMAGE_EXT:Null<String> = null;
 
 	public static var DEFAULT_DISCORD_LOGO_KEY:String = "icon";
 	public static var DEFAULT_DISCORD_CLIENT_ID:String = "1383853614589673472";

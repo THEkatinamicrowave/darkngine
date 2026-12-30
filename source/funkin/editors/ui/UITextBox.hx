@@ -67,7 +67,7 @@ class UITextBox extends UISliceSprite implements IUIFocusable {
 	var __lastCaretActivityMs:Float = -1000;
 	inline function __stampCaretActivity() __lastCaretActivityMs = FlxG.game.ticks;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		final overBar = scrollBar != null && scrollBar.visible && (scrollBar.hovered || scrollBar.thumb.hovered || scrollBar.isScrolling); //ok
 		if (overBar && focused) UIState.state.dragFocus = this;
 

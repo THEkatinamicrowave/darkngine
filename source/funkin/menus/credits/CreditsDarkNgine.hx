@@ -46,7 +46,7 @@ class CreditsDarkNgine extends funkin.options.TreeMenuScreen {
 		});
 	}
 
-	public override function updateMenuDesc(?txt:String) {
+	override public function updateMenuDesc(?txt:String) {
 		if (!_canReset) return;
 		super.updateMenuDesc(txt);
 		updateMarkup();

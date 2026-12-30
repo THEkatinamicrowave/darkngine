@@ -10,7 +10,7 @@ class CharacterGizmos extends FlxSprite {
 	public var boxGizmo:Bool = true;
 	public var cameraGizmo:Bool = true;
 
-	public override function draw() {
+	override public function draw() {
 		super.draw();
 
 		if (character == null) return;

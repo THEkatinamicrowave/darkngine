@@ -202,7 +202,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 	 * Whenever the character should dance on beat or not.
 	 */
 	public var danceOnBeat:Bool = true;
-	public override function beatHit(curBeat:Int) {
+	override public function beatHit(curBeat:Int) {
 		scripts.callOne("beatHit", curBeat);
 
 		if (skipNegativeBeats && curBeat < 0) return;
@@ -210,16 +210,16 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 			tryDance();
 	}
 
-	public override function measureHit(curMeasure:Int) {
+	override public function measureHit(curMeasure:Int) {
 		scripts.callOne("measureHit", curMeasure);
 	}
 
-	public override function stepHit(curStep:Int) {
+	override public function stepHit(curStep:Int) {
 		scripts.callOne("stepHit", curStep);
 	}
 
 	@:noCompletion var __reverseDrawProcedure:Bool = false;
-	public override function getScreenBounds(?newRect:FlxRect, ?camera:FlxCamera):FlxRect {
+	override public function getScreenBounds(?newRect:FlxRect, ?camera:FlxCamera):FlxRect {
 		if (isFlippedOffsets()) {
 			flipX = !flipX;
 			scale.x *= -1;
@@ -231,7 +231,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 		return super.getScreenBounds(newRect, camera);
 	}
 
-	public override function isOnScreen(?camera:FlxCamera):Bool {
+	override public function isOnScreen(?camera:FlxCamera):Bool {
 		if (debugMode) return true;
 		return super.isOnScreen(camera);
 	}
@@ -268,7 +268,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 	}
 
 	public var ghostDraw:Bool = false;
-	public override function draw() {
+	override public function draw() {
 		var e = EventManager.get(DrawEvent).recycle();
 		scripts.event("draw", e);
 
@@ -303,7 +303,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 		playAnim(event.animName, event.force, event.context, event.reversed, event.frame);
 	}
 
-	public override function playAnim(AnimName:String, ?Force:Bool, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
+	override public function playAnim(AnimName:String, ?Force:Bool, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
 		var event = EventManager.get(PlayAnimEvent).recycle(AnimName, Force, Reversed, Frame, Context);
 		scripts.event("onPlayAnim", event);
 		if (event.cancelled) return;
@@ -330,7 +330,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 		return __getCameraPositionInto(new FlxPoint());
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		if (scripts != null) {
 			scripts.call('destroy');
 			scripts.destroy();

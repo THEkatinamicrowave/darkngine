@@ -36,7 +36,7 @@ class GithubUserIcon extends FlxSprite
 	private var user:CreditsGitHubContributor;
 	private var size:Int;
 
-	public override function new(user:CreditsGitHubContributor, size:Int = 96, waitUntilLoad:Float = 0.25) {
+	override public function new(user:CreditsGitHubContributor, size:Int = 96, waitUntilLoad:Float = 0.25) {
 		this.user = user;
 		this.size = size;
 		this.waitUntilLoad = waitUntilLoad;

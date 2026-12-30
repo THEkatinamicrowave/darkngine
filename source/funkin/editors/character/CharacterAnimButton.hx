@@ -216,7 +216,7 @@ class CharacterAnimButton extends UIButton {
 		}
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		bHeight = closed ? 52 : 208;
 
 		for (button in foldableButtons)
@@ -415,7 +415,7 @@ class CharacterAnimButton extends UIButton {
 		}
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updateButtonsPos();
 		super.draw();
 

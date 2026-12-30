@@ -68,7 +68,7 @@ class KeybindSetting extends FlxTypedSpriteGroup<FlxSprite> {
 		setPosition(x, y);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		bind1.alpha = (p2Selected ? 0.2 : 1) / alpha;
 		bind2.alpha = (p2Selected ? 1 : 0.2) / alpha;

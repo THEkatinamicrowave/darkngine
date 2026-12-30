@@ -8,7 +8,7 @@ class ConductorInfo extends FramerateCategory {
 		visible = Options.fpsCounterConductor;
 	}
 
-	public override function __enterFrame(t:Float) {
+	override public function __enterFrame(t:Float) {
 		if (alpha <= 0.05 || !visible) return;
 
 		var buf = new StringBuf();

@@ -25,7 +25,7 @@ class CharterStrumLineGroup extends FlxTypedGroup<CharterStrumline> {
 
 	var __mousePos:FlxPoint = new FlxPoint();
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		FlxG.mouse.getWorldPosition(cameras[0], __mousePos);
 		for (strumLine in members) {
 			if (strumLine == null) continue;

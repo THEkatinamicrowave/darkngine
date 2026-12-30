@@ -38,7 +38,7 @@ class UIState extends MusicBeatState {
 
 	static var __point:FlxPoint = new FlxPoint();
 
-	public override function create() {
+	override public function create() {
 		__rect = new FlxRect();
 		__mousePos = FlxPoint.get();
 		super.create();
@@ -98,7 +98,7 @@ class UIState extends MusicBeatState {
 		}
 	}
 
-	public override function tryUpdate(elapsed:Float) {
+	override public function tryUpdate(elapsed:Float) {
 		FlxG.mouse.getViewPosition(FlxG.camera, __mousePos);
 
 		super.tryUpdate(elapsed);
@@ -128,7 +128,7 @@ class UIState extends MusicBeatState {
 		hoveredSprite = null;
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		if (resolutionAware) {
 			resolutionAware = false;
 

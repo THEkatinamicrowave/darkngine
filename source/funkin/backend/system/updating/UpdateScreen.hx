@@ -43,7 +43,7 @@ class UpdateScreen extends MusicBeatState {
 		return value;
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		progressBar = new FlxBar(0, FlxG.height - 75, LEFT_TO_RIGHT, FlxG.width, 75);
@@ -85,7 +85,7 @@ class UpdateScreen extends MusicBeatState {
 	}
 
 	private var bfRect:FlxRect = FlxRect.get();
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		elapsedTime += elapsed;

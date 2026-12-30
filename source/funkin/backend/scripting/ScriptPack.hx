@@ -19,7 +19,7 @@ class ScriptPack extends Script {
 	/**
 	 * Loads all scripts in the pack.
 	**/
-	public override function load() {
+	override public function load() {
 		for (e in scripts) {
 			e.load();
 		}
@@ -84,7 +84,7 @@ class ScriptPack extends Script {
 	 * @param func Function to call
 	 * @param parameters Parameters to pass to the function
 	**/
-	public override function call(func:String, ?parameters:Array<Dynamic>):Dynamic {
+	override public function call(func:String, ?parameters:Array<Dynamic>):Dynamic {
 		for (e in scripts)
 			if (e.active)
 				e.call(func, parameters);
@@ -97,7 +97,7 @@ class ScriptPack extends Script {
 	 * @param func Function to call
 	 * @param arg Argument to pass to the function
 	**/
-	public override function callOne(func:String, arg:Dynamic):Dynamic {
+	override public function callOne(func:String, arg:Dynamic):Dynamic {
 		for (e in scripts) {
 			if (!e.active) continue;
 			_ONE_ARG[0] = arg;
@@ -127,7 +127,7 @@ class ScriptPack extends Script {
 	 * Gets the first script that has a variable with a specific name.
 	 * @param val Name of the variable
 	**/
-	public override function get(val:String):Dynamic {
+	override public function get(val:String):Dynamic {
 		for (e in scripts) {
 			var v = e.get(val);
 			if (v != null) return v;
@@ -138,21 +138,21 @@ class ScriptPack extends Script {
 	/**
 	 * Reloads all scripts in the pack.
 	**/
-	public override function reload() {
+	override public function reload() {
 		for (e in scripts) e.reload();
 	}
 
 	/**
 	 * Sets a variable in every script.
 	**/
-	public override function set(val:String, value:Dynamic) {
+	override public function set(val:String, value:Dynamic) {
 		for (e in scripts) e.set(val, value);
 	}
 
 	/**
 	 * Sets the parent/this of every script in the pack.
 	 */
-	public override function setParent(parent:Dynamic) {
+	override public function setParent(parent:Dynamic) {
 		this.parent = parent;
 		for (e in scripts) e.setParent(parent);
 	}
@@ -160,12 +160,12 @@ class ScriptPack extends Script {
 	/**
 	 * Destroys all scripts in the pack.
 	**/
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		for (e in scripts) e.destroy();
 	}
 
-	@:dox(hide) public override function onCreate(path:String) {}
+	@:dox(hide) override public function onCreate(path:String) {}
 
 	/**
 	 * Adds a script to the pack, and sets the parent/this of the script.

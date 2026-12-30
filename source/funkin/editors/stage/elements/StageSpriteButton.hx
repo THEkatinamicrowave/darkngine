@@ -19,16 +19,16 @@ class StageSpriteButton extends StageElementButton {
 		updateInfo();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 
-	public override function updateInfo() {
+	override public function updateInfo() {
 		sprite.visible = !isHidden;
 		super.updateInfo();
 	}
 
-	public override function getSprite():FunkinSprite {
+	override public function getSprite():FunkinSprite {
 		return sprite;
 	}
 
@@ -90,16 +90,16 @@ class StageSpriteButton extends StageElementButton {
 		];
 	}
 
-	public override function onSelect() {
+	override public function onSelect() {
 		StageEditor.instance.selectSprite(sprite);
 	}
 
-	public override function onVisiblityToggle() {
+	override public function onVisiblityToggle() {
 		isHidden = !isHidden;
 		updateInfo();
 	}
 
-	public override function onEdit() {
+	override public function onEdit() {
 		if (!FlxG.keys.pressed.SHIFT) {
 			FlxG.state.openSubState(new StageSpriteEditScreen(this));
 		} else {
@@ -107,7 +107,7 @@ class StageSpriteButton extends StageElementButton {
 		}
 	}
 
-	public override function onDelete() {
+	override public function onDelete() {
 		sprite.destroy();
 		xml.x.parent.removeChild(xml.x);
 		StageEditor.instance.stage.stageSprites.remove(sprite.name);
@@ -115,15 +115,15 @@ class StageSpriteButton extends StageElementButton {
 		StageEditor.instance.stageSpritesWindow.remove(this);
 	}
 
-	public override function getName():String {
+	override public function getName():String {
 		return xml.att.name;
 	}
 
-	public override function getPos():FlxPoint {
+	override public function getPos():FlxPoint {
 		return FlxPoint.get(sprite.x, sprite.y);
 	}
 
-	public override function updatePos() {
+	override public function updatePos() {
 		super.updatePos();
 	}
 }
@@ -156,17 +156,17 @@ class StageSpriteEditScreen extends UISoftcodedWindow {
 		]);
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 	}
 
-	public override function saveData() {
+	override public function saveData() {
 		isSaving = true;
 		super.saveData();
 		button.updateInfo();
 	}
 
-	public override function close() {
+	override public function close() {
 		if (!isSaving && newSprite) {
 			button.onDelete();
 			trace("deleting sprite");

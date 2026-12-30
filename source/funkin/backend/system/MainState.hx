@@ -26,7 +26,7 @@ typedef AddonInfo = {
  */
 class MainState extends FlxState {
 	public static var initiated:Bool = false;
-	public override function create() {
+	override public function create() {
 		super.create();
 		if (!initiated) Main.loadGameSettings();
 

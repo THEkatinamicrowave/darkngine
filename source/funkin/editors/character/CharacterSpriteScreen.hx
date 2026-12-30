@@ -23,7 +23,7 @@ class CharacterSpriteScreen extends UISubstateWindow {
 		if (onSave != null) this.onSave = onSave;
 	}
 
-	public override function create() {
+	override public function create() {
 		winTitle = translate("win-title");
 		winWidth = 660; winHeight = 520;
 

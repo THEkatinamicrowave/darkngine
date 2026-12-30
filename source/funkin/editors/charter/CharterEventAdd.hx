@@ -25,7 +25,7 @@ class CharterEventAdd extends UISliceSprite {
 		cursor = CLICK;
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 		if (FlxG.mouse.justReleased && FlxG.state.subState == null) {
 			if (curCharterEvent != null)
@@ -46,7 +46,7 @@ class CharterEventAdd extends UISliceSprite {
 		}
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (FlxG.state.subState != null) return;

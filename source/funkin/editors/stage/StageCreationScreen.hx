@@ -23,7 +23,7 @@ class StageCreationScreen extends UISubstateWindow {
 	inline function translate(id:String, ?args:Array<Dynamic>)
 		return TU.translate("stageCreationScreen." + id, args);
 
-	public override function create() {
+	override public function create() {
 		winTitle = translate("win-title");
 
 		winWidth = 748 - 32 + 40;

@@ -255,7 +255,7 @@ class StrNameLabel {
 class ZipReader extends Reader {
 	public var files:List<Entry>;
 
-	public override function read() {
+	override public function read() {
 		if (files != null) return files;
 		try {
 			var files = super.read();

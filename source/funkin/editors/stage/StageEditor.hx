@@ -81,7 +81,7 @@ class StageEditor extends UIState {
 		if (stage != null) __stage = stage;
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		WindowUtils.suffix = " (" + TU.translate("editor.stage.name") + ")";
@@ -424,7 +424,7 @@ class StageEditor extends UIState {
 	private var movedTillRel:FlxPoint = FlxPoint.get(0,0);
 	private var nextScroll:FlxPoint = FlxPoint.get(0,0);
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (true) {

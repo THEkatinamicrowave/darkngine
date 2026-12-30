@@ -49,12 +49,12 @@ class DialogueCutscene extends ScriptedCutscene {
 		cutscene = this;
 	}
 
-	public override function onErrorScriptLoading() {
+	override public function onErrorScriptLoading() {
 		//Logs.warn('Could not find script for dialogue cutscene at "${scriptPath}"');  // Too many warnings honestly, stawp  - Nex
 	}
 
 	var parentDisabler:FunkinParentDisabler;
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		add(parentDisabler = new FunkinParentDisabler());  // MESS WITH THIS IN SCRIPTS TO RESUME PLAYSTATE'S TWEENS!!  - Nex
@@ -127,11 +127,11 @@ class DialogueCutscene extends ScriptedCutscene {
 		dialogueScript.call("postCreate");
 	}
 
-	public override function pauseCheck():Bool {
+	override public function pauseCheck():Bool {
 		return super.pauseCheck() && !controls.ACCEPT;  // Avoids next() and pause() being called at the same time  - Nex
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		if (controls.ACCEPT) {
 			if (dialogueBox.dialogueEnded) next();
@@ -188,7 +188,7 @@ class DialogueCutscene extends ScriptedCutscene {
 		dialogueScript.call("postNext", [event]);
 	}
 
-	public override function close() {
+	override public function close() {
 		var event = new CancellableEvent();
 		for (c in charMap) c.dialogueCharScript.call("close", [event]);
 		if (dialogueBox != null) dialogueBox.dialogueBoxScript.call("close", [event]);
@@ -198,7 +198,7 @@ class DialogueCutscene extends ScriptedCutscene {
 		super.close();
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		if (curMusic != null && !curMusic.persist) curMusic.destroy();
 
 		super.destroy();

@@ -105,7 +105,7 @@ class UIButtonList<T:UIButton> extends UIWindow {
 		addIcon.y = addButton.y + addButton.bHeight / 2 - addIcon.height / 2;
 	}
 	var nextscrollY:Float = 0;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		updateButtonsPos(elapsed);
 		dragging = Math.abs(curMovingInterval) > addButton.bHeight / 2;
 

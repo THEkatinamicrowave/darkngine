@@ -71,12 +71,12 @@ class UIFileExplorer extends UISliceSprite {
 		deleteIcon.follow(deleteButton, ((bHeight - 16)/2) - 8, ((bHeight - 16)/2) - 8);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updateButtonsPos();
 		super.draw();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		alpha = selectable ? 1 : 0.4;

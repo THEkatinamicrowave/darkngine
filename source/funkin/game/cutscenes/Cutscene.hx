@@ -32,7 +32,7 @@ class Cutscene extends MusicBeatSubstate {
 		skippable = canSkip;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		if (pauseCheck()) pauseCutscene();
 	}
@@ -50,7 +50,7 @@ class Cutscene extends MusicBeatSubstate {
 		openSubState(new PauseSubState(pauseItems, selectPauseOption));
 	}
 
-	public override function closeSubState() {
+	override public function closeSubState() {
 		if (paused) {
 			game.persistentUpdate = _before[0];
 			game.persistentDraw = _before[1];
@@ -74,7 +74,7 @@ class Cutscene extends MusicBeatSubstate {
 		return true;
 	}
 
-	public override function close() {
+	override public function close() {
 		canOpenCustomTransition = false;
 		__callback();
 		super.close();

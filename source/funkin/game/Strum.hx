@@ -135,13 +135,13 @@ class Strum extends FunkinSprite {
 		return angle;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		if (cpu && getAnimName() == "confirm" && lastHit + (Conductor.crochet * 0.5) < Conductor.songPosition)
 			playAnim("static");
 	}
 
-	public override function draw() {
+	override public function draw() {
 		var cams = cameras;
 		var len = cams.length;
 		if (lastDrawCameras.length != len)
@@ -151,9 +151,6 @@ class Strum extends FunkinSprite {
 
 		super.draw();
 	}
-
-	@:noCompletion public static inline final PIX180:Float = 565.4866776461628; // 180 * Math.PI
-	@:noCompletion public static final N_WIDTHDIV2:Float = Note.swagWidth / 2; // DEPRECATED
 
 	static var __lastStrumW:Float = Math.NaN;
 	static var __lastStrumH:Float = Math.NaN;

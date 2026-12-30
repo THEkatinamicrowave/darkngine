@@ -43,7 +43,7 @@ class FramerateCategory extends Sprite {
 		for (label in [this.title, this.text]) label.defaultTextFormat = new TextFormat(Framerate.fontName, label == this.title ? 18 : 12, -1);
 	}
 
-	public override function __enterFrame(t:Float) {
+	override public function __enterFrame(t:Float) {
 		if (alpha <= 0.05 || !visible) return;
 		super.__enterFrame(t);
 

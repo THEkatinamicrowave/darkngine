@@ -42,7 +42,7 @@ class UISprite extends FlxSprite {
 		return b;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		hovered = false;
 		pressed = false;
 		hoveredByChild = false;
@@ -63,7 +63,7 @@ class UISprite extends FlxSprite {
 		}
 	}
 
-	public override function draw() {
+	override public function draw() {
 		drawSuper();
 		drawMembers();
 	}
@@ -86,7 +86,7 @@ class UISprite extends FlxSprite {
 		}
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		members = FlxDestroyUtil.destroyArray(members);
 	}

@@ -594,10 +594,6 @@ final class Conductor
 		return index < 1 ? time / (15000 / getTimeInBPM(time)) : getTimeWithBPMInSteps(time, index, getTimeWithIndexInBPM(time, index));
 	}
 
-	@:noCompletion
-	@:haxe.warning("-WDeprecated")
-	public static inline function getStepForTime(time:Float):Float return getTimeInSteps(time);
-
 	public static function getStepsWithBPMInTime(stepTime:Float, index:Int, bpm:Float):Float {
 		var bpmChange = bpmChangeMap[index];
 		if (bpmChange.continuous && stepTime > bpmChange.stepTime && index > 0) {
@@ -642,10 +638,6 @@ final class Conductor
 		var index = getStepsInChangeIndex(stepTime, from);
 		return index < 1 ? stepTime * (15000 / bpmChangeMap[index].bpm) : getStepsWithBPMInTime(stepTime, index, getStepsWithIndexInBPM(stepTime, index));
 	}
-
-	@:noCompletion
-	@:haxe.warning("-WDeprecated")
-	public static inline function getTimeForStep(steps:Float):Float return getStepsInTime(steps);
 
 	public static inline function getMeasureLength()
 		return stepsPerBeat * beatsPerMeasure;

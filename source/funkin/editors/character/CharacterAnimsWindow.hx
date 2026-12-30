@@ -61,7 +61,7 @@ class CharacterAnimsWindow extends UIButtonList<CharacterAnimButton> {
 
 	public var ghosts:Array<String> = [];
 	var __movingAnimOldOrder:Int = -1;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		var __oldMoving:CharacterAnimButton = curMoving;
 		super.update(elapsed);
 

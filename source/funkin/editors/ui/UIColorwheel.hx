@@ -139,7 +139,7 @@ class UIColorwheel extends UISliceSprite {
 
 	// Skibidi
 	var selectedSprite = null;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		var mousePos = FlxG.mouse.getViewPosition(__lastDrawCameras[0], FlxPoint.get());
 		if (hovered && FlxG.mouse.justPressed) {
 			for (sprite in [colorPicker, colorSlider]) {
@@ -185,7 +185,7 @@ class UIColorWheelSelector extends FlxTypedGroup<FlxSprite> {
 		colorCircle.colorTransform.color = curColor;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		colorCircle.setPosition(selector.x + 2, selector.y + 2);

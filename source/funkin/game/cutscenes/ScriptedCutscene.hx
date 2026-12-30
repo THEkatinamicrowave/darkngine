@@ -25,7 +25,7 @@ class ScriptedCutscene extends Cutscene {
 		script.load();
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 		script.call("create");
 
@@ -38,64 +38,64 @@ class ScriptedCutscene extends Cutscene {
 		close();
 	}
 
-	public override function pauseCheck():Bool
+	override public function pauseCheck():Bool
 	{
 		var shouldClose = super.pauseCheck();
 		script.call("pauseCheck", [shouldClose]);
 		return shouldClose;
 	}
 
-	public override function update(elapsed:Float)
+	override public function update(elapsed:Float)
 	{
 		script.call("update", [elapsed]);
 		super.update(elapsed);
 		script.call("postUpdate", [elapsed]);
 	}
 
-	public override function pauseCutscene()
+	override public function pauseCutscene()
 	{
 		var event = new CancellableEvent();
 		script.call("pauseCutscene", [event]);
 		if (!event.cancelled) super.pauseCutscene();
 	}
 
-	public override function onSkipCutscene(event:NameEvent)
+	override public function onSkipCutscene(event:NameEvent)
 	{
 		script.call("onSkipCutscene", [event]);
 		if (!event.cancelled) super.onSkipCutscene(event);
 	}
 
-	public override function onRestartCutscene(event:NameEvent)
+	override public function onRestartCutscene(event:NameEvent)
 	{
 		script.call("onRestartCutscene", [event]);
 		if (!event.cancelled) super.onRestartCutscene(event);
 	}
 
-	public override function onResumeCutscene(event:NameEvent)
+	override public function onResumeCutscene(event:NameEvent)
 	{
 		script.call("onResumeCutscene", [event]);
 		if (!event.cancelled) super.onResumeCutscene(event);
 	}
 
-	public override function measureHit(curMeasure:Int)
+	override public function measureHit(curMeasure:Int)
 	{
 		super.measureHit(curMeasure);
 		script.call("measureHit", [curMeasure]);
 	}
 
-	public override function beatHit(curBeat:Int)
+	override public function beatHit(curBeat:Int)
 	{
 		super.beatHit(curBeat);
 		script.call("beatHit", [curBeat]);
 	}
 
-	public override function stepHit(curStep:Int)
+	override public function stepHit(curStep:Int)
 	{
 		super.stepHit(curStep);
 		script.call("stepHit", [curStep]);
 	}
 
-	public override function openSubState(subState:FlxSubState)
+	override public function openSubState(subState:FlxSubState)
 	{
 		var event = EventManager.get(StateEvent).recycle(subState);
 		script.call(Flags.MOD_API_VERSION <= 1 ? "onSubstateClose" /*Remove this entirely*/ : "onOpenSubState", [event]);
@@ -103,7 +103,7 @@ class ScriptedCutscene extends Cutscene {
 			super.openSubState(event.substate is FlxSubState ? cast event.substate : subState);
 	}
 
-	public override function closeSubState()
+	override public function closeSubState()
 	{
 		var event = EventManager.get(StateEvent).recycle(subState);
 		script.call(Flags.MOD_API_VERSION <= 1 ? "onSubstateOpen" /*Remove this entirely*/ : "onCloseSubState", [event]);
@@ -111,7 +111,7 @@ class ScriptedCutscene extends Cutscene {
 			super.closeSubState();
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		script.call("destroy");
 		script.destroy();
 		super.destroy();

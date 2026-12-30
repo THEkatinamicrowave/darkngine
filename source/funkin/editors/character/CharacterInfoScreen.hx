@@ -49,7 +49,7 @@ class CharacterInfoScreen extends UISubstateWindow {
 	inline function translate(id:String, ?args:Array<Dynamic>)
 		return TU.translate("characterInfoScreen." + id, args);
 
-	public override function create() {
+	override public function create() {
 		winTitle = translate("win-title");
 		winWidth = 824; winHeight = 400;
 

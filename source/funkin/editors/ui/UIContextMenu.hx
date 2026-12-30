@@ -40,7 +40,7 @@ class UIContextMenu extends MusicBeatSubstate {
 		this.callback = callback;
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 		camera = contextCam = new FlxCamera();
 		contextCam.bgColor = 0;
@@ -118,7 +118,7 @@ class UIContextMenu extends MusicBeatSubstate {
 			closeWithParents();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		if (__oobDeletion && FlxG.mouse.justPressed && !bg.hoveredByChild && !hoveringAnyChildren())
 			closeWithParents();
 
@@ -140,7 +140,7 @@ class UIContextMenu extends MusicBeatSubstate {
 		}
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		FlxG.cameras.remove(contextCam);
 		if (UIState.state.curContextMenu == this)
@@ -334,7 +334,7 @@ class UIContextMenuOptionSpr extends UISliceSprite {
 		}
 	}
 
-	public override function draw() {
+	override public function draw() {
 		alpha = option.color == null ? (hovered ? 1 : 0) : 1;
 		if (option.color != null) color = hovered ? option.color.getLightened(.4) : option.color;
 
@@ -353,7 +353,7 @@ class UIContextMenuOptionSpr extends UISliceSprite {
 		super.draw();
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 
 		parent.lastHoveredOptionIndex = parent.contextMenuOptions.indexOf(this);
@@ -403,7 +403,7 @@ class UIContextMenuOptionIcon extends UISprite {
 		}
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 
 		if (FlxG.mouse.justReleased && option.onIconClick != null) {

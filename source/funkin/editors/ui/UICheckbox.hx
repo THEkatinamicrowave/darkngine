@@ -27,7 +27,7 @@ class UICheckbox extends UISprite {
 		cursor = CLICK;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		// ANIMATION HANDLING
 		animation.play(hovered && selectable ? (pressed ? "pressed" : "hover") : "normal");
 		this.alpha = field.alpha = selectable ? 1 : 0.4;
@@ -48,12 +48,12 @@ class UICheckbox extends UISprite {
 		field.follow(this, (small ? 14 : 20) + 5, 0);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updatePositions();
 		super.draw();
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 		if (FlxG.mouse.justReleased) {
 			// clicked
@@ -67,7 +67,7 @@ class UICheckbox extends UISprite {
 		}
 	}
 
-	public override function updateButton() {
+	override public function updateButton() {
 		__rect.set(x, y, field.width + 30, field.height > height ? field.height : height);
 		UIState.state.updateRectButtonHandler(this, __rect, onHovered);
 	}

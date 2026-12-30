@@ -25,7 +25,7 @@ class ChartCreationScreen extends UISubstateWindow {
 		if (onSave != null) this.onSave = onSave;
 	}
 
-	public override function create() {
+	override public function create() {
 		winTitle = TU.translate("chartCreation.title");
 
 		winWidth = 652;
@@ -134,7 +134,7 @@ class ChartCreationScreen extends UISubstateWindow {
 		closeButton.color = 0xFFFF0000;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		saveButton.selectable = strumLineList.buttons.members.length != 0;
 		saveButton.alpha = saveButton.field.alpha = saveButton.selectable ? 1 : 0.4;
 		super.update(elapsed);
@@ -282,7 +282,7 @@ class StrumLineButton extends UIButton {
 		members.push(deleteIcon);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		charactersList.follow(this, 16, 8 + 26);

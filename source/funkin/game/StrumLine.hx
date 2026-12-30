@@ -216,12 +216,12 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		notes.limit = Flags.DEFAULT_NOTE_MS_LIMIT / scrollSpeed;*/
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		notes.update(elapsed);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		super.draw();
 		notes.cameras = cameras;
 		notes.draw();

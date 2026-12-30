@@ -17,12 +17,12 @@ typedef AtlasState = {
 class CharacterGhost extends Character {
 	public var ghosts:Array<String> = [];
 
-	public override function buildCharacter(xml:Access) {
+	override public function buildCharacter(xml:Access) {
 		useRenderTexture = true; // per request from maru heh, still overridable
 		super.buildCharacter(xml);
 	}
 
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		ghostDraw = FakeCallCamera.instance.ignoreDraws = true;
 
 		var wasInvalidFrame:Bool = !colorTransform.__isDefault(false);

@@ -9,12 +9,12 @@ class CameraHoverDummy extends UISprite {
 		scrollFactor.copyFrom(scroll);
 	}
 
-	public override function updateButton() {
+	override public function updateButton() {
 		camera.getViewMarginRect(__rect);
 		UIState.state.updateRectButtonHandler(this, __rect, onHovered);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		@:privateAccess
 		__lastDrawCameras = cameras.copy();
 	}

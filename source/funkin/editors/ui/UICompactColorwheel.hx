@@ -74,7 +74,7 @@ class UICompactColorwheel extends UISliceSprite {
 	static inline var hitBoxExtenstion:Float = 8;
 
 	var selectedSprite = null;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		var mousePos = FlxG.mouse.getViewPosition(__lastDrawCameras[0], FlxPoint.get());
 		if (hovered && FlxG.mouse.justPressed) {
 			for (sprite in [colorSlider]) {

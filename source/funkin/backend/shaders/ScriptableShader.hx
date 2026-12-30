@@ -69,8 +69,8 @@ class ScriptableShader extends FlxBasic implements IHScriptCustomBehaviour {
 		script.set("set_" + name, set);
 	}
 
-	public override function update(elapsed:Float) script.callOne("update", elapsed);
-	public override function draw() script.call("draw");
+	override public function update(elapsed:Float) script.callOne("update", elapsed);
+	override public function draw() script.call("draw");
 	public function updateGL() script.call("updateGL");
 	public function processGLData(source:String, storageType:String) {
 		var event = EventManager.get(ShaderProcessEvent).recycle(source, storageType);
@@ -80,7 +80,7 @@ class ScriptableShader extends FlxBasic implements IHScriptCustomBehaviour {
 		script.callOne("processGLDataPost", event);
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		shader.onGLUpdate.remove(updateGL);
 		shader.onProcessGLData.remove(processGLData);
 		if (script != null) {

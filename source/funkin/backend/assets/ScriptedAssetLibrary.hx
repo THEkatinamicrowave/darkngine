@@ -37,7 +37,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 	}
 
 	#if MOD_SUPPORT
-	public override function getEditedTime(asset:String):Null<Float> {
+	override public function getEditedTime(asset:String):Null<Float> {
 		var result:Dynamic = script.call("getEditedTime", [asset]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -45,7 +45,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getEditedTime(asset);
 	}
 
-	public override function getAudioBuffer(id:String):AudioBuffer {
+	override public function getAudioBuffer(id:String):AudioBuffer {
 		var result:Dynamic = script.call("getAudioBuffer", [id]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -53,7 +53,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getAudioBuffer(id);
 	}
 
-	public override function getBytes(id:String):Bytes {
+	override public function getBytes(id:String):Bytes {
 		var result:Dynamic = script.call("getBytes", [id]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -61,7 +61,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getBytes(id);
 	}
 
-	public override function getFont(id:String):Font {
+	override public function getFont(id:String):Font {
 		var result:Dynamic = script.call("getFont", [id]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -69,7 +69,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getFont(id);
 	}
 
-	public override function getImage(id:String):Image {
+	override public function getImage(id:String):Image {
 		var result:Dynamic = script.call("getImage", [id]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -77,7 +77,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getImage(id);
 	}
 
-	public override function getPath(id:String):String {
+	override public function getPath(id:String):String {
 		var result:Dynamic = script.call("getPath", [id]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -85,7 +85,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getPath(id);
 	}
 
-	public override function __getFiles(folder:String, folders:Bool = false) {
+	override public function __getFiles(folder:String, folders:Bool = false) {
 		var result:Dynamic = script.call("__getFiles", [folder, folders]);
 		if (result != null) {
 			return result == nullValue ? null : result;
@@ -93,7 +93,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.__getFiles(folder, folders);
 	}
 
-	public override function exists(asset:String, type:String):Bool {
+	override public function exists(asset:String, type:String):Bool {
 		var result:Dynamic = script.call("exists", [asset, type]);
 		if (result != null) {
 			return result == nullValue ? false : result;
@@ -109,7 +109,7 @@ class ScriptedAssetLibrary extends ModsFolderLibrary {
 		return super.getAssetPath();
 	}
 
-	public override function list(type:String) {
+	override public function list(type:String) {
 		var result:Dynamic = script.call("list", [type]);
 		if (result != null) {
 			return result == nullValue ? null : result;

@@ -43,7 +43,7 @@ class MemoryCounter extends Sprite {
 
 	private var usingLegacy:Bool = false;
 
-	public override function __enterFrame(t:Float) {
+	override public function __enterFrame(t:Float) {
 		if (alpha <= 0.05) return;
 		super.__enterFrame(t);
 

@@ -149,7 +149,7 @@ class MusicBeatState extends FlxState implements IBeatCancellableReceiver
 		}
 	}
 
-	public override function tryUpdate(elapsed:Float):Void
+	override public function tryUpdate(elapsed:Float):Void
 	{
 		if (persistentUpdate || subState == null) {
 			callOne("preUpdate", elapsed);
@@ -179,7 +179,7 @@ class MusicBeatState extends FlxState implements IBeatCancellableReceiver
 		call("create");
 	}
 
-	public override function createPost() {
+	override public function createPost() {
 		super.createPost();
 		persistentUpdate = true;
 		call("postCreate");
@@ -303,31 +303,31 @@ class MusicBeatState extends FlxState implements IBeatCancellableReceiver
 	/**
 	 * SCRIPTING STUFF
 	 */
-	public override function openSubState(subState:FlxSubState) {
+	override public function openSubState(subState:FlxSubState) {
 		var e = event("onOpenSubState", EventManager.get(StateEvent).recycle(subState));
 		if (!e.cancelled)
 			super.openSubState(e.substate is FlxSubState ? cast e.substate : subState);
 	}
 
-	public override function closeSubState() {
+	override public function closeSubState() {
 		var e = event("onCloseSubState", EventManager.get(StateEvent).recycle(subState));
 		if (!e.cancelled)
 			super.closeSubState();
 	}
 
-	public override function onResize(w:Int, h:Int) {
+	override public function onResize(w:Int, h:Int) {
 		super.onResize(w, h);
 		event("onResize", EventManager.get(ResizeEvent).recycle(w, h, null, null));
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		graphicCache.destroy();
 		call("destroy");
 		stateScripts = FlxDestroyUtil.destroy(stateScripts);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		graphicCache.draw();
 		var e = event("draw", EventManager.get(DrawEvent).recycle());
 		if (!e.cancelled)
@@ -335,7 +335,7 @@ class MusicBeatState extends FlxState implements IBeatCancellableReceiver
 		event("postDraw", e);
 	}
 
-	public override function switchTo(nextState:FlxState) {
+	override public function switchTo(nextState:FlxState) {
 		var e = event("onStateSwitch", EventManager.get(StateEvent).recycle(nextState));
 		if (e.cancelled)
 			return false;
@@ -350,17 +350,17 @@ class MusicBeatState extends FlxState implements IBeatCancellableReceiver
 		return false;
 	}
 
-	public override function onFocus() {
+	override public function onFocus() {
 		super.onFocus();
 		call("onFocus");
 	}
 
-	public override function onFocusLost() {
+	override public function onFocusLost() {
 		super.onFocusLost();
 		call("onFocusLost");
 	}
 
-	public override function resetSubState() {
+	override public function resetSubState() {
 		super.resetSubState();
 		if (subState != null && subState is MusicBeatSubstate) {
 			var subState:MusicBeatSubstate = cast subState;

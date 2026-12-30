@@ -36,7 +36,7 @@ class CharterMetaDataScreen extends UISubstateWindow {
 	inline function translate(id:String):String
 		return TU.translate("charterMetaDataScreen." + id);
 
-	public override function create() {
+	override public function create() {
 		winTitle = translate("title");
 		winWidth = 1056;
 		winHeight = 520;

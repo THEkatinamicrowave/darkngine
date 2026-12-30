@@ -80,7 +80,7 @@ class CharacterEditor extends UIState {
 	inline function translate(id:String, ?args:Array<Dynamic>)
 		return TU.translate("characterEditor." + id, args);
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		undos = new UndoList<CharacterEditorChange>();
@@ -404,7 +404,7 @@ class CharacterEditor extends UIState {
 
 	public var draggingCharacter:Bool = false;
 	public var draggingOffset:FlxPoint = new FlxPoint();
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		if (FlxG.keys.justPressed.ANY && currentFocus == null)
 			UIUtil.processShortcuts(topMenu);
 
@@ -486,7 +486,7 @@ class CharacterEditor extends UIState {
 		}
 	}
 
-	public override function onResize(width:Int, height:Int) {
+	override public function onResize(width:Int, height:Int) {
 		super.onResize(width, height);
 		if (!UIState.resolutionAware) return;
 

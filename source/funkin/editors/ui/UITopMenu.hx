@@ -19,7 +19,7 @@ class UITopMenu extends UISliceSprite {
 
 	public var anyMenuOpened:Bool = false;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		anyMenuOpened = false;
 		for (c in members) {
 			var c:UITopMenuButton = cast c;
@@ -57,7 +57,7 @@ class UITopMenuButton extends UISliceSprite {
 	var justClosed:Int = 0;
 	var autoAnim:Bool = true;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		label.follow(this, 0, Std.int((bHeight - label.height) / 2));
 		super.update(elapsed);
 
@@ -82,7 +82,7 @@ class UITopMenuButton extends UISliceSprite {
 		framesOffset = opened ? 9 : 0;
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 		if (curMenu != null && curMenu.contextMenuOpened()) {
 			UIState.state.curContextMenu.preventOutOfBoxClickDeletion();
@@ -108,11 +108,11 @@ class UITopButton extends UITopMenuButton {
 	public function new(x:Float, y:Float, name:String)
 		super(x, y, null, name, null);
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		justClosed = 0; autoAnim = false;
 		super.update(elapsed);
 	}
 
-	public override function openContextMenu()
+	override public function openContextMenu()
 		if (onClick != null) onClick();
 }

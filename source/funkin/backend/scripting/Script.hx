@@ -129,7 +129,6 @@ class Script extends FlxBasic implements IFlxDestroyable
 			"Paths" => funkin.backend.assets.Paths,
 			"Conductor" => funkin.backend.system.Conductor,
 			"FunkinShader" => funkin.backend.shaders.FunkinShader,
-			"CustomShader" => funkin.backend.shaders.FunkinShader, // deprecated
 			"FunkinText" => funkin.backend.FunkinText,
 			"FlxAnimate" => animate.FlxAnimate,
 			"FunkinSprite" => funkin.backend.FunkinSprite,

@@ -395,7 +395,7 @@ class UIImageExplorer extends UIFileExplorer {
 		} else acuttalySaveFiles();
 	}
 
-	public override function removeFile() {
+	override public function removeFile() {
 		__resetData();
 		bWidth = 320; bHeight = 58;
 
@@ -412,7 +412,7 @@ class UIImageExplorer extends UIFileExplorer {
 		imageFiles.clear(); isAtlas = false; animationList = [];
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		maxSize.put();
 		super.destroy();
 	}

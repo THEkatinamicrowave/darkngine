@@ -34,7 +34,7 @@ class CharterEventScreen extends UISubstateWindow {
 		super();
 	}
 
-	public override function create() {
+	override public function create() {
 		var creatingEvent:Bool = chartEvent == null;
 		if (creatingEvent) chartEvent = new CharterEvent(step, [], global);
 

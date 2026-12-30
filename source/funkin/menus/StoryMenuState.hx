@@ -54,7 +54,7 @@ class StoryMenuState extends MusicBeatState {
 
 	//public var charFrames:Map<String, FlxFramesCollection> = [];
 
-	public override function create() {
+	override public function create() {
 		super.create();
 		loadXMLs();
 		persistentUpdate = persistentDraw = true;
@@ -150,7 +150,7 @@ class StoryMenuState extends MusicBeatState {
 	}
 
 	var __lastDifficultyTween:FlxTween;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		lerpScore = lerp(lerpScore, intendedScore, 0.5);
@@ -198,7 +198,7 @@ class StoryMenuState extends MusicBeatState {
 		for (char in characterSprites.members) char.color = interpColor.color;
 	}
 
-	public override function beatHit(curBeat:Int) {
+	override public function beatHit(curBeat:Int) {
 		super.beatHit(curBeat);
 		if (characterSprites != null)  // reason why I wanted to use a MusicBeatGroup, but eh, whatever  - Nex
 			characterSprites.forEachAlive(function(spr) spr.beatHit(curBeat));

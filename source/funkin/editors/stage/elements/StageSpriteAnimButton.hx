@@ -52,7 +52,7 @@ class StageSpriteAnimButton extends PropertyButton
 		parent.openSubState(new SpriteAnimEditScreen(spriteXML, this, null));
 	}
 
-	public override function updatePos()
+	override public function updatePos()
 	{
 		super.updatePos();
 		if (!__initialized) return;

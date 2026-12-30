@@ -113,9 +113,6 @@ class Note extends FunkinSprite
 
 	public var animSuffix:String = null;
 
-	// Deprecated?
-	@:dox(hide) public var tripTimer:Float = 0; // ranges from 0 to 1
-
 	private static function customTypePathExists(path:String) {
 		if (__customNoteTypeExists.exists(path))
 			return __customNoteTypeExists[path];
@@ -394,7 +391,7 @@ class Note extends FunkinSprite
 		return rect;
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 
 		clipRect = FlxDestroyUtil.put(clipRect);

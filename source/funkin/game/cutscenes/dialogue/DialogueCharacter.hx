@@ -61,7 +61,7 @@ class DialogueCharacter extends FunkinSprite {
 		dialogueCharScript.call("postCreate");
 	}
 
-	public override function playAnim(AnimName:String, ?Force:Bool, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
+	override public function playAnim(AnimName:String, ?Force:Bool, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
 		var event = EventManager.get(PlayAnimEvent).recycle(AnimName, Force, Reversed, Frame, Context);
 		dialogueCharScript.call("playAnim", [event]);
 		if (event.cancelled) return;
@@ -69,12 +69,12 @@ class DialogueCharacter extends FunkinSprite {
 		super.playAnim(event.animName, event.force, event.context, event.reverse, event.startingFrame);
 	}
 
-	public override function beatHit(curBeat:Int) {
+	override public function beatHit(curBeat:Int) {
 		super.beatHit(curBeat);
 		dialogueCharScript.call("beatHit", [curBeat]);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		dialogueCharScript.call("update", [elapsed]);
 	}

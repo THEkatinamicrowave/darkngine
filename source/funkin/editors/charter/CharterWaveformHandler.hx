@@ -111,7 +111,7 @@ class CharterWaveformHandler extends FlxBasic {
 		waveformList = [];
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		clearWaveforms();
 		super.destroy();
 	}

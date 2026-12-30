@@ -18,13 +18,13 @@ class UIAutoCompleteTextBox extends UITextBox {
 		members.insert(members.indexOf(label), suggestionText);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		suggestionText.exists = selectable && focused;
 		suggestionText.follow(label, 0, 0);
 	}
 
-	public override function onKeyDown(e:KeyCode, modifier:KeyModifier) {
+	override public function onKeyDown(e:KeyCode, modifier:KeyModifier) {
 		super.onKeyDown(e, modifier);
 		switch (e) {
 			//case RETURN:
@@ -73,13 +73,13 @@ class UIAutoCompleteTextBox extends UITextBox {
 		}
 	}
 
-	public override function onTextInput(text:String):Void {
+	override public function onTextInput(text:String):Void {
 		super.onTextInput(text);
 
 		updateSuggestion();
 	}
 
-	public override function onTextEdit(text:String, start:Int, end:Int):Void {
+	override public function onTextEdit(text:String, start:Int, end:Int):Void {
 		super.onTextEdit(text, start, end);
 
 		updateSuggestion();

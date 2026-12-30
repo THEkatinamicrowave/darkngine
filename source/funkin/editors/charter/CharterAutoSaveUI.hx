@@ -89,7 +89,7 @@ class CharterAutoSaveUI extends UISliceSprite {
 	}
 
 	public var progress:Float = 0;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		cancelButton.follow(this, bWidth-(10 + 24), 7);

@@ -81,7 +81,7 @@ class UIAudioPlayer extends UIButton {
 
 	public var nextPlayerColor:FlxColor = 0x440364;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (sound != null) {
@@ -133,7 +133,7 @@ class UIAudioPlayer extends UIButton {
 		}
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 
 		sound.stop();

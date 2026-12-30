@@ -40,7 +40,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return editedTimes[asset];
 	}
 
-	public override function getAudioBuffer(id:String):AudioBuffer {
+	override public function getAudioBuffer(id:String):AudioBuffer {
 		if (!exists(id, "SOUND"))
 			return null;
 		var path = getAssetPath();
@@ -50,7 +50,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return e;
 	}
 
-	public override function getBytes(id:String):Bytes {
+	override public function getBytes(id:String):Bytes {
 		if (!exists(id, "BINARY"))
 			return null;
 		var path = getAssetPath();
@@ -59,7 +59,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return e;
 	}
 
-	public override function getFont(id:String):Font {
+	override public function getFont(id:String):Font {
 		if (!exists(id, "FONT"))
 			return null;
 		var path = getAssetPath();
@@ -67,7 +67,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return ModsFolder.registerFont(Font.fromFile(path));
 	}
 
-	public override function getImage(id:String):Image {
+	override public function getImage(id:String):Image {
 		if (!exists(id, "IMAGE"))
 			return null;
 		var path = getAssetPath();
@@ -77,7 +77,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return e;
 	}
 
-	public override function getPath(id:String):String {
+	override public function getPath(id:String):String {
 		if (!__parseAsset(id)) return null;
 		return getAssetPath();
 	}
@@ -104,7 +104,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return [];
 	}
 
-	public override function exists(asset:String, type:String):Bool {
+	override public function exists(asset:String, type:String):Bool {
 		if (!__parseAsset(asset)) return false;
 		return FileSystem.exists(getAssetPath());
 	}
@@ -150,7 +150,7 @@ class ModsFolderLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return true;
 	}
 
-	public override function list(type:String):Array<String> {
+	override public function list(type:String):Array<String> {
 		var result = [];
 		__listAppend(result, '');
 		return result;

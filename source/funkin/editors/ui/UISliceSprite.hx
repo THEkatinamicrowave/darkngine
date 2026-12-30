@@ -17,7 +17,7 @@ class UISliceSprite extends UISprite {
 		calculateFrames();
 	}
 
-	public override function updateButton() {
+	override public function updateButton() {
 		if (incorporeal) return;
 		__rect.set(x, y, bWidth, bHeight);
 		UIState.state.updateRectButtonHandler(this, __rect, onHovered);
@@ -87,7 +87,7 @@ class UISliceSprite extends UISprite {
 		return value * Math.min(total / (value * 2), 1);
 	}
 
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		var lastPixelPerfect:Bool = cameras[0] != null ? cameras[0].pixelPerfectRender : false;
 		if (cameras[0] != null) cameras[0].pixelPerfectRender = false;
 

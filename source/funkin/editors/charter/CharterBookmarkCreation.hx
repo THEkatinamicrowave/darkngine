@@ -27,7 +27,7 @@ class CharterBookmarkCreation extends UISubstateWindow {
 		bookmarkStep = step;
 	}
 
-	public override function create() {
+	override public function create() {
 		FlxG.sound.music.pause();
 		Charter.instance.vocals.pause();
 

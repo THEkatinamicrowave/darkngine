@@ -40,22 +40,22 @@ class TranslatedAssetLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return (forLibrary.prefix.charCodeAt(forLibrary.prefix.length - 1) == '/'.code ? forLibrary.prefix : '${forLibrary.prefix}/')
 			+ getAssetPath() + (asset == null ? "" : asset);
 
-	public override function getAudioBuffer(id:String):AudioBuffer
+	override public function getAudioBuffer(id:String):AudioBuffer
 		return (forLibrary is AssetLibrary) ? cast(forLibrary, AssetLibrary).getAudioBuffer(formatPath(id)) : null;
 
-	public override function getBytes(id:String):Bytes
+	override public function getBytes(id:String):Bytes
 		return (forLibrary is AssetLibrary) ? cast(forLibrary, AssetLibrary).getBytes(formatPath(id)) : null;
 
-	public override function getText(id:String):String
+	override public function getText(id:String):String
 		return (forLibrary is AssetLibrary) ? cast(forLibrary, AssetLibrary).getText(formatPath(id)) : null;
 
-	public override function getFont(id:String):Font
+	override public function getFont(id:String):Font
 		return (forLibrary is AssetLibrary) ? cast(forLibrary, AssetLibrary).getFont(formatPath(id)) : null;
 
-	public override function getImage(id:String):Image
+	override public function getImage(id:String):Image
 		return (forLibrary is AssetLibrary) ? cast(forLibrary, AssetLibrary).getImage(formatPath(id)) : null;
 
-	public override function getPath(id:String):String
+	override public function getPath(id:String):String
 		return (forLibrary is AssetLibrary) ? cast(forLibrary, AssetLibrary).getPath(formatPath(id)) : null;
 
 	#if MOD_SUPPORT
@@ -84,6 +84,6 @@ class TranslatedAssetLibrary extends AssetLibrary implements IModsAssetLibrary {
 		return forLibrary.__parseAsset(formatPath(asset));
 	#end
 
-	public override function exists(id:String, type:String):Bool
+	override public function exists(id:String, type:String):Bool
 		return (forLibrary is AssetLibrary) && cast(forLibrary, AssetLibrary).exists(formatPath(id), type);
 }

@@ -34,7 +34,7 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 		super();
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		FlxG.sound.music.pause(); // prevent the song from continuing
@@ -329,7 +329,7 @@ class CharterEventScreenNew extends MusicBeatSubstate {
 			}
 		];
 	}
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		FlxG.cameras.remove(cam);
 		FlxG.cameras.remove(eventCam);

@@ -37,7 +37,7 @@ class HScript extends Script {
 			__parserPool.push(parser);
 	}
 
-	public override function onCreate(path:String) {
+	override public function onCreate(path:String) {
 		super.onCreate(path);
 
 		interp = new Interp();
@@ -68,7 +68,7 @@ class HScript extends Script {
 		loadFromString(code);
 	}
 
-	public override function loadFromString(code:String) {
+	override public function loadFromString(code:String) {
 		try {
 			if (code != null && code.length > 0)
 				expr = parser.parseString(code, fileName);
@@ -207,11 +207,11 @@ class HScript extends Script {
 		], WARNING);
 	}
 
-	public override function setParent(parent:Dynamic) {
+	override public function setParent(parent:Dynamic) {
 		interp.scriptObject = parent;
 	}
 
-	public override function onLoad() {
+	override public function onLoad() {
 		@:privateAccess
 		interp.execute(parser.mk(EBlock([]), 0, 0));
 		if (expr != null) {
@@ -223,7 +223,7 @@ class HScript extends Script {
 		}
 	}
 
-	public override function reload() {
+	override public function reload() {
 		// save variables
 
 		interp.allowStaticVariables = interp.allowPublicVariables = false;
@@ -260,17 +260,17 @@ class HScript extends Script {
 		return null;
 	}
 
-	public override function get(val:String):Dynamic {
+	override public function get(val:String):Dynamic {
 		return interp.variables.get(val);
 	}
 
-	public override function set(val:String, value:Dynamic) {
+	override public function set(val:String, value:Dynamic) {
 		interp.variables.set(val, value);
 		// A runtime-injected variable may shadow a previously-cached VNotFound/type-resolve result, so drop stale cache entries.
 		interp.invalidateCache();
 	}
 
-	public override function trace(v:Dynamic) {
+	override public function trace(v:Dynamic) {
 		var posInfo = interp.posInfos();
 		Logs.traceColored([
 			Logs.logText('${fileName}:${posInfo.lineNumber}: ', GREEN),
@@ -278,7 +278,7 @@ class HScript extends Script {
 		], TRACE);
 	}
 
-	public override function setPublicMap(map:Map<String, Dynamic>) {
+	override public function setPublicMap(map:Map<String, Dynamic>) {
 		this.interp.publicVariables = map;
 	}
 

@@ -1003,7 +1003,7 @@ class PlayState extends MusicBeatState
 		}
 	}
 
-	@:dox(hide) public override function createPost() {
+	@:dox(hide) override public function createPost() {
 		startCutscene("", cutscene, null, true);
 		super.createPost();
 
@@ -1144,7 +1144,7 @@ class PlayState extends MusicBeatState
 		gameAndCharsCall("onStartSong");
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		var notNull = stage != null;
 		if (notNull) PlayState.instance.gameAndCharsCall("onStageDestroy", [stage]);
 		scripts.call("destroy");
@@ -1172,12 +1172,6 @@ class PlayState extends MusicBeatState
 		if (Note.__customNoteTypeExists != null) Note.__customNoteTypeExists.clear();
 		else Note.__customNoteTypeExists = [];
 	}
-
-	@:dox(hide) @:deprecated("scrollSpeedTween is deprecated, use eventsTween['scrollSpeed'] instead")
-	public var scrollSpeedTween(get, set):FlxTween;
-	private inline function get_scrollSpeedTween() return eventsTween.get("scrollSpeed");
-	private inline function set_scrollSpeedTween(val:FlxTween) {eventsTween.set("scrollSpeed", val); return val;}
-	// End of backwards compat
 
 	@:dox(hide) private function generateSong(?songData:ChartData):Void
 	{

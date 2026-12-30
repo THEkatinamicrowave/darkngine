@@ -57,7 +57,7 @@ class FunkinParentDisabler extends FlxBasic {
 		}
 	}
 
-	public override function draw() {}
+	override public function draw() {}
 
 	public function reset() {
 		__tweens.resize(0);
@@ -67,7 +67,7 @@ class FunkinParentDisabler extends FlxBasic {
 		__excludeList?.resize(0);
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		@:privateAccess {
 			if (!__restoreUponDestroy) {

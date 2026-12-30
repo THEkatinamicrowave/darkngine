@@ -97,7 +97,7 @@ class DialogueBox extends FunkinSprite {
 		dialogueBoxScript.call("postCreate");
 	}
 
-	public override function playAnim(AnimName:String, ?Force:Bool, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
+	override public function playAnim(AnimName:String, ?Force:Bool, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
 		var event = EventManager.get(PlayAnimEvent).recycle(AnimName, Force, Reversed, Frame, Context);
 		dialogueBoxScript.call("onPlayAnim", [event]);
 		if (event.cancelled) return;
@@ -105,12 +105,12 @@ class DialogueBox extends FunkinSprite {
 		super.playAnim(event.animName, event.force, event.context, event.reverse, event.startingFrame);
 	}
 
-	public override function beatHit(curBeat:Int) {
+	override public function beatHit(curBeat:Int) {
 		super.beatHit(curBeat);
 		dialogueBoxScript.call("beatHit", [curBeat]);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		dialogueBoxScript.call("update", [elapsed]);
 	}
@@ -180,7 +180,7 @@ class DialogueBox extends FunkinSprite {
 		dialogueBoxScript.call("postStartText");
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		dialogueBoxScript.call("destroy");
 		dialogueBoxScript.destroy();
 

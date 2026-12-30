@@ -21,7 +21,7 @@ class CharterEventTypeSelection extends UISubstateWindow {
 		this.eventStepTime = eventStepTime;
 	}
 
-	public override function create() {
+	override public function create() {
 		winTitle = TU.translate("charterEventTypeSelection.title");
 		super.create();
 

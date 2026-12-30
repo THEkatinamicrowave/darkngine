@@ -12,7 +12,7 @@ class StageSolidButton extends StageSpriteButton {
 		color = 0xFFD9FF50;
 	}
 
-	public override function onEdit() {
+	override public function onEdit() {
 		if (!FlxG.keys.pressed.SHIFT) {
 			FlxG.state.openSubState(new StageSpriteEditScreen(this, "layouts/stage/solidEditScreen"));
 		} else {

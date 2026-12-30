@@ -45,7 +45,7 @@ class CharterEvent extends UISliceSprite implements ICharterSelectable {
 		cursor = CLICK;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (snappedToGrid && eventsBackdrop != null) {
@@ -377,7 +377,7 @@ class CharterEvent extends UISliceSprite implements ICharterSelectable {
 		group.copyColorTransformToChildren = false;
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 		/*
 		if (FlxG.mouse.justReleased)
@@ -432,7 +432,7 @@ class EventIconGroup extends FlxSpriteGroup {
 		sprite.scrollFactor.set(1, 1);
 	}
 
-	public override function transformChildren<V>(Function:FlxSprite->V->Void, Value:V):Void
+	override public function transformChildren<V>(Function:FlxSprite->V->Void, Value:V):Void
 	{
 		if (dontTransformChildren)
 			return;
@@ -542,7 +542,7 @@ class EventNumber extends FlxSprite {
 		return Math.abs(scale.y) * frameHeight;
 	}
 
-	public override function updateHitbox():Void {
+	override public function updateHitbox():Void {
 		var numWidth = this.numWidth;
 		var numHeight = this.numHeight;
 		width = numWidth;

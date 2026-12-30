@@ -91,7 +91,7 @@ class UIBaseNotification extends UISliceSprite {
 	public var timerActive:Bool = false;
 
 	public var progress:Float = 0;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		closeButton.color = 0xFFFFFFFF;
 		closeButton.field.color = 0xFF7f7f7f;
 		super.update(elapsed);

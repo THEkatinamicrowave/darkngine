@@ -9,7 +9,7 @@ class UIButton extends UISliceSprite {
 	public var autoFrames:Bool = true;
 	public var autoFollow:Bool = true;
 
-	public override function new(x:Float, y:Float, text:String, callback:Void->Void, w:Int = 120, h:Int = 32) {
+	override public function new(x:Float, y:Float, text:String, callback:Void->Void, w:Int = 120, h:Int = 32) {
 		super(x, y, w, h, 'editors/ui/button');
 		this.callback = callback;
 		if (text != null) {
@@ -21,12 +21,12 @@ class UIButton extends UISliceSprite {
 		cursor = CLICK;
 	}
 
-	public override function resize(w:Int, h:Int) {
+	override public function resize(w:Int, h:Int) {
 		super.resize(w, h);
 		if (field != null && autoFollow) field.fieldWidth = w;
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 		if (FlxG.mouse.justPressed) {
 			hasBeenPressed = true;
@@ -38,7 +38,7 @@ class UIButton extends UISliceSprite {
 		}
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		if (autoFollow && field != null) field.follow(this, 0, (bHeight - field.height) / 2);
 		if (!hovered && hasBeenPressed && FlxG.mouse.justReleased) hasBeenPressed = false;
 		if (autoAlpha) {
@@ -48,7 +48,7 @@ class UIButton extends UISliceSprite {
 		super.update(elapsed);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		setFrameOffset();
 		super.draw();
 	}

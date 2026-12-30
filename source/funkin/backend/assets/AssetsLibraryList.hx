@@ -123,7 +123,7 @@ class AssetsLibraryList extends AssetLibrary {
 	public function existsSpecific(id:String, type:String, source:AssetSource = BOTH)
 		return (!id.startsWith("assets/") && existsSpecific('assets/$id', type, source)) || getAssetPathLibrary(id, type, source) != null;
 
-	public override inline function exists(id:String, type:String):Bool
+	override public inline function exists(id:String, type:String):Bool
 		return existsSpecific(id, type, BOTH);
 
 	public function getSpecificPath(id:String, source:AssetSource = BOTH):Null<String> {
@@ -136,7 +136,7 @@ class AssetsLibraryList extends AssetLibrary {
 		return null;
 	}
 
-	public override inline function getPath(id:String)
+	override public inline function getPath(id:String)
 		return getSpecificPath(id, BOTH);
 
 	public function getFiles(folder:String, source:AssetSource = BOTH):Array<String> {
@@ -192,10 +192,10 @@ class AssetsLibraryList extends AssetLibrary {
 		return null;
 	}
 
-	public override inline function getAsset(id:String, type:String):Dynamic
+	override public inline function getAsset(id:String, type:String):Dynamic
 		return getSpecificAsset(id, type, BOTH);
 
-	public override function list(type:String):Array<String> {
+	override public function list(type:String):Array<String> {
 		// idk if there's a more efficient way tbh, correct if u find better
 		var files:Map<String, Bool> = [];
 		for (k => l in libraries) {
@@ -205,7 +205,7 @@ class AssetsLibraryList extends AssetLibrary {
 		return [for (k => e in files) k];
 	}
 
-	public override function isLocal(id:String, type:String) {
+	override public function isLocal(id:String, type:String) {
 		return true;
 	}
 

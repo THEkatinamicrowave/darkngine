@@ -19,7 +19,7 @@ class HudCamera extends FlxCamera {
 	 */
 	public var noFlip:Array<FlxObject> = null;
 
-	public override function alterScreenPosition(spr:FlxObject, pos:FlxPoint) {
+	override public function alterScreenPosition(spr:FlxObject, pos:FlxPoint) {
 		if (noFlip != null && noFlip.length > 0 && noFlip.contains(spr)) return pos;
 		if (downscroll) {
 			pos.set(pos.x, height - pos.y - spr.height);

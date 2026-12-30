@@ -31,7 +31,7 @@ class AlphabetMainDataScreen extends UISubstateWindow {
 	public var helpTxt:UIText;
 	public var helpScroll:UIScrollBar;
 
-	public override function create() {
+	override public function create() {
 		bigLetter = AlphabetEditor.instance.bigLetter;
 		tape = AlphabetEditor.instance.tape;
 

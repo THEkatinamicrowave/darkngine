@@ -24,7 +24,7 @@ class ChartDataScreen extends UISubstateWindow {
 		this.data = data;
 	}
 
-	public override function create() {
+	override public function create() {
 		FlxG.sound.music.pause();
 		Charter.instance.vocals.pause();
 		for (strumLine in Charter.instance.strumLines.members) strumLine.vocals.pause();

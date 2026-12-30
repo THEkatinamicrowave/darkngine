@@ -24,7 +24,7 @@ class SplashHandler extends FlxTypedGroup<Splash> {
 		return grpMap.get(name);
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		for (grp in grpMap)
 			grp.destroy();
@@ -32,7 +32,7 @@ class SplashHandler extends FlxTypedGroup<Splash> {
 	}
 
 	var _firstDraw:Bool = true;
-	public override function draw() {
+	override public function draw() {
 		super.draw();
 		if (_firstDraw != (_firstDraw = false))
 			for (grp in grpMap)

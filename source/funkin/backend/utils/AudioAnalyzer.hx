@@ -128,25 +128,6 @@ final class AudioAnalyzer {
 	}
 
 	/**
-	 * Gets levels from the frequencies with specified sample rate.
-	 * @param frequencies Frequencies input.
-	 * @param sampleRate Sample Rate input.
-	 * @param barCount How much bars to get.
-	 * @param levels The output for getting the values, to avoid memory leaks (Optional).
-	 * @param ratio How much ratio for smoothen the values from the previous levels values (Optional, use CoolUtil.getFPSRatio(1 - ratio) to simulate web AnalyserNode.smoothingTimeConstant, 0.35 of smoothingTime works most of the time).
-	 * @param minDb The minimum decibels to cap (Optional, default -63.0, -120 is pure silence).
-	 * @param maxDb The maximum decibels to cap (Optional, default -10.0, Above 0 is not recommended).
-	 * @param minFreq The minimum frequency to cap (Optional, default 20.0, Below 8.0 is not recommended).
-	 * @param maxFreq The maximum frequency to cap (Optional, default 22000.0, Above 23000.0 is not recommended).
-	 * @return Output of levels/bars that ranges from 0 to 1.
-	 * 
-	 * deprecated, use getSpectrumFromFrequencies instead.
-	 */
-	@:deprecated("Use getSpectrumFromFrequencies instead of getLevelsFromFrequencies.")
-	public static function getLevelsFromFrequencies(frequencies:Array<Float>, sampleRate:Int, barCount:Int, ?levels:Array<Float>, ratio = 0.0, minDb = -63.0, maxDb = -10.0, minFreq = 20.0, maxFreq = 22000.0):Array<Float>
-		return inline getSpectrumFromFrequencies(frequencies, sampleRate, barCount, levels, ratio, minDb, maxDb, minFreq, maxFreq);
-
-	/**
 	 * Gets RMS from the samples, without FFT computation.
 	 * @param	samples		The samples (can be from AudioAnalyzer.getSamples).
 	 * @param	sampleRate	Sample Rate input.
@@ -386,25 +367,6 @@ final class AudioAnalyzer {
 	public function getSpectrum(?pos:Float, ?timeUnit:TimeUnit, ?gain:Float, ?window:WindowFunction, barCount:Int, ?spectrum:Array<Float>, ?ratio:Float, ?minDb:Float, ?maxDb:Float, ?minFreq:Float, ?maxFreq:Float, ?logScale:Bool):Array<Float> {
 		return getSpectrumFromFrequencies(_frequencies = getFrequencies(pos, timeUnit, gain, window, _frequencies), data.sampleRate, barCount, spectrum, ratio, minDb, maxDb, minFreq, maxFreq, logScale != false);
 	}
-
-	/**
-	 * Gets levels from an attached FlxSound from startPos, basically a minimized of frequencies.
-	 * @param	startPos	Start Position to get from sound in milliseconds.
-	 * @param	volume		How much volume multiplier will it affect the output. (Optional, default 1.0).
-	 * @param	barCount	How much bars to get.
-	 * @param	levels		The output for getting the values, to avoid memory leaks (Optional).
-	 * @param	ratio		How much ratio for smoothen the values from the previous levels values (Optional, use CoolUtil.getFPSRatio(1 - ratio) to simulate web AnalyserNode.smoothingTimeConstant, 0.35 of smoothingTime works most of the time).
-	 * @param	minDb		The minimum decibels to cap (Optional, default -63.0, -120 is pure silence).
-	 * @param	maxDb		The maximum decibels to cap (Optional, default -10.0, Above 0 is not recommended).
-	 * @param	minFreq		The minimum frequency to cap (Optional, default 20.0, Below 8.0 is not recommended).
-	 * @param	maxFreq		The maximum frequency to cap (Optional, default 22000.0, Above 23000.0 is not recommended).
-	 * @return	Output of levels/bars that ranges from 0 to 1.
-	 * 
-	 * deprecated, use getLevels instead.
-	 */
-	@:deprecated("Use getSpectrum instead of getLevels.")
-	public function getLevels(?startPos:Float, ?volume:Float, barCount:Int, ?levels:Array<Float>, ?ratio:Float, ?minDb:Float, ?maxDb:Float, ?minFreq:Float, ?maxFreq:Float):Array<Float>
-		return inline getSpectrum(startPos, MILLISECOND, volume, null, barCount, levels, ratio, minDb, maxDb, minFreq, maxFreq);
 
 	/**
 	 * Gets RMS from an attached sound from position, without FFT computation.

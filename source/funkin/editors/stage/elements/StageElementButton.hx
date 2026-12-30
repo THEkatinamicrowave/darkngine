@@ -96,7 +96,7 @@ class StageElementButton extends UIButton {
 
 	var _lastSelected:Bool = false;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		editButton.selectable = visibilityButton.selectable = deleteButton.selectable = selectable;
 		editButton.shouldPress = visibilityButton.shouldPress = deleteButton.shouldPress = shouldPress;
 
@@ -118,7 +118,7 @@ class StageElementButton extends UIButton {
 
 	//private var _lastHovered:Bool = false;
 
-	public override function draw() {
+	override public function draw() {
 		//if (_lastHovered != (_lastHovered = hovered && !pressed)) {
 		if (_lastSelected != (_lastSelected = selected)) {
 			updateColorTransform();
@@ -126,14 +126,14 @@ class StageElementButton extends UIButton {
 		super.draw();
 	}
 
-	/*public override function setFrameOffset() {
+	/*override public function setFrameOffset() {
 		var _frameOffset = 0;
 		if (selected) _frameOffset = 9;
 		if (hovered && pressed) _frameOffset = 18;
 		framesOffset = _frameOffset;
 	}*/
 
-	public override function updateColorTransform() {
+	override public function updateColorTransform() {
 		super.updateColorTransform();
 
 		if (selected) {

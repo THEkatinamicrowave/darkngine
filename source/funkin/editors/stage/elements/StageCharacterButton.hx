@@ -26,18 +26,18 @@ class StageCharacterButton extends StageElementButton {
 		updateInfo();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 
-	public override function updateInfo() {
+	override public function updateInfo() {
 		char.visible = !isHidden;
 		char.scale.scale(1 / charScale);
 		super.updateInfo();
 		char.scale.scale(charScale);
 	}
 
-	public override function getSprite():FunkinSprite {
+	override public function getSprite():FunkinSprite {
 		return char;
 	}
 
@@ -86,28 +86,28 @@ class StageCharacterButton extends StageElementButton {
 		];
 	}
 
-	public override function onSelect() {
+	override public function onSelect() {
 		StageEditor.instance.selectSprite(char);
 	}
 
-	/*public override function onSelect() {
+	/*override public function onSelect() {
 		UIState.state.displayNotification(new UIBaseNotification("Selecting a character isnt implemented yet!", 2, BOTTOM_LEFT));
 		CoolUtil.playMenuSFX(WARNING, 0.45);
 	}*/
 
-	public override function onEdit() {
+	override public function onEdit() {
 		if (!FlxG.keys.pressed.SHIFT) {
 			FlxG.state.openSubState(new StageCharacterEditScreen(this));
 		} else {
 			FlxG.state.openSubState(new StageXMLEditScreen(this.xml, updateInfo, "Character"));
 		}
 	}
-	//public override function onEdit() {
+	//override public function onEdit() {
 	//	UIState.state.displayNotification(new UIBaseNotification("Editing a character isnt implemented yet!", 2, BOTTOM_LEFT));
 	//	CoolUtil.playMenuSFX(WARNING, 0.45);
 	//}
 
-	public override function onDelete() {
+	override public function onDelete() {
 		if (char.name.startsWith("NO_DELETE_")) {
 			var text = translate("requiredPosition");
 			if (char.name == "NO_DELETE_girlfriend" && FlxG.random.bool(1))
@@ -122,20 +122,20 @@ class StageCharacterButton extends StageElementButton {
 		StageEditor.instance.stageSpritesWindow.remove(this);
 	}
 
-	public override function onVisiblityToggle() {
+	override public function onVisiblityToggle() {
 		isHidden = !isHidden;
 		updateInfo();
 	}
 
-	public override function getName():String {
+	override public function getName():String {
 		return char.name.replace("NO_DELETE_", "");
 	}
 
-	public override function getPos():FlxPoint {
+	override public function getPos():FlxPoint {
 		return FlxPoint.get(char.x, char.y);
 	}
 
-	public override function updatePos() {
+	override public function updatePos() {
 		super.updatePos();
 	}
 
@@ -172,11 +172,11 @@ class StageCharacterEditScreen extends UISoftcodedWindow {
 		]);
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 	}
 
-	public override function saveData() {
+	override public function saveData() {
 		super.saveData();
 		button.updateInfo();
 	}

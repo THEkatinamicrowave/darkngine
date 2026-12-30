@@ -5,7 +5,7 @@ class UIWindow extends UISliceSprite {
 	public var collapsable:Bool = false;
 	public var content:FlxTypedGroup<FlxBasic>;
 
-	public override function new(x:Float, y:Float, w:Int, h:Int, ?title:String) {
+	override public function new(x:Float, y:Float, w:Int, h:Int, ?title:String) {
 		super(x, y, w, h,  "editors/ui/normal-popup");
 
 		if (title != null && title.length != 0) {
@@ -18,7 +18,7 @@ class UIWindow extends UISliceSprite {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_WINDOWAPPEAR_SOUND);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		cursor = ARROW;

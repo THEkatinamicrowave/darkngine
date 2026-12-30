@@ -3,7 +3,7 @@ package funkin.editors.ui;
 import flixel.math.FlxPoint;
 
 class UIBackdrop extends UISprite {
-	public override function draw() {
+	override public function draw() {
 		var __oldPos = FlxPoint.get(x, y);
 		var __oldScroll = FlxPoint.get(scrollFactor.x, scrollFactor.y);
 
@@ -34,7 +34,7 @@ class UIBackdrop extends UISprite {
 		drawMembers();
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 	}
 }

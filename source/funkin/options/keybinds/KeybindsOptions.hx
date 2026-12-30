@@ -162,7 +162,7 @@ class KeybindsOptions extends MusicBeatSubstate {
 
 	public var isSubState:Bool = false;
 
-	public override function create() {
+	override public function create() {
 		super.create();
 		instance = this;
 
@@ -240,7 +240,7 @@ class KeybindsOptions extends MusicBeatSubstate {
 		FlxG.sound.muteKeys = [];
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		if (settingCam != null) FlxG.cameras.remove(settingCam);
 		instance = null;
@@ -248,7 +248,7 @@ class KeybindsOptions extends MusicBeatSubstate {
 
 	var skipThisFrame:Bool = true;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (isSubState) bg.alpha = lerp(bg.alpha, 0.1, 0.125);

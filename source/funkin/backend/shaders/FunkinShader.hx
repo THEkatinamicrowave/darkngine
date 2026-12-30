@@ -247,16 +247,6 @@ class FunkinShader extends FlxRuntimeShader implements IHScriptCustomBehaviour {
 
 	function thisHasField(v:String):Bool return __thisHasField(v);
 	#end
-
-	#if REGION /* Deprecated */
-	function registerParameter(name:String, type:String, isUniform:Bool) {
-		__registerParameter(name, Shader.getParameterTypeFromGLSL(type, false), StringTools.startsWith(type, "sampler"), 1, null, isUniform, null);
-	}
-
-	// Unused... cne-openfl uses a different system
-	var __cancelNextProcessGLData:Bool = false;
-	public var onProcessGLData:FlxTypedSignal<(String, String)->Void> = new FlxTypedSignal<(String, String)->Void>();
-	#end
 }
 
 class FunkinShaderSourceAssembler extends FlxRuntimeShader.FlxShaderSourceAssembler {

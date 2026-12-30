@@ -68,7 +68,7 @@ class CharterNote extends UISprite implements ICharterSelectable {
 		// callScriptOnNote('onCharterNoteCreation', this);
 	}
 
-	public override function updateButtonHandler() {
+	override public function updateButtonHandler() {
 		__rect.set(x, y, 40, 40);
 		UIState.state.updateRectButtonHandler(this, __rect, onHovered);
 	}
@@ -151,7 +151,7 @@ class CharterNote extends UISprite implements ICharterSelectable {
 		callScriptOnNote('onCharterNoteUpdatePos', this);
 	}
 
-	public override function kill() {
+	override public function kill() {
 		if (!noDefaultAnims) {
 			if (angleTween != null) {
 				angleTween.cancel();
@@ -171,7 +171,7 @@ class CharterNote extends UISprite implements ICharterSelectable {
 
 	var __passed:Bool = false;
 	var __selected:Bool = false;
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (susLength != 0) {
@@ -229,7 +229,7 @@ class CharterNote extends UISprite implements ICharterSelectable {
 		updatePos(newStep, (newID - newStrumLine.startingID) % newStrumLine.keyCount, susLength, type, newStrumLine);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		if (snappedToGrid)
 			x = (strumLine != null ? strumLine.x : 0) + (id % (strumLine != null ? strumLine.keyCount : 4)) * 40;
 

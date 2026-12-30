@@ -8,7 +8,7 @@ class CharterBookmarkList extends UISubstateWindow {
 	public var saveButton:UIButton;
 	public var closeButton:UIButton;
 
-	public override function create() {
+	override public function create() {
 		FlxG.sound.music.pause();
 		Charter.instance.vocals.pause();
 

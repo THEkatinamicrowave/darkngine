@@ -37,7 +37,7 @@ class UIRadioButton extends UISprite {
 
 	public var targetScale:Float = 1;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		// ANIMATION HANDLING
 		animation.play(hovered ? (pressed ? "pressed" : "hover") : "normal");
 
@@ -58,12 +58,12 @@ class UIRadioButton extends UISprite {
 		field.follow(this, 25, 0);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updatePositions();
 		super.draw();
 	}
 
-	public override function onHovered() {
+	override public function onHovered() {
 		super.onHovered();
 		if (FlxG.mouse.justReleased) {
 			// clicked
@@ -91,12 +91,12 @@ class UIRadioButton extends UISprite {
 		}
 	}
 
-	public override function updateButton() {
+	override public function updateButton() {
 		__rect.set(x, y, field.width + 30, field.height > height ? field.height : height);
 		UIState.state.updateRectButtonHandler(this, __rect, onHovered);
 	}
 
-	public override function toString() {
+	override public function toString() {
 		return "RadioButton(" + field.text + ", " + checked + ", " + forID + ")";
 	}
 }

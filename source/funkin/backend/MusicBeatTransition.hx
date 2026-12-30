@@ -29,7 +29,7 @@ class MusicBeatTransition extends MusicBeatSubstate {
 		this.newState = newState;
 	}
 
-	public override function create() {
+	override public function create() {
 		if (newState != null)
 			add(new FunkinParentDisabler(true, false));
 
@@ -72,7 +72,7 @@ class MusicBeatTransition extends MusicBeatSubstate {
 		transitionScript.call('postCreate', [event]);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		transitionScript.call('update', [elapsed]);
 		super.update(elapsed);
 
@@ -101,7 +101,7 @@ class MusicBeatTransition extends MusicBeatSubstate {
 		transitionScript.call('postUpdate', [elapsed]);
 	}
 
-	public override function onResize(w:Int, h:Int) {
+	override public function onResize(w:Int, h:Int) {
 		super.onResize(w, h);
 		if (FlxG.state is UIState && UIState.resolutionAware) resizeDefaultSprites();
 		transitionScript.call('onResize', [EventManager.get(ResizeEvent).recycle(w, h, null, null)]);
@@ -133,7 +133,7 @@ class MusicBeatTransition extends MusicBeatSubstate {
 		transitionScript.call('onPostFinish');
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		transitionScript.call('destroy');
 
 		if (transitionTween != null) transitionTween.cancel();

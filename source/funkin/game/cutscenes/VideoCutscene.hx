@@ -46,7 +46,7 @@ class VideoCutscene extends Cutscene {
 		localPath = Assets.getPath(this.path = path);
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		// TODO: get vlc to stop autoloading those goddamn subtitles (use different file ext??)
@@ -185,7 +185,7 @@ class VideoCutscene extends Cutscene {
 		video.play();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (loadingBackdrop != null) return;
@@ -200,17 +200,17 @@ class VideoCutscene extends Cutscene {
 		}
 	}
 
-	public override function pauseCutscene() {
+	override public function pauseCutscene() {
 		video.pause();
 		super.pauseCutscene();
 	}
 
-	public override function onResumeCutscene(event) {
+	override public function onResumeCutscene(event) {
 		video.resume();
 		super.onResumeCutscene(event);
 	}
 
-	public override function onRestartCutscene(event) {
+	override public function onRestartCutscene(event) {
 		closeSubState();
 		video.bitmap.position = curSubtitle = 0;
 		setSubtitle({time: -1, subtitle: ""});
@@ -227,7 +227,7 @@ class VideoCutscene extends Cutscene {
 		}
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		FlxG.cameras.remove(cutsceneCamera, true);
 		video.destroy();
 		super.destroy();

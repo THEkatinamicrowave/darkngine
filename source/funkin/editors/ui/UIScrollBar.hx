@@ -35,7 +35,7 @@ class UIScrollBar extends UISprite {
 
 	public var isScrolling:Bool = false;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		var lastHovered = hovered;
 		var lastHoveredThumb = thumb.hovered;
 		super.update(elapsed);
@@ -64,7 +64,7 @@ class UIScrollBar extends UISprite {
 		}
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		FlxG.stage.window.onFocusOut.remove(onWindowFocusOut);
 		super.destroy();
 	}

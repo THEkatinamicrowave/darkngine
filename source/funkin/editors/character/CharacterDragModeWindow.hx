@@ -118,7 +118,7 @@ class CharacterDragModeWindow extends UISliceSprite {
 			noneButton.bHeight / 2 - noneIcon.height / 2);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updateButtonsPos();
 		super.draw();
 	}

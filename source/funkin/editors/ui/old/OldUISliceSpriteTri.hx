@@ -22,7 +22,7 @@ class OldUISliceSpriteTri extends UISprite {
 		__genMesh();
 	}
 
-	public override function updateButton() {
+	override public function updateButton() {
 		if (incorporeal) return;
 		__rect.set(x, y, bWidth, bHeight);
 		UIState.state.updateRectButtonHandler(this, __rect, onHovered);
@@ -32,10 +32,6 @@ class OldUISliceSpriteTri extends UISprite {
 		bWidth = w;
 		bHeight = h;
 	}
-
-	@:deprecated public var topAlpha:Null<Float> = null;
-	@:deprecated public var middleAlpha:Null<Float> = null;
-	@:deprecated public var bottomAlpha:Null<Float> = null;
 
 	public var drawTop(default, set):Bool = true;
 	public var drawMiddle(default, set):Bool = true;
@@ -114,7 +110,7 @@ class OldUISliceSpriteTri extends UISprite {
 		__meshDirty = true;
 	}
 
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		checkEmptyFrame();
 
 		if (alpha != 0 && _frame.type != FlxFrameType.EMPTY) {

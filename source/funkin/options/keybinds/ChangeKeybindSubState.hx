@@ -7,13 +7,13 @@ class ChangeKeybindSubState extends MusicBeatSubstate {
 	var cancelCallback:Void->Void;
 
 	var stillPressed:Bool = true;
-	public override function new(callback:FlxKey->Void, cancelCallback:Void->Void) {
+	override public function new(callback:FlxKey->Void, cancelCallback:Void->Void) {
 		this.callback = callback;
 		this.cancelCallback = cancelCallback;
 		super();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		if (stillPressed && controls.ACCEPT)
 			return;

@@ -40,7 +40,7 @@ class ModSwitchMenu extends MusicBeatSubstate {
 		"checking" => FlxPoint.get(35, 29)
 	];
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		disableConf = [
@@ -148,7 +148,7 @@ class ModSwitchMenu extends MusicBeatSubstate {
 			changeAddon(0, true);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		timer += elapsed;
 

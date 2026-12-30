@@ -114,7 +114,7 @@ class CharterStrumline extends UISprite {
 	private var __draggingYOffset:Float = 0;
 	var changedCharacters:Array<String> = [];
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		if (FlxG.keys.justPressed.K) draggable = !draggable;
 
 		healthIcons.follow(this, ((40 * keyCount) - healthIcons.width) / 2, 7 + (__healthYOffset = FlxMath.lerp(__healthYOffset, draggable ? 8 : 0, 1/20)));
@@ -206,14 +206,14 @@ class CharterStrumlineOptions extends UITopMenuButton {
 		strLine = parent;
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		alpha = FlxMath.lerp(1/20, 1, alpha); // so that instead of 0% it is 33% visible
 		bWidth = 40 * strLine.keyCount;
 		this.label.fieldWidth = bWidth;
 	}
 
-	public override function openContextMenu() {
+	override public function openContextMenu() {
 		contextMenu = [
 			{
 				label: TU.translate("charter.strumLine.hitsounds"),

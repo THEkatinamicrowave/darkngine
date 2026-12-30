@@ -12,7 +12,7 @@ class CharterNoteGroup extends FlxTypedGroup<CharterNote> {
 	public var autoSort:Bool = true;
 	var __lastSort:Int = 0;
 
-	public override function forEach(noteFunc:CharterNote->Void, recursive:Bool = false) {
+	override public function forEach(noteFunc:CharterNote->Void, recursive:Bool = false) {
 		__loopSprite = null;
 
 		max = FlxG.height / 70 / camera.zoom;
@@ -38,12 +38,12 @@ class CharterNoteGroup extends FlxTypedGroup<CharterNote> {
 		__currentlyLooping = oldCur;
 	}
 
-	public override function add(v:CharterNote):CharterNote {
+	override public function add(v:CharterNote):CharterNote {
 		SortedArrayUtil.addSorted(members, v, getVar);
 		return v;
 	}
 
-	public override function remove(v:CharterNote, force:Bool = true):CharterNote {
+	override public function remove(v:CharterNote, force:Bool = true):CharterNote {
 		v.ID = -1;
 		return super.remove(v, true);
 	}
@@ -56,9 +56,9 @@ class CharterNoteGroup extends FlxTypedGroup<CharterNote> {
 	private static function getVarForEachRemove(n:CharterNote)
 		return n.step - n.susLength;
 
-	public override function draw() {}
+	override public function draw() {}
 
-	public override function update(elapsed:Float) @:privateAccess {
+	override public function update(elapsed:Float) @:privateAccess {
 		var oldDefaultCameras = FlxCamera._defaultCameras;
 		if (_cameras != null) FlxCamera._defaultCameras = _cameras;
 

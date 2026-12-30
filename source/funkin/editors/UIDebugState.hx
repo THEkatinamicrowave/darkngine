@@ -12,7 +12,7 @@ class UIDebugState extends UIState {
 	public var testingUIItems:Array<FlxSprite> = [];
 	public var testingUIHidden:Bool = false;
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		FlxG.mouse.useSystemCursor = FlxG.mouse.visible = true;
@@ -180,7 +180,7 @@ class UIDebugState extends UIState {
 	public var spliceUseTris:Bool = false;
 	public var spliceCl:Class<FlxSprite> = UISliceSprite;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (FlxG.keys.pressed.SPACE) {

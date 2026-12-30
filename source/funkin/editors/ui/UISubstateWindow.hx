@@ -29,7 +29,7 @@ class UISubstateWindow extends MusicBeatSubstate {
 
 	var windowSpr:UISliceSprite;
 
-	public override function onSubstateOpen() {
+	override public function onSubstateOpen() {
 		super.onSubstateOpen();
 		parent.persistentUpdate = false;
 		parent.persistentDraw = true;
@@ -40,7 +40,7 @@ class UISubstateWindow extends MusicBeatSubstate {
 	var winTitle:String = "";
 	var winSkin:String = "editors/ui/normal-popup";
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		for (c in FlxG.cameras.list) {
@@ -85,7 +85,7 @@ class UISubstateWindow extends MusicBeatSubstate {
 		FlxTween.tween(camera, {zoom: 1}, 0.66, {ease: FlxEase.elasticOut});
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		UIState.playEditorSound(Flags.DEFAULT_EDITOR_WINDOWCLOSE_SOUND);
 		super.destroy();
 		for (e in camShaders)
@@ -96,7 +96,7 @@ class UISubstateWindow extends MusicBeatSubstate {
 		FlxG.cameras.remove(subCam);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		subCam.scroll.set(Std.int(-(FlxG.width - windowSpr.bWidth) / 2), Std.int(-(FlxG.height - windowSpr.bHeight) / 2));
 	}

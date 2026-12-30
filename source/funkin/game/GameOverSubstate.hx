@@ -50,7 +50,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		this.retrySFX = retrySFX != null ? retrySFX : Flags.DEFAULT_GAMEOVEREND_SOUND;
 	}
 
-	public override function create()
+	override public function create()
 	{
 		super.create();
 

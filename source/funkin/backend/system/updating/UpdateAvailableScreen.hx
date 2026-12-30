@@ -29,7 +29,7 @@ class UpdateAvailableScreen extends MusicBeatState {
 		this.check = check;
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 		MusicBeatState.skipTransIn = true;
 		FlxG.mouse.visible = true;
@@ -103,7 +103,7 @@ class UpdateAvailableScreen extends MusicBeatState {
 	var destY:Float = 0;
 	var oldPos:FlxPoint;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		destY = CoolUtil.bound(destY - (FlxG.mouse.wheel * 75), 0, Math.max(0, changeLogText.height - FlxG.height + versionCheckBG.height + 20 + optionsBG.height));
@@ -152,7 +152,7 @@ class UpdateAvailableScreen extends MusicBeatState {
 		skipButton.text = wrap(skipText, !installSelected);
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		FlxG.mouse.visible = false;
 		oldPos.put();

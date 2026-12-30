@@ -32,7 +32,7 @@ class LanguageRadio extends RadioButton {
 }
 
 class LanguageOptions extends TreeMenuScreen {
-	public override function new() {
+	override public function new() {
 		super('optionsTree.language-name', 'optionsTree.language-desc', 'LanguageOptions.');
 
 		for (lang in TranslationUtil.foundLanguages) {

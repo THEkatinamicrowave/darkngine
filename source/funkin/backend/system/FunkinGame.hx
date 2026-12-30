@@ -12,7 +12,7 @@ class FunkinGame extends FlxGame {
 	var skipNextTickUpdate:Bool = false;
 	var manualPause:Bool = false; //fake autopause
 
-	public override function switchState() {
+	override public function switchState() {
 		super.switchState();
 		// draw once to put all images in gpu then put the last update time to now to prevent lag spikes or whatever
 		draw();

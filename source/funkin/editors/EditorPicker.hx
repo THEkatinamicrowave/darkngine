@@ -59,7 +59,7 @@ class EditorPicker extends MusicBeatSubstate {
 
 	public var camVelocity:Float = 0;
 
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		camera = subCam = new FlxCamera();
@@ -86,7 +86,7 @@ class EditorPicker extends MusicBeatSubstate {
 		FlxG.mouse.getViewPosition(subCam, oldMousePos);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 
 		bg.alpha = CoolUtil.fpsLerp(bg.alpha, selected ? 1 : 0.5, 0.25);
@@ -199,7 +199,7 @@ class EditorPickerOption extends FlxTypedSpriteGroup<FlxSprite> {
 		add(label);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 		iconRotationCycle += elapsed;
 
@@ -216,7 +216,7 @@ class EditorPickerOption extends FlxTypedSpriteGroup<FlxSprite> {
 		selectionBG.scrollFactor.set(0, 0);
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 	}
 

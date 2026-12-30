@@ -36,52 +36,52 @@ class StageUnknownButton extends StageElementButton {
 		dummy.extra.set(StageEditor.exID("button"), this);
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 
-	public override function updateInfo() {
+	override public function updateInfo() {
 		super.updateInfo();
 	}
 
-	public override function getSprite():FunkinSprite {
+	override public function getSprite():FunkinSprite {
 		return dummy;
 	}
 
-	public override function canRender() {
+	override public function canRender() {
 		return false;
 	}
 
-	public override function onSelect() {
+	override public function onSelect() {
 	}
 
-	public override function onEdit() {
+	override public function onEdit() {
 		FlxG.state.openSubState(new StageUnknownEditScreen(this));
 	}
 
-	public override function onDelete() {
+	override public function onDelete() {
 		basic.destroy();
 		dummy.destroy();
 		xml.x.parent.removeChild(xml.x);
 		StageEditor.instance.stageSpritesWindow.remove(this);
 	}
 
-	public override function onVisiblityToggle() {
+	override public function onVisiblityToggle() {
 	}
 
-	public override function getName():String {
+	override public function getName():String {
 		return xml.name;
 	}
 
-	public override function getPos():FlxPoint {
+	override public function getPos():FlxPoint {
 		return FlxPoint.get(0, 0);
 	}
 
-	public override function getInfoText():String {
+	override public function getInfoText():String {
 		return TU.translate("stageElement.unknown", [getName()]);
 	}
 
-	public override function updatePos() {
+	override public function updatePos() {
 		super.updatePos();
 	}
 }
@@ -103,11 +103,11 @@ class StageUnknownEditScreen extends UISoftcodedWindow {
 		]);
 	}
 
-	public override function create() {
+	override public function create() {
 		super.create();
 	}
 
-	public override function saveData() {
+	override public function saveData() {
 		super.saveData();
 		button.updateInfo();
 	}

@@ -97,7 +97,7 @@ class UISlider extends UISprite {
 
 	public var isSliding:Bool = false;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		selectableHitbox.follow(this, 0, (height-selectableHitbox.height)/2);
 
 		__stepperWidth = valueStepper.label.text.length <= 0 ? 25 : Std.int(valueStepper.label.textField.width) + 12;

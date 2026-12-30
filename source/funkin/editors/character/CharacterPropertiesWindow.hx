@@ -303,7 +303,7 @@ class CharacterPropertiesWindow extends UISliceSprite {
 			text.follow(ui, 0, -24);
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updateButtonsPos();
 		super.draw();
 	}

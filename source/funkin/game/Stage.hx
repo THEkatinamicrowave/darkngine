@@ -420,7 +420,7 @@ class Stage extends FlxBasic implements IBeatReceiver {
 		super.destroy();
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		if (PlayState.instance == state && PlayState.instance.scripts != null) PlayState.instance.gameAndCharsCall("onStageDestroy", [this]);
 		stageScript?.call("destroy");
 		destroySilently();
@@ -481,7 +481,7 @@ class StageCharPos extends FlxObject {
 		visible = false;
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		scale.put();
 		super.destroy();
 	}

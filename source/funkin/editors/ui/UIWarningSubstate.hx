@@ -34,13 +34,13 @@ class UIWarningSubstate extends MusicBeatSubstate {
 
 	var warnCam:FlxCamera;
 
-	public override function onSubstateOpen() {
+	override public function onSubstateOpen() {
 		super.onSubstateOpen();
 		parent.persistentUpdate = false;
 		parent.persistentDraw = true;
 	}
 
-	public override function create() {
+	override public function create() {
 		for (c in FlxG.cameras.list) {
 			// Prevent adding a shader if it already has one
 			if (c.filters != null) {
@@ -120,7 +120,7 @@ class UIWarningSubstate extends MusicBeatSubstate {
 		CoolUtil.playMenuSFX(WARNING);
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		for (e in camShaders)
 			e.removeShader(blurShader);

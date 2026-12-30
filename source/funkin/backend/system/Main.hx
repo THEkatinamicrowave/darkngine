@@ -130,9 +130,6 @@ class Main extends Sprite
 		#end;
 	public static var startedFromSource:Bool = #if TEST_BUILD true #else false #end;
 
-	// DEPRECATED
-	@:dox(hide) public static function execAsync(func:Void->Void) ThreadUtil.execAsync(func);
-
 	public static function loadGameSettings() {
 		WindowUtils.init();
 		SaveWarning.init();

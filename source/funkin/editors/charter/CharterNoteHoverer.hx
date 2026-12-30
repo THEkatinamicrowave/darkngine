@@ -11,7 +11,7 @@ class CharterNoteHoverer extends CharterNote {
 	}
 
 	@:noCompletion var __mousePos:FlxPoint = FlxPoint.get();
-	public override function update(elapsed:Float) @:privateAccess {
+	override public function update(elapsed:Float) @:privateAccess {
 		FlxG.mouse.getWorldPosition(FlxG.camera, __mousePos);
 
 		switch (Charter.instance.gridActionType) {
@@ -37,7 +37,7 @@ class CharterNoteHoverer extends CharterNote {
 		}
 	}
 
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		// kill me
 		final __lastFrame:flixel.graphics.frames.FlxFrame = this.frame;
 		final __lastSX:Float = this.scale.x;
@@ -116,7 +116,7 @@ class CharterNoteHoverer extends CharterNote {
 		this.color = __lastColor;
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		__mousePos.put();
 	}

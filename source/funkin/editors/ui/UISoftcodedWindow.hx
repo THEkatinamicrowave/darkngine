@@ -103,7 +103,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 		], ERROR);
 	}
 
-	public override function create() {
+	override public function create() {
 		var layout = new Access(Xml.parse(Assets.getText(Paths.xml("editors/" + xmlPath))).firstElement());
 
 		for (k=>e in Script.getDefaultVariables()) {

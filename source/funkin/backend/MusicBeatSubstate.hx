@@ -135,7 +135,7 @@ class MusicBeatSubstate extends FlxSubState implements IBeatCancellableReceiver
 		}
 	}
 
-	public override function tryUpdate(elapsed:Float):Void
+	override public function tryUpdate(elapsed:Float):Void
 	{
 		if (persistentUpdate || subState == null) {
 			callOne("preUpdate", elapsed);
@@ -173,7 +173,7 @@ class MusicBeatSubstate extends FlxSubState implements IBeatCancellableReceiver
 		call("create");
 	}
 
-	public override function createPost() {
+	override public function createPost() {
 		super.createPost();
 		call("postCreate");
 	}
@@ -264,42 +264,42 @@ class MusicBeatSubstate extends FlxSubState implements IBeatCancellableReceiver
 	/**
 	 * SCRIPTING STUFF
 	 */
-	public override function openSubState(subState:FlxSubState) {
+	override public function openSubState(subState:FlxSubState) {
 		var e = event("onOpenSubState", EventManager.get(StateEvent).recycle(subState));
 		if (!e.cancelled)
 			super.openSubState(e.substate is FlxSubState ? cast e.substate : subState);
 	}
 
-	public override function closeSubState() {
+	override public function closeSubState() {
 		var e = event("onCloseSubState", EventManager.get(StateEvent).recycle(subState));
 		if (!e.cancelled)
 			super.closeSubState();
 	}
 
-	public override function onResize(w:Int, h:Int) {
+	override public function onResize(w:Int, h:Int) {
 		super.onResize(w, h);
 		event("onResize", EventManager.get(ResizeEvent).recycle(w, h, null, null));
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		call("destroy");
 		stateScripts = FlxDestroyUtil.destroy(stateScripts);
 	}
 
-	public override function switchTo(nextState:FlxState) {
+	override public function switchTo(nextState:FlxState) {
 		var e = event("onStateSwitch", EventManager.get(StateEvent).recycle(nextState));
 		if (e.cancelled)
 			return false;
 		return super.switchTo(e.substate);
 	}
 
-	public override function onFocus() {
+	override public function onFocus() {
 		super.onFocus();
 		call("onFocus");
 	}
 
-	public override function onFocusLost() {
+	override public function onFocusLost() {
 		super.onFocusLost();
 		call("onFocusLost");
 	}
@@ -308,7 +308,7 @@ class MusicBeatSubstate extends FlxSubState implements IBeatCancellableReceiver
 
 	public function onSubstateOpen() {}
 
-	public override function resetSubState() {
+	override public function resetSubState() {
 		super.resetSubState();
 		if (subState != null && subState is MusicBeatSubstate) {
 			var subState:MusicBeatSubstate = cast subState;

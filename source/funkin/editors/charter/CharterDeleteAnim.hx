@@ -26,7 +26,7 @@ class CharterDeleteAnim extends CharterNote {
 	var __garbageAlpha:Float = 0;
 	var __deletionTimer:Float = .1;
 	@:noCompletion var __mousePos:FlxPoint = FlxPoint.get();
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		for (deleteData in deleteNotes) {
 			deleteData.time -= elapsed;
 			if (deleteData.time < 0) deleteNotes.remove(deleteData);
@@ -64,7 +64,7 @@ class CharterDeleteAnim extends CharterNote {
 		}
 	}
 
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		// kill me
 		final __lastFrame:flixel.graphics.frames.FlxFrame = this.frame;
 		final __lastSX:Float = this.scale.x;
@@ -132,7 +132,7 @@ class CharterDeleteAnim extends CharterNote {
 		if (garbageCircle.alpha > 0) garbageCircle.draw();
 	}
 
-	public override function destroy() {
+	override public function destroy() {
 		super.destroy();
 		__mousePos.put();
 	}

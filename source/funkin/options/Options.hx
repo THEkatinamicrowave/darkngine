@@ -52,9 +52,6 @@ class Options
 	public static var legacyMemoryCounter:Bool = false;
 	public static var legacyModMenuNames:Bool = false;
 
-	 // DEPRECATED
-	@:dox(hide) @:doNotSave public static var hitWindow:Float = 250;
-
 	public static var songOffset:Float = 0;
 	public static var framerate:Int = 120;
 	// 0 = off, 1 = adaptive, 2 = follow display, 3 = unlimited (no frame rate cap)

@@ -188,7 +188,7 @@ class BloomEffect extends BitmapFilter
 		__renderDirty = true;
 	}
 
-	public override function clone():BitmapFilter
+	override public function clone():BitmapFilter
 	{
 		var cloned = new BloomEffect(__blurX, __blurY, __quality, __strength, __threshold, __smoothness, __useLowQualityExtract);
 		cloned.weights = __weights != null ? __weights.copy() : [0.2126, 0.7152, 0.0722];

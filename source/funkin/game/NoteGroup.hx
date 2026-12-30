@@ -50,7 +50,7 @@ class NoteGroup extends FlxTypedGroup<Note> {
 	@:dox(hide) private inline function __getSongPos()
 		return __forcedSongPos == null ? Conductor.songPosition : __forcedSongPos;
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		i = length - 1;
 		__loopSprite = null;
 		__time = __getSongPos() + limit;
@@ -62,7 +62,7 @@ class NoteGroup extends FlxTypedGroup<Note> {
 		}
 	}
 
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		var oldDefaultCameras = FlxCamera._defaultCameras;
 		if (_cameras != null) FlxCamera._defaultCameras = _cameras;
 
@@ -102,10 +102,10 @@ class NoteGroup extends FlxTypedGroup<Note> {
 		return members[length - 1 - id];
 	}
 
-	public override function forEach(noteFunc:Note->Void, recursive:Bool = false) {
+	override public function forEach(noteFunc:Note->Void, recursive:Bool = false) {
 		__doForEach(noteFunc, false);
 	}
-	public override function forEachAlive(noteFunc:Note->Void, recursive:Bool = false) {
+	override public function forEachAlive(noteFunc:Note->Void, recursive:Bool = false) {
 		__doForEach(noteFunc, true);
 	}
 
@@ -126,7 +126,7 @@ class NoteGroup extends FlxTypedGroup<Note> {
 		__currentlyLooping = oldCur;
 	}
 
-	public override function remove(Object:Note, Splice:Bool = false):Note
+	override public function remove(Object:Note, Splice:Bool = false):Note
 	{
 		if (members == null)
 			return null;

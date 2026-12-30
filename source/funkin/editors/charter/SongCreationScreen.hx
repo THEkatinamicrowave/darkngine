@@ -89,7 +89,7 @@ class SongCreationScreen extends UISubstateWindow {
 	inline function translateMeta(id:String):String
 		return TU.translate("charterMetaDataScreen." + id);
 
-	public override function create() {
+	override public function create() {
 		winTitle = translate("win-title");
 
 		winWidth = 748 - 32 + 40;
@@ -294,7 +294,7 @@ class SongCreationScreen extends UISubstateWindow {
 		updatePagesTexts();
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		if (isImporting)
 		{
 			var name = engineDropdown.options[engineDropdown.index];

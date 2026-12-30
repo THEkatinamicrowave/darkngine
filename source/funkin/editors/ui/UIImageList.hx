@@ -100,7 +100,7 @@ class UIImageButton extends UIButton {
 		bHeight = imageExplorer.bHeight + 10;
 	}
 
-	public override function draw() {
+	override public function draw() {
 		updateButtonsPos();
 		super.draw();
 	}

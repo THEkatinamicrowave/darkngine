@@ -60,7 +60,7 @@ class CharterBackdropGroup extends FlxTypedGroup<CharterBackdrop> {
 		}
 	}
 
-	public override function update(elapsed:Float) {
+	override public function update(elapsed:Float) {
 		for (grid in members)
 			grid.active = grid.visible = false;
 
@@ -129,7 +129,7 @@ class CharterBackdropGroup extends FlxTypedGroup<CharterBackdrop> {
 
 // Batches note draws (neos idea) >:D -lunar
 class NotesDrawGroup extends FlxFastTypedGroup<CharterNote> {
-	public override function draw() @:privateAccess {
+	override public function draw() @:privateAccess {
 		var oldDefaultCameras = FlxCamera._defaultCameras;
 		if (cameras != null)
 			FlxCamera._defaultCameras = cameras;
@@ -578,7 +578,7 @@ class EventBackdrop extends FlxBackdrop {
 
 	}
 
-	public override function draw() {
+	override public function draw() {
 		super.draw();
 
 		eventBeatSeparator.cameras = cameras;
