@@ -50,12 +50,12 @@ jobs:
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:
-          name: DarkNgine Debug
+          name: DarkNgine-Windows Debug
           path: export/debug/windows/bin
       - name: Uploading artifact (debug symbols)
         uses: actions/upload-artifact@v7
         with:
-          name: DarkNgine Debug Symbols
+          name: DarkNgine Debug Symbols-Windows
           path: export/debug/windows/obj/DarkNgine.pdb
       # - name: Clearing already existing cache
       #   uses: actions/github-script@v9

@@ -67,7 +67,7 @@ jobs:
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:
-          name: DarkNgine Debug
+          name: DarkNgine-Linux Debug
           path: export/debug/linux/bin/
       # - name: Clearing already existing cache
       #   uses: actions/github-script@v9
@@ -154,7 +154,7 @@ jobs:
       - name: Uploading artifact (entire build)
         uses: actions/upload-artifact@v7
         with:
-          name: DarkNgine-ARM64 Debug
+          name: DarkNgine-Linux-ARM64 Debug
           path: export/debug/linux/bin/
       # - name: Clearing already existing cache
       #   uses: actions/github-script@v9
